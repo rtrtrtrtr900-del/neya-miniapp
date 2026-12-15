@@ -96,6 +96,16 @@
         .primary-btn:hover { transform: translateY(-2px); }
         .primary-btn:active { transform: translateY(0) scale(0.98); }
 
+        .secondary-btn {
+            width: 100%; padding: 11px; border-radius: 16px;
+            border: 1.5px solid rgba(180, 140, 220, 0.4);
+            background: rgba(255, 255, 255, 0.4);
+            color: #7a5a9a; font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all 0.25s;
+            margin-top: 10px;
+        }
+        .secondary-btn:hover { background: rgba(255, 255, 255, 0.7); }
+
         .saved-message {
             margin-top: 10px; text-align: center;
             font-size: 12px; color: #6a5a7a; line-height: 1.4;
@@ -120,56 +130,166 @@
         .history-mood { font-size: 16px; }
         .history-note { color: #5a4a6a; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .empty-history { text-align: center; color: #a090b0; font-size: 12px; padding: 12px 0; }
+
+        /* Экран цикла */
+        .cycle-screen { display: none; }
+        .cycle-screen.active { display: block; }
+        .main-screen.hidden { display: none; }
+
+        .calendar-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px;
+        }
+        .calendar-title { font-size: 15px; font-weight: 600; color: #5a4a6a; }
+        .calendar-nav {
+            width: 32px; height: 32px; border-radius: 10px;
+            border: 1px solid rgba(180, 140, 220, 0.4);
+            background: rgba(255, 255, 255, 0.5);
+            color: #7a5a9a; font-size: 16px; cursor: pointer;
+        }
+        .calendar-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            gap: 4px; margin-bottom: 16px;
+        }
+        .calendar-weekday {
+            text-align: center; font-size: 10px; color: #a090b0;
+            padding: 4px 0;
+        }
+        .calendar-day {
+            aspect-ratio: 1; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; color: #5a4a6a;
+            background: rgba(255, 255, 255, 0.35);
+            border: 1px solid transparent;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .calendar-day:hover { background: rgba(255, 255, 255, 0.7); }
+        .calendar-day.empty { background: transparent; cursor: default; }
+        .calendar-day.period {
+            background: linear-gradient(135deg, #f0a5c4 0%, #e89ab8 100%);
+            color: white; font-weight: 600;
+        }
+        .calendar-day.ovulation {
+            background: rgba(196, 165, 240, 0.5);
+            border-color: #b894e8;
+        }
+        .calendar-day.today { border-color: #b894e8; font-weight: 600; }
+        .calendar-day.predicted {
+            background: rgba(240, 165, 196, 0.3);
+            border: 1px dashed #e89ab8;
+        }
+
+        .phase-legend {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            justify-content: center; margin-bottom: 16px;
+        }
+        .legend-item {
+            display: flex; align-items: center; gap: 4px;
+            font-size: 10px; color: #8a7a9a;
+        }
+        .legend-dot {
+            width: 10px; height: 10px; border-radius: 3px;
+        }
+
+        .cycle-info {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            font-size: 13px; color: #5a4a6a; line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .back-btn {
+            width: 100%; padding: 11px; border-radius: 16px;
+            border: 1.5px solid rgba(180, 140, 220, 0.4);
+            background: rgba(255, 255, 255, 0.4);
+            color: #7a5a9a; font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all 0.25s;
+            margin-top: 8px;
+        }
+        .back-btn:hover { background: rgba(255, 255, 255, 0.7); }
     </style>
 </head>
 <body>
     <div class="card">
-        <div class="logo">🌙</div>
-        <h1>Нэя</h1>
-        <p class="subtitle">Твой личный дневник настроения,<br>сна, энергии и цикла</p>
+        <!-- Главный экран -->
+        <div class="main-screen" id="mainScreen">
+            <div class="logo">🌙</div>
+            <h1>Нэя</h1>
+            <p class="subtitle">Твой личный дневник настроения,<br>сна, энергии и цикла</p>
 
-        <p class="section-title">Как ты сегодня?</p>
-        <div class="mood-row">
-            <button class="mood-btn" onclick="selectMood(this, 1)">😔</button>
-            <button class="mood-btn" onclick="selectMood(this, 2)">😐</button>
-            <button class="mood-btn" onclick="selectMood(this, 3)">🙂</button>
-            <button class="mood-btn" onclick="selectMood(this, 4)">😊</button>
-            <button class="mood-btn" onclick="selectMood(this, 5)">😄</button>
+            <p class="section-title">Как ты сегодня?</p>
+            <div class="mood-row">
+                <button class="mood-btn" onclick="selectMood(this, 1)">😔</button>
+                <button class="mood-btn" onclick="selectMood(this, 2)">😐</button>
+                <button class="mood-btn" onclick="selectMood(this, 3)">🙂</button>
+                <button class="mood-btn" onclick="selectMood(this, 4)">😊</button>
+                <button class="mood-btn" onclick="selectMood(this, 5)">😄</button>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label>Сон (ч)</label>
+                    <input type="number" id="sleep" placeholder="7.5" step="0.5" min="0" max="24">
+                </div>
+                <div class="field">
+                    <label>Энергия (0–10)</label>
+                    <input type="number" id="energy" placeholder="7" min="0" max="10">
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label>Стресс (0–10)</label>
+                    <input type="number" id="stress" placeholder="3" min="0" max="10">
+                </div>
+                <div class="field">
+                    <label>День цикла</label>
+                    <input type="number" id="cycle" placeholder="14" min="1" max="60">
+                </div>
+            </div>
+
+            <input type="text" class="note-input" placeholder="Коротко о дне..." id="note">
+            <button class="primary-btn" onclick="saveEntry()">Записать</button>
+            <p class="saved-message" id="savedMsg"></p>
+
+            <button class="secondary-btn" onclick="openCycle()">📅 Календарь цикла</button>
+
+            <div class="divider"></div>
+
+            <p class="section-title">Настроение за неделю</p>
+            <div class="chart-container" id="chartContainer"></div>
+
+            <p class="section-title">Последние записи</p>
+            <div class="history-list" id="historyList"></div>
         </div>
 
-        <div class="field-row">
-            <div class="field">
-                <label>Сон (ч)</label>
-                <input type="number" id="sleep" placeholder="7.5" step="0.5" min="0" max="24">
+        <!-- Экран цикла -->
+        <div class="cycle-screen" id="cycleScreen">
+            <h1>Цикл</h1>
+            <p class="subtitle">Отметь начало менструации — Нэя подскажет фазу</p>
+
+            <div class="calendar-header">
+                <button class="calendar-nav" onclick="changeMonth(-1)">‹</button>
+                <span class="calendar-title" id="calendarTitle"></span>
+                <button class="calendar-nav" onclick="changeMonth(1)">›</button>
             </div>
-            <div class="field">
-                <label>Энергия (0–10)</label>
-                <input type="number" id="energy" placeholder="7" min="0" max="10">
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+            <div class="phase-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:#f0a5c4;"></div> Менструация</div>
+                <div class="legend-item"><div class="legend-dot" style="background:rgba(196,165,240,0.5); border:1px solid #b894e8;"></div> Овуляция</div>
+                <div class="legend-item"><div class="legend-dot" style="background:rgba(240,165,196,0.3); border:1px dashed #e89ab8;"></div> Прогноз</div>
             </div>
+
+            <div class="cycle-info" id="cycleInfo">
+                Отметь день начала менструации, чтобы увидеть прогноз.
+            </div>
+
+            <button class="back-btn" onclick="closeCycle()">← Назад</button>
         </div>
-
-        <div class="field-row">
-            <div class="field">
-                <label>Стресс (0–10)</label>
-                <input type="number" id="stress" placeholder="3" min="0" max="10">
-            </div>
-            <div class="field">
-                <label>День цикла</label>
-                <input type="number" id="cycle" placeholder="14" min="1" max="60">
-            </div>
-        </div>
-
-        <input type="text" class="note-input" placeholder="Коротко о дне..." id="note">
-        <button class="primary-btn" onclick="saveEntry()">Записать</button>
-        <p class="saved-message" id="savedMsg"></p>
-
-        <div class="divider"></div>
-
-        <p class="section-title">Настроение за неделю</p>
-        <div class="chart-container" id="chartContainer"></div>
-
-        <p class="section-title">Последние записи</p>
-        <div class="history-list" id="historyList"></div>
     </div>
 
     <script>
@@ -177,6 +297,11 @@
         let selectedMood = null;
         const MOOD_EMOJIS = { 1: '😔', 2: '😐', 3: '🙂', 4: '😊', 5: '😄' };
         const DAY_NAMES = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+        const MONTH_NAMES = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+                             'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
 
         function selectMood(el, value) {
             document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
@@ -191,6 +316,14 @@
 
         function getEntries() {
             return JSON.parse(localStorage.getItem('neya_entries') || '[]');
+        }
+
+        function getCycleDates() {
+            return JSON.parse(localStorage.getItem('neya_cycle_dates') || '[]');
+        }
+
+        function saveCycleDates(dates) {
+            localStorage.setItem('neya_cycle_dates', JSON.stringify(dates));
         }
 
         async function saveEntry() {
@@ -335,6 +468,129 @@
             `;
         }
 
+        // ===== Экран цикла =====
+
+        function openCycle() {
+            document.getElementById('mainScreen').classList.add('hidden');
+            document.getElementById('cycleScreen').classList.add('active');
+            renderCalendar();
+        }
+
+        function closeCycle() {
+            document.getElementById('cycleScreen').classList.remove('active');
+            document.getElementById('mainScreen').classList.remove('hidden');
+        }
+
+        function changeMonth(delta) {
+            currentMonth += delta;
+            if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+            if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const title = document.getElementById('calendarTitle');
+            title.textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+
+            const grid = document.getElementById('calendarGrid');
+            const weekdays = ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'];
+
+            let html = weekdays.map(d => `<div class="calendar-weekday">${d}</div>`).join('');
+
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            let startWeekday = firstDay.getDay();
+            if (startWeekday === 0) startWeekday = 7;
+            startWeekday -= 1;
+
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const todayStr = getToday();
+            const cycleDates = getCycleDates();
+
+            // Находим последнюю отмеченную дату начала
+            const sortedDates = [...cycleDates].sort();
+            const lastStart = sortedDates.length > 0 ? sortedDates[sortedDates.length - 1] : null;
+
+            // Прогноз следующей менструации (через 28 дней от последней)
+            let nextPredictStart = null;
+            let nextPredictEnd = null;
+            if (lastStart) {
+                const d = new Date(lastStart);
+                d.setDate(d.getDate() + 28);
+                nextPredictStart = d.toISOString().slice(0, 10);
+                const d2 = new Date(nextPredictStart);
+                d2.setDate(d2.getDate() + 4);
+                nextPredictEnd = d2.toISOString().slice(0, 10);
+            }
+
+            for (let i = 0; i < startWeekday; i++) {
+                html += '<div class="calendar-day empty"></div>';
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const iso = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                let classes = 'calendar-day';
+
+                if (cycleDates.includes(iso)) {
+                    classes += ' period';
+                } else if (iso === todayStr) {
+                    classes += ' today';
+                }
+
+                // Прогноз
+                if (nextPredictStart && nextPredictEnd && iso >= nextPredictStart && iso <= nextPredictEnd && !cycleDates.includes(iso)) {
+                    classes += ' predicted';
+                }
+
+                // Овуляция (примерно 14-й день от последнего начала)
+                if (lastStart) {
+                    const start = new Date(lastStart);
+                    const cur = new Date(iso);
+                    const diff = Math.round((cur - start) / (1000 * 60 * 60 * 24));
+                    if (diff === 14) {
+                        classes += ' ovulation';
+                    }
+                }
+
+                html += `<div class="${classes}" onclick="toggleCycleDate('${iso}')">${day}</div>`;
+            }
+
+            grid.innerHTML = html;
+
+            // Информация о фазе
+            const info = document.getElementById('cycleInfo');
+            if (cycleDates.length === 0) {
+                info.innerHTML = 'Отметь день начала менструации, чтобы увидеть прогноз.';
+            } else {
+                const today = new Date(todayStr);
+                const lastStartDate = new Date(lastStart);
+                const dayOfCycle = Math.round((today - lastStartDate) / (1000 * 60 * 60 * 24)) + 1;
+
+                let phase = '';
+                if (dayOfCycle <= 5) phase = 'Менструальная фаза';
+                else if (dayOfCycle <= 13) phase = 'Фолликулярная фаза';
+                else if (dayOfCycle <= 16) phase = 'Овуляция';
+                else phase = 'Лютеиновая фаза';
+
+                info.innerHTML = `
+                    <b>День цикла:</b> ${dayOfCycle}<br>
+                    <b>Фаза:</b> ${phase}<br>
+                    <b>Прогноз следующей:</b> ${nextPredictStart ? nextPredictStart.slice(5) : '—'}
+                `;
+            }
+        }
+
+        function toggleCycleDate(iso) {
+            let dates = getCycleDates();
+            if (dates.includes(iso)) {
+                dates = dates.filter(d => d !== iso);
+            } else {
+                dates.push(iso);
+            }
+            saveCycleDates(dates);
+            renderCalendar();
+        }
+
+        // Инициализация
         renderHistory();
         renderChart();
     </script>
