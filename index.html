@@ -724,4 +724,20 @@
                 messages.appendChild(botMsg);
                 messages.scrollTop = messages.scrollHeight;
             } catch (e) {
-                typingMsg.remove
+                typingMsg.remove();
+                const errMsg = document.createElement('div');
+                errMsg.className = 'chat-msg bot';
+                errMsg.textContent = 'Сервер недоступен. Попробуй позже.';
+                messages.appendChild(errMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            sendBtn.disabled = false;
+        }
+
+        // Инициализация
+        renderHistory();
+        renderChart();
+    </script>
+</body>
+</html>
