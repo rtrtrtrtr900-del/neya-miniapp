@@ -148,6 +148,7 @@
     </div>
 
     <script>
+        const SERVER_URL = 'https://neya-server.de4.netrun.io/analyze';
         let selectedMood = null;
         const MOOD_EMOJIS = { 1: '😔', 2: '😐', 3: '🙂', 4: '😊', 5: '😄' };
         const DAY_NAMES = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
@@ -167,7 +168,7 @@
             return JSON.parse(localStorage.getItem('neya_entries') || '[]');
         }
 
-        function saveEntry() {
+        async function saveEntry() {
             const note = document.getElementById('note').value.trim();
             if (!selectedMood) {
                 showMessage('Выбери настроение — это займёт секунду');
@@ -189,13 +190,27 @@
             document.getElementById('note').value = '';
             renderHistory();
             renderChart();
+
+            try {
+                const response = await fetch(SERVER_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mood: selectedMood, note: note, date: getToday() })
+                });
+                const data = await response.json();
+                if (data && data.text) {
+                    showMessage(data.text);
+                }
+            } catch (e) {
+                console.warn('Сервер недоступен:', e);
+            }
         }
 
         function showMessage(text) {
             const msg = document.getElementById('savedMsg');
             msg.textContent = text;
             msg.classList.add('visible');
-            setTimeout(() => msg.classList.remove('visible'), 2500);
+            setTimeout(() => msg.classList.remove('visible'), 5000);
         }
 
         function renderHistory() {
