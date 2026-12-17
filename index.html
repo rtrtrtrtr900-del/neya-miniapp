@@ -154,9 +154,7 @@
             border-radius: 12px; font-size: 12px;
             box-shadow: 0 2px 4px rgba(180, 140, 220, 0.08);
         }
-        .history-row {
-            display: flex; align-items: center; gap: 10px;
-        }
+        .history-row { display: flex; align-items: center; gap: 10px; }
         .history-date { color: #8a7a9a; font-size: 11px; min-width: 44px; }
         .history-mood { font-size: 16px; }
         .history-note { color: #5a4a6a; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -281,6 +279,11 @@
             <h1>Нэя</h1>
             <p class="subtitle">Твой личный дневник настроения,<br>сна, энергии и цикла</p>
 
+            <button class="secondary-btn" onclick="openCycle()">📅 Календарь цикла</button>
+            <button class="secondary-btn" onclick="openChat()">💬 Приватный чат с Нэей</button>
+
+            <div class="divider"></div>
+
             <p class="section-title">Как ты сегодня?</p>
             <div class="mood-row">
                 <button class="mood-btn" onclick="selectMood(this, 1)">😔</button>
@@ -315,9 +318,6 @@
             <input type="text" class="note-input" placeholder="Коротко о дне..." id="note">
             <button class="primary-btn" onclick="saveEntry()">Записать</button>
             <p class="saved-message" id="savedMsg"></p>
-
-            <button class="secondary-btn" onclick="openCycle()">📅 Календарь цикла</button>
-            <button class="secondary-btn" onclick="openChat()">💬 Чат с Нэей</button>
 
             <div class="divider"></div>
 
@@ -356,8 +356,8 @@
 
         <!-- Экран чата -->
         <div class="chat-screen" id="chatScreen">
-            <h1>Чат с Нэей</h1>
-            <p class="subtitle">Спроси о чём угодно — я помогу разобраться</p>
+            <h1>Приватный чат</h1>
+            <p class="subtitle">Здесь можно спросить о чём угодно —<br>никто не осудит и не узнает</p>
 
             <div class="chat-messages" id="chatMessages">
                 <div class="chat-msg bot">Привет! Я Нэя. Я не врач — я помогаю замечать паттерны и разбираться в себе. О чём хочешь поговорить?</div>
