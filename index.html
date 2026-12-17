@@ -41,12 +41,27 @@
             font-size: 26px; margin: 0 auto 16px;
             box-shadow: 0 6px 20px rgba(180, 140, 220, 0.35);
             overflow: hidden;
+            animation: breathe 3.5s ease-in-out infinite;
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
         }
         .logo img {
             width: 100%; height: 100%; object-fit: cover;
         }
 
-        h1 { font-size: 24px; font-weight: 600; text-align: center; margin-bottom: 4px; }
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, #8b6bb8 0%, #d88aa8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.3px;
+        }
         .subtitle { font-size: 13px; color: #8a7a9a; text-align: center; margin-bottom: 20px; line-height: 1.4; }
         .section-title {
             font-size: 12px; color: #7a6a8a; margin-bottom: 10px; text-align: center;
@@ -693,4 +708,69 @@
 
         function openChat() {
             document.getElementById('mainScreen').classList.add('hidden');
-            document.getElementById
+            document.getElementById('chatScreen').classList.add('active');
+        }
+
+        function closeChat() {
+            document.getElementById('chatScreen').classList.remove('active');
+            document.getElementById('mainScreen').classList.remove('hidden');
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messages = document.getElementById('chatMessages');
+            const sendBtn = document.getElementById('chatSendBtn');
+
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-msg user';
+            userMsg.textContent = message;
+            messages.appendChild(userMsg);
+            messages.scrollTop = messages.scrollHeight;
+
+            input.value = '';
+            sendBtn.disabled = true;
+
+            const typingMsg = document.createElement('div');
+            typingMsg.className = 'chat-msg bot typing';
+            typingMsg.textContent = 'Нэя печатает...';
+            messages.appendChild(typingMsg);
+            messages.scrollTop = messages.scrollHeight;
+
+            try {
+                const response = await fetch(CHAT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: message,
+                        context: buildContext()
+                    })
+                });
+                const data = await response.json();
+                typingMsg.remove();
+
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-msg bot';
+                botMsg.textContent = data.reply || 'Не удалось получить ответ.';
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+            } catch (e) {
+                typingMsg.remove();
+                const errMsg = document.createElement('div');
+                errMsg.className = 'chat-msg bot';
+                errMsg.textContent = 'Сервер недоступен. Попробуй позже.';
+                messages.appendChild(errMsg);
+                messages.scrollTop = messages.scrollHeight;
+            }
+
+            sendBtn.disabled = false;
+        }
+
+        // Инициализация
+        renderHistory();
+        renderChart();
+    </script>
+</body>
+</html>
