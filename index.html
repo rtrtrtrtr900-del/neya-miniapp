@@ -27,7 +27,7 @@
             backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
             border: 1px solid rgba(255, 255, 255, 0.7);
             border-radius: 32px; padding: 32px 24px;
-            max-width: 400px; width: 100%;
+            max-width: 420px; width: 100%;
             box-shadow: 0 8px 32px rgba(139, 107, 184, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
             animation: fadeIn 0.6s ease-out;
             max-height: 92vh; overflow-y: auto;
@@ -270,6 +270,12 @@
         }
         .chat-send-btn:disabled { opacity: 0.5; cursor: default; }
 
+        .private-toggle {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-bottom: 12px; font-size: 12px; color: #7a5a9a;
+        }
+        .private-toggle input { accent-color: #b894e8; }
+
         /* Экран отчёта */
         .report-screen { display: none; }
         .report-screen.active { display: block; }
@@ -288,6 +294,7 @@
         }
         .report-card-label { font-size: 11px; color: #8a7a9a; margin-bottom: 4px; }
         .report-card-value { font-size: 20px; font-weight: 600; color: #5a4a6a; }
+
         .report-summary {
             padding: 14px 16px;
             background: rgba(255, 255, 255, 0.5);
@@ -296,6 +303,56 @@
             font-size: 13px; color: #5a4a6a; line-height: 1.5;
             margin-bottom: 12px;
         }
+
+        .pixel-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            gap: 4px; margin-bottom: 16px;
+        }
+        .pixel-day {
+            aspect-ratio: 1; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.35);
+        }
+        .phase-bars {
+            margin-bottom: 16px;
+        }
+        .phase-bar-row {
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 8px; font-size: 12px; color: #5a4a6a;
+        }
+        .phase-bar-label { width: 100px; font-size: 11px; }
+        .phase-bar-track {
+            flex: 1; height: 14px; border-radius: 7px;
+            background: rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+        }
+        .phase-bar-fill {
+            height: 100%; border-radius: 7px;
+            background: linear-gradient(135deg, #c4a5f0 0%, #f0a5c4 100%);
+        }
+        .phase-bar-value { width: 32px; text-align: right; font-size: 11px; }
+
+        .observations {
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            font-size: 13px; color: #5a4a6a; line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .observations h3 { font-size: 12px; color: #7a6a8a; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .observations p { margin-bottom: 6px; }
+
+        .share-btn {
+            width: 100%; padding: 11px; border-radius: 16px;
+            border: 1.5px solid rgba(180, 140, 220, 0.4);
+            background: rgba(255, 255, 255, 0.5);
+            color: #7a5a9a; font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all 0.25s;
+            margin-bottom: 8px;
+        }
+        .share-btn:hover { background: rgba(255, 255, 255, 0.8); }
     </style>
 </head>
 <body>
@@ -387,6 +444,11 @@
             <h1>Приватный чат</h1>
             <p class="subtitle">Здесь можно спросить о чём угодно —<br>никто не осудит и не узнает</p>
 
+            <label class="private-toggle">
+                <input type="checkbox" id="privateMode" checked>
+                Не сохранять этот разговор в историю тем
+            </label>
+
             <div class="chat-messages" id="chatMessages">
                 <div class="chat-msg bot">Привет! Я Нэя. Я не врач — я помогаю замечать паттерны и разбираться в себе. О чём хочешь поговорить?</div>
             </div>
@@ -407,6 +469,18 @@
             <div class="report-grid" id="reportGrid"></div>
             <div class="report-summary" id="reportSummary">Загрузка...</div>
 
+            <p class="section-title">Карта настроения</p>
+            <div class="pixel-grid" id="pixelGrid"></div>
+
+            <p class="section-title">Настроение по фазам</p>
+            <div class="phase-bars" id="phaseBars"></div>
+
+            <div class="observations" id="observations">
+                <h3>Наблюдения</h3>
+                <p>Загрузка...</p>
+            </div>
+
+            <button class="share-btn" onclick="shareReport()">📤 Поделиться отчётом</button>
             <button class="back-btn" onclick="closeReport()">← Назад</button>
         </div>
     </div>
@@ -420,12 +494,14 @@
 
         let selectedMood = null;
         const MOOD_EMOJIS = { 1: '😔', 2: '😐', 3: '🙂', 4: '😊', 5: '😄' };
+        const MOOD_COLORS = { 1: '#e8a0b8', 2: '#f0c0a0', 3: '#f0e0a0', 4: '#c0e0b0', 5: '#b0d8f0' };
         const DAY_NAMES = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
         const MONTH_NAMES = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
                              'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
 
         let currentMonth = new Date().getMonth();
         let currentYear = new Date().getFullYear();
+        let lastReportData = null;
 
         function selectMood(el, value) {
             document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
@@ -784,6 +860,7 @@
 
             const messages = document.getElementById('chatMessages');
             const sendBtn = document.getElementById('chatSendBtn');
+            const privateMode = document.getElementById('privateMode').checked;
 
             const userMsg = document.createElement('div');
             userMsg.className = 'chat-msg user';
@@ -806,7 +883,8 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         message: message,
-                        context: buildContext()
+                        context: buildContext(),
+                        private_mode: privateMode
                     })
                 });
                 const data = await response.json();
@@ -845,8 +923,15 @@
         async function loadReport() {
             const grid = document.getElementById('reportGrid');
             const summaryEl = document.getElementById('reportSummary');
+            const pixelGrid = document.getElementById('pixelGrid');
+            const phaseBars = document.getElementById('phaseBars');
+            const observationsEl = document.getElementById('observations');
+
             grid.innerHTML = '';
             summaryEl.textContent = 'Загрузка...';
+            pixelGrid.innerHTML = '';
+            phaseBars.innerHTML = '';
+            observationsEl.innerHTML = '<h3>Наблюдения</h3><p>Загрузка...</p>';
 
             try {
                 const response = await fetch(`${REPORT_URL}?user_id=${USER_ID}`);
@@ -855,6 +940,7 @@
                     return;
                 }
                 const data = await response.json();
+                lastReportData = data;
 
                 if (!data.days_count || data.days_count === 0) {
                     summaryEl.textContent = data.summary || 'Пока нет записей — начни вести дневник, и отчёт появится через несколько дней.';
@@ -879,9 +965,103 @@
                 `).join('');
 
                 summaryEl.textContent = data.summary || '';
+
+                // Карта настроения (по локальным записям за 30 дней)
+                renderPixelGrid(pixelGrid);
+
+                // Столбики по фазам
+                renderPhaseBars(phaseBars, data.mood_by_phase || {});
+
+                // Наблюдения (корреляции)
+                renderObservations(observationsEl);
             } catch (e) {
                 summaryEl.textContent = 'Сервер недоступен. Попробуй позже.';
             }
+        }
+
+        function renderPixelGrid(container) {
+            const entries = getEntries();
+            const today = new Date();
+            const cells = [];
+            for (let i = 29; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                const iso = d.toISOString().slice(0, 10);
+                const dayEntries = entries.filter(e => e.date === iso);
+                let mood = null;
+                if (dayEntries.length > 0) {
+                    mood = Math.round(dayEntries.reduce((s, e) => s + e.mood, 0) / dayEntries.length);
+                }
+                cells.push({ iso, mood });
+            }
+
+            container.innerHTML = cells.map(c => {
+                if (c.mood) {
+                    return `<div class="pixel-day" style="background:${MOOD_COLORS[c.mood]};" title="${c.iso}: настроение ${c.mood}">${MOOD_EMOJIS[c.mood]}</div>`;
+                }
+                return `<div class="pixel-day" title="${c.iso}: нет записи"></div>`;
+            }).join('');
+        }
+
+        function renderPhaseBars(container, moodByPhase) {
+            const phases = Object.entries(moodByPhase);
+            if (phases.length === 0) {
+                container.innerHTML = '<div class="empty-history">Фазы появятся, когда будет заполнен «День цикла»</div>';
+                return;
+            }
+
+            const maxMood = 5;
+            container.innerHTML = phases.map(([phase, mood]) => {
+                const percent = Math.round((mood / maxMood) * 100);
+                return `
+                    <div class="phase-bar-row">
+                        <div class="phase-bar-label">${phase}</div>
+                        <div class="phase-bar-track">
+                            <div class="phase-bar-fill" style="width:${percent}%"></div>
+                        </div>
+                        <div class="phase-bar-value">${mood.toFixed(1)}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderObservations(container) {
+            const entries = getEntries();
+            const obs = [];
+
+            const lowSleep = entries.filter(e => e.sleep_hours !== null && e.sleep_hours < 6);
+            const normalSleep = entries.filter(e => e.sleep_hours !== null && e.sleep_hours >= 6);
+            if (lowSleep.length >= 2 && normalSleep.length >= 2) {
+                const avgLow = (lowSleep.reduce((s, e) => s + e.mood, 0) / lowSleep.length).toFixed(1);
+                const avgNorm = (normalSleep.reduce((s, e) => s + e.mood, 0) / normalSleep.length).toFixed(1);
+                obs.push(`Когда сон < 6ч, среднее настроение — ${avgLow} (n=${lowSleep.length}). При сне ≥ 6ч — ${avgNorm} (n=${normalSleep.length}).`);
+            }
+
+            const highStress = entries.filter(e => e.stress !== null && e.stress >= 7);
+            if (highStress.length >= 2) {
+                const avgEnergy = (highStress.reduce((s, e) => s + (e.energy || 0), 0) / highStress.length).toFixed(1);
+                obs.push(`Когда стресс ≥ 7, средняя энергия — ${avgEnergy} (n=${highStress.length}).`);
+            }
+
+            if (obs.length === 0) {
+                obs.push('Пока недостаточно данных для наблюдений. Добавляй записи — и здесь появятся паттерны.');
+            }
+
+            container.innerHTML = '<h3>Наблюдения</h3>' + obs.map(o => `<p>${o}</p>`).join('');
+        }
+
+        function shareReport() {
+            if (!lastReportData) {
+                alert('Отчёт ещё не загружен.');
+                return;
+            }
+            const d = lastReportData;
+            const text = `Нэя — отчёт за месяц\n\nЗаписей: ${d.days_count}\nСр. настроение: ${d.avg_mood ? d.avg_mood.toFixed(1) : '—'}\nСр. сон: ${d.avg_sleep ? d.avg_sleep.toFixed(1) : '—'} ч\nСр. энергия: ${d.avg_energy ? d.avg_energy.toFixed(1) : '—'}\nСр. стресс: ${d.avg_stress ? d.avg_stress.toFixed(1) : '—'}\n\n${d.summary}`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Отчёт скопирован в буфер обмена');
+            }).catch(() => {
+                alert('Не удалось скопировать. Вот текст:\n\n' + text);
+            });
         }
 
         // Инициализация
