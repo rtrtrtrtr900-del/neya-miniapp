@@ -147,16 +147,29 @@
 
         .history-list { display: flex; flex-direction: column; gap: 6px; }
         .history-item {
-            display: flex; align-items: center; gap: 10px;
-            padding: 8px 12px;
+            display: flex; flex-direction: column; gap: 4px;
+            padding: 10px 12px;
             background: rgba(255, 255, 255, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.8);
             border-radius: 12px; font-size: 12px;
             box-shadow: 0 2px 4px rgba(180, 140, 220, 0.08);
         }
+        .history-row {
+            display: flex; align-items: center; gap: 10px;
+        }
         .history-date { color: #8a7a9a; font-size: 11px; min-width: 44px; }
         .history-mood { font-size: 16px; }
         .history-note { color: #5a4a6a; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .history-meta {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            font-size: 11px; color: #8a7a9a;
+            padding-left: 2px;
+        }
+        .history-meta span {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
         .empty-history { text-align: center; color: #a090b0; font-size: 12px; padding: 12px 0; }
 
         /* Экран цикла */
@@ -464,7 +477,6 @@
             renderHistory();
             renderChart();
 
-            // Отправляем на сервер
             try {
                 await fetch(ENTRIES_URL, {
                     method: 'POST',
@@ -475,7 +487,6 @@
                 console.warn('Не удалось отправить запись на сервер:', e);
             }
 
-            // Отправляем на анализ
             try {
                 const response = await fetch(SERVER_URL, {
                     method: 'POST',
@@ -515,13 +526,24 @@
                 return;
             }
 
-            list.innerHTML = entries.map(e => `
-                <div class="history-item">
-                    <span class="history-date">${e.date.slice(5)}</span>
-                    <span class="history-mood">${MOOD_EMOJIS[e.mood] || '🙂'}</span>
-                    <span class="history-note">${escapeHtml(e.note || '—')}</span>
-                </div>
-            `).join('');
+            list.innerHTML = entries.map(e => {
+                const meta = [];
+                if (e.sleep_hours) meta.push(`🛏 ${e.sleep_hours}ч`);
+                if (e.energy) meta.push(`⚡ ${e.energy}/10`);
+                if (e.stress) meta.push(`😰 ${e.stress}/10`);
+                if (e.cycle_day) meta.push(`📅 день ${e.cycle_day}`);
+
+                return `
+                    <div class="history-item">
+                        <div class="history-row">
+                            <span class="history-date">${e.date.slice(5)}</span>
+                            <span class="history-mood">${MOOD_EMOJIS[e.mood] || '🙂'}</span>
+                            <span class="history-note">${escapeHtml(e.note || '—')}</span>
+                        </div>
+                        ${meta.length ? `<div class="history-meta">${meta.map(m => `<span>${m}</span>`).join('')}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
         }
 
         function escapeHtml(str) {
