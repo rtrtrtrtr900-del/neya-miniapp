@@ -170,7 +170,6 @@
         }
         .empty-history { text-align: center; color: #a090b0; font-size: 12px; padding: 12px 0; }
 
-        /* Экран цикла */
         .cycle-screen { display: none; }
         .cycle-screen.active { display: block; }
         .main-screen.hidden { display: none; }
@@ -200,8 +199,7 @@
         .calendar-day.ovulation-manual { background: rgba(196, 165, 240, 0.7); border-color: #b894e8; font-weight: 600; }
         .calendar-day.today { border-color: #b894e8; font-weight: 600; }
         .calendar-day.predicted { background: rgba(240, 165, 196, 0.3); border: 1px dashed #e89ab8; }
-        .calendar-day.follicular { background: rgba(255, 230, 200, 0.4); }
-        .calendar-day.luteal { background: rgba(240, 230, 210, 0.4); }
+        .calendar-day.ovulation { background: rgba(196, 165, 240, 0.3); border-color: #b894e8; }
 
         .phase-legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
         .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #8a7a9a; }
@@ -226,7 +224,6 @@
         }
         .back-btn:hover { background: rgba(255, 255, 255, 0.8); }
 
-        /* Экран чата */
         .chat-screen { display: none; }
         .chat-screen.active { display: block; }
 
@@ -252,6 +249,17 @@
             color: #3a3040;
             border: 1px solid rgba(255, 255, 255, 0.9);
             border-bottom-left-radius: 4px;
+        }
+        .chat-msg.weekly {
+            align-self: stretch;
+            background: linear-gradient(135deg, rgba(196, 165, 240, 0.25) 0%, rgba(240, 165, 196, 0.25) 100%);
+            border: 1px solid rgba(180, 140, 220, 0.4);
+            color: #3a3040;
+            max-width: 100%;
+        }
+        .chat-msg.weekly .weekly-label {
+            font-size: 10px; color: #8a6aaa; margin-bottom: 4px;
+            text-transform: uppercase; letter-spacing: 0.5px;
         }
         .chat-msg.typing { color: #a090b0; font-style: italic; }
 
@@ -279,7 +287,6 @@
         }
         .private-toggle input { accent-color: #b894e8; }
 
-        /* Экран отчёта */
         .report-screen { display: none; }
         .report-screen.active { display: block; }
 
@@ -358,7 +365,6 @@
 </head>
 <body>
     <div class="card">
-        <!-- Главный экран -->
         <div class="main-screen" id="mainScreen">
             <div class="logo"><img src="avatar.jpg" alt="Нэя"></div>
             <h1>Нэя</h1>
@@ -414,7 +420,6 @@
             <div class="history-list" id="historyList"></div>
         </div>
 
-        <!-- Экран цикла -->
         <div class="cycle-screen" id="cycleScreen">
             <h1>Цикл</h1>
             <p class="subtitle">Отметь начало менструации — Нэя подскажет фазу.<br>Долгий тап по дню — отметить овуляцию.</p>
@@ -430,8 +435,6 @@
             <div class="phase-legend">
                 <div class="legend-item"><div class="legend-dot" style="background:#f0a5c4;"></div> Менструация</div>
                 <div class="legend-item"><div class="legend-dot" style="background:rgba(196,165,240,0.7); border:1px solid #b894e8;"></div> Овуляция</div>
-                <div class="legend-item"><div class="legend-dot" style="background:rgba(255,230,200,0.4);"></div> Фолликулярная</div>
-                <div class="legend-item"><div class="legend-dot" style="background:rgba(240,230,210,0.4);"></div> Лютеиновая</div>
                 <div class="legend-item"><div class="legend-dot" style="background:rgba(240,165,196,0.3); border:1px dashed #e89ab8;"></div> Прогноз</div>
             </div>
 
@@ -442,7 +445,6 @@
             <button class="back-btn" onclick="closeCycle()">← Назад</button>
         </div>
 
-        <!-- Экран чата -->
         <div class="chat-screen" id="chatScreen">
             <h1>Приватный чат</h1>
             <p class="subtitle">Здесь можно спросить о чём угодно —<br>никто не осудит и не узнает</p>
@@ -464,7 +466,6 @@
             <button class="back-btn" onclick="closeChat()">← Назад</button>
         </div>
 
-        <!-- Экран отчёта -->
         <div class="report-screen" id="reportScreen">
             <h1>Отчёт за месяц</h1>
             <p class="subtitle">Твои паттерны за последние 30 дней</p>
@@ -493,6 +494,7 @@
         const CHAT_URL = 'https://neya-server.de4.netrun.io/chat';
         const ENTRIES_URL = 'https://neya-server.de4.netrun.io/entries';
         const REPORT_URL = 'https://neya-server.de4.netrun.io/report';
+        const WEEKLY_URL = 'https://neya-server.de4.netrun.io/weekly';
         const USER_ID = 'default';
 
         let selectedMood = null;
@@ -735,8 +737,6 @@
             `;
         }
 
-        // ===== Экран цикла =====
-
         function openCycle() {
             document.getElementById('mainScreen').classList.add('hidden');
             document.getElementById('cycleScreen').classList.add('active');
@@ -824,7 +824,7 @@
                     titleText += ' — менструация';
                 } else if (manualOvulation.includes(iso)) {
                     classes += ' ovulation-manual';
-                    titleText += ' — овуляция (отмечено вручную)';
+                    titleText += ' — овуляция (вручную)';
                 } else if (iso === todayStr) {
                     classes += ' today';
                     titleText += ' — сегодня';
@@ -903,16 +903,34 @@
             renderCalendar();
         }
 
-        // ===== Экран чата =====
-
         function openChat() {
             document.getElementById('mainScreen').classList.add('hidden');
             document.getElementById('chatScreen').classList.add('active');
+            loadWeekly();
         }
 
         function closeChat() {
             document.getElementById('chatScreen').classList.remove('active');
             document.getElementById('mainScreen').classList.remove('hidden');
+        }
+
+        async function loadWeekly() {
+            const messages = document.getElementById('chatMessages');
+            if (messages.querySelector('.chat-msg.weekly')) return;
+
+            try {
+                const response = await fetch(`${WEEKLY_URL}?user_id=${USER_ID}`);
+                if (!response.ok) return;
+                const data = await response.json();
+                if (data && data.text && data.text.trim().length > 0) {
+                    const weeklyMsg = document.createElement('div');
+                    weeklyMsg.className = 'chat-msg weekly';
+                    weeklyMsg.innerHTML = `<div class="weekly-label">✨ Разбор недели</div>${escapeHtml(data.text)}`;
+                    messages.insertBefore(weeklyMsg, messages.children[1] || null);
+                }
+            } catch (e) {
+                console.warn('Не удалось загрузить еженедельный разбор:', e);
+            }
         }
 
         async function sendChat() {
@@ -968,8 +986,6 @@
 
             sendBtn.disabled = false;
         }
-
-        // ===== Экран отчёта =====
 
         function openReport() {
             document.getElementById('mainScreen').classList.add('hidden');
@@ -1121,7 +1137,6 @@
             });
         }
 
-        // Инициализация
         renderHistory();
         renderChart();
         syncFromServer();
