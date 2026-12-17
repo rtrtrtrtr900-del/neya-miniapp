@@ -192,13 +192,16 @@
             background: rgba(255, 255, 255, 0.35);
             border: 1px solid transparent;
             cursor: pointer; transition: all 0.2s;
+            position: relative;
         }
         .calendar-day:hover { background: rgba(255, 255, 255, 0.7); }
         .calendar-day.empty { background: transparent; cursor: default; }
         .calendar-day.period { background: linear-gradient(135deg, #f0a5c4 0%, #e89ab8 100%); color: white; font-weight: 600; }
-        .calendar-day.ovulation { background: rgba(196, 165, 240, 0.5); border-color: #b894e8; }
+        .calendar-day.ovulation-manual { background: rgba(196, 165, 240, 0.7); border-color: #b894e8; font-weight: 600; }
         .calendar-day.today { border-color: #b894e8; font-weight: 600; }
         .calendar-day.predicted { background: rgba(240, 165, 196, 0.3); border: 1px dashed #e89ab8; }
+        .calendar-day.follicular { background: rgba(255, 230, 200, 0.4); }
+        .calendar-day.luteal { background: rgba(240, 230, 210, 0.4); }
 
         .phase-legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
         .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #8a7a9a; }
@@ -314,9 +317,7 @@
             font-size: 14px;
             background: rgba(255, 255, 255, 0.35);
         }
-        .phase-bars {
-            margin-bottom: 16px;
-        }
+        .phase-bars { margin-bottom: 16px; }
         .phase-bar-row {
             display: flex; align-items: center; gap: 8px;
             margin-bottom: 8px; font-size: 12px; color: #5a4a6a;
@@ -416,7 +417,7 @@
         <!-- Экран цикла -->
         <div class="cycle-screen" id="cycleScreen">
             <h1>Цикл</h1>
-            <p class="subtitle">Отметь начало менструации — Нэя подскажет фазу</p>
+            <p class="subtitle">Отметь начало менструации — Нэя подскажет фазу.<br>Долгий тап по дню — отметить овуляцию.</p>
 
             <div class="calendar-header">
                 <button class="calendar-nav" onclick="changeMonth(-1)">‹</button>
@@ -428,7 +429,9 @@
 
             <div class="phase-legend">
                 <div class="legend-item"><div class="legend-dot" style="background:#f0a5c4;"></div> Менструация</div>
-                <div class="legend-item"><div class="legend-dot" style="background:rgba(196,165,240,0.5); border:1px solid #b894e8;"></div> Овуляция</div>
+                <div class="legend-item"><div class="legend-dot" style="background:rgba(196,165,240,0.7); border:1px solid #b894e8;"></div> Овуляция</div>
+                <div class="legend-item"><div class="legend-dot" style="background:rgba(255,230,200,0.4);"></div> Фолликулярная</div>
+                <div class="legend-item"><div class="legend-dot" style="background:rgba(240,230,210,0.4);"></div> Лютеиновая</div>
                 <div class="legend-item"><div class="legend-dot" style="background:rgba(240,165,196,0.3); border:1px dashed #e89ab8;"></div> Прогноз</div>
             </div>
 
@@ -528,6 +531,14 @@
 
         function saveCycleDates(dates) {
             localStorage.setItem('neya_cycle_dates', JSON.stringify(dates));
+        }
+
+        function getManualOvulationDates() {
+            return JSON.parse(localStorage.getItem('neya_ovulation_dates') || '[]');
+        }
+
+        function saveManualOvulationDates(dates) {
+            localStorage.setItem('neya_ovulation_dates', JSON.stringify(dates));
         }
 
         function buildContext() {
@@ -744,6 +755,20 @@
             renderCalendar();
         }
 
+        function getAverageCycleLength(cycleDates) {
+            if (cycleDates.length < 2) return 28;
+            const sorted = [...cycleDates].sort();
+            const diffs = [];
+            for (let i = 1; i < sorted.length; i++) {
+                const d1 = new Date(sorted[i - 1]);
+                const d2 = new Date(sorted[i]);
+                const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+                if (diff >= 20 && diff <= 45) diffs.push(diff);
+            }
+            if (diffs.length === 0) return 28;
+            return Math.round(diffs.reduce((a, b) => a + b, 0) / diffs.length);
+        }
+
         function renderCalendar() {
             const title = document.getElementById('calendarTitle');
             title.textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
@@ -761,19 +786,28 @@
             const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
             const todayStr = getToday();
             const cycleDates = getCycleDates();
+            const manualOvulation = getManualOvulationDates();
 
             const sortedDates = [...cycleDates].sort();
             const lastStart = sortedDates.length > 0 ? sortedDates[sortedDates.length - 1] : null;
+            const avgLength = getAverageCycleLength(cycleDates);
 
             let nextPredictStart = null;
             let nextPredictEnd = null;
             if (lastStart) {
                 const d = new Date(lastStart);
-                d.setDate(d.getDate() + 28);
+                d.setDate(d.getDate() + avgLength);
                 nextPredictStart = d.toISOString().slice(0, 10);
                 const d2 = new Date(nextPredictStart);
                 d2.setDate(d2.getDate() + 4);
                 nextPredictEnd = d2.toISOString().slice(0, 10);
+            }
+
+            let predictedOvulation = null;
+            if (lastStart) {
+                const d = new Date(lastStart);
+                d.setDate(d.getDate() + Math.round(avgLength / 2));
+                predictedOvulation = d.toISOString().slice(0, 10);
             }
 
             for (let i = 0; i < startWeekday; i++) {
@@ -783,27 +817,30 @@
             for (let day = 1; day <= daysInMonth; day++) {
                 const iso = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                 let classes = 'calendar-day';
+                let titleText = iso;
 
                 if (cycleDates.includes(iso)) {
                     classes += ' period';
+                    titleText += ' — менструация';
+                } else if (manualOvulation.includes(iso)) {
+                    classes += ' ovulation-manual';
+                    titleText += ' — овуляция (отмечено вручную)';
                 } else if (iso === todayStr) {
                     classes += ' today';
+                    titleText += ' — сегодня';
                 }
 
                 if (nextPredictStart && nextPredictEnd && iso >= nextPredictStart && iso <= nextPredictEnd && !cycleDates.includes(iso)) {
                     classes += ' predicted';
+                    titleText += ' — прогноз менструации';
                 }
 
-                if (lastStart) {
-                    const start = new Date(lastStart);
-                    const cur = new Date(iso);
-                    const diff = Math.round((cur - start) / (1000 * 60 * 60 * 24));
-                    if (diff === 14) {
-                        classes += ' ovulation';
-                    }
+                if (lastStart && predictedOvulation === iso && !manualOvulation.includes(iso) && !cycleDates.includes(iso)) {
+                    classes += ' ovulation';
+                    titleText += ' — прогноз овуляции';
                 }
 
-                html += `<div class="${classes}" onclick="toggleCycleDate('${iso}')">${day}</div>`;
+                html += `<div class="${classes}" title="${titleText}" onclick="toggleCycleDate('${iso}')" oncontextmenu="toggleOvulationDate(event, '${iso}')">${day}</div>`;
             }
 
             grid.innerHTML = html;
@@ -822,10 +859,23 @@
                 else if (dayOfCycle <= 16) phase = 'Овуляция';
                 else phase = 'Лютеиновая фаза';
 
+                let nextText = '—';
+                if (nextPredictStart) {
+                    const diffDays = Math.round((new Date(nextPredictStart) - today) / (1000 * 60 * 60 * 24));
+                    if (diffDays > 0) {
+                        nextText = `${nextPredictStart.slice(5)} (через ${diffDays} дн.)`;
+                    } else if (diffDays === 0) {
+                        nextText = `${nextPredictStart.slice(5)} (сегодня)`;
+                    } else {
+                        nextText = `${nextPredictStart.slice(5)} (прогноз в прошлом — отметь новое начало)`;
+                    }
+                }
+
                 info.innerHTML = `
                     <b>День цикла:</b> ${dayOfCycle}<br>
                     <b>Фаза:</b> ${phase}<br>
-                    <b>Прогноз следующей:</b> ${nextPredictStart ? nextPredictStart.slice(5) : '—'}
+                    <b>Средняя длина цикла:</b> ${avgLength} дн.<br>
+                    <b>Прогноз следующей:</b> ${nextText}
                 `;
             }
         }
@@ -838,6 +888,18 @@
                 dates.push(iso);
             }
             saveCycleDates(dates);
+            renderCalendar();
+        }
+
+        function toggleOvulationDate(event, iso) {
+            event.preventDefault();
+            let dates = getManualOvulationDates();
+            if (dates.includes(iso)) {
+                dates = dates.filter(d => d !== iso);
+            } else {
+                dates.push(iso);
+            }
+            saveManualOvulationDates(dates);
             renderCalendar();
         }
 
@@ -966,13 +1028,8 @@
 
                 summaryEl.textContent = data.summary || '';
 
-                // Карта настроения (по локальным записям за 30 дней)
                 renderPixelGrid(pixelGrid);
-
-                // Столбики по фазам
                 renderPhaseBars(phaseBars, data.mood_by_phase || {});
-
-                // Наблюдения (корреляции)
                 renderObservations(observationsEl);
             } catch (e) {
                 summaryEl.textContent = 'Сервер недоступен. Попробуй позже.';
