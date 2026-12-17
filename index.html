@@ -16,10 +16,10 @@
         }
         body::before, body::after {
             content: ''; position: fixed; border-radius: 50%;
-            filter: blur(80px); opacity: 0.5; z-index: 0; pointer-events: none;
+            filter: blur(100px); opacity: 0.6; z-index: 0; pointer-events: none;
         }
-        body::before { width: 300px; height: 300px; background: #d8b4fe; top: -80px; left: -80px; }
-        body::after { width: 250px; height: 250px; background: #fecdd3; bottom: -60px; right: -60px; }
+        body::before { width: 320px; height: 320px; background: #d8b4fe; top: -100px; left: -100px; }
+        body::after { width: 280px; height: 280px; background: #fecdd3; bottom: -80px; right: -80px; }
 
         .card {
             position: relative; z-index: 1;
@@ -35,15 +35,23 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
         .logo {
-            width: 56px; height: 56px; border-radius: 18px;
+            width: 64px; height: 64px; border-radius: 50%;
             background: linear-gradient(135deg, #c4a5f0 0%, #f0a5c4 100%);
             display: flex; align-items: center; justify-content: center;
             font-size: 26px; margin: 0 auto 16px;
             box-shadow: 0 6px 20px rgba(180, 140, 220, 0.35);
+            overflow: hidden;
         }
+        .logo img {
+            width: 100%; height: 100%; object-fit: cover;
+        }
+
         h1 { font-size: 24px; font-weight: 600; text-align: center; margin-bottom: 4px; }
         .subtitle { font-size: 13px; color: #8a7a9a; text-align: center; margin-bottom: 20px; line-height: 1.4; }
-        .section-title { font-size: 12px; color: #8a7a9a; margin-bottom: 8px; text-align: center; text-transform: uppercase; letter-spacing: 0.5px; }
+        .section-title {
+            font-size: 12px; color: #7a6a8a; margin-bottom: 10px; text-align: center;
+            text-transform: uppercase; letter-spacing: 1px; font-weight: 500;
+        }
 
         .mood-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
         .mood-btn {
@@ -59,7 +67,7 @@
         .mood-btn.selected {
             background: linear-gradient(135deg, #c4a5f0 0%, #f0a5c4 100%);
             border-color: transparent; transform: scale(1.08);
-            box-shadow: 0 4px 12px rgba(180, 140, 220, 0.4);
+            box-shadow: 0 0 0 3px rgba(196, 165, 240, 0.4), 0 4px 12px rgba(180, 140, 220, 0.4);
         }
 
         .field-row { display: flex; gap: 10px; margin-bottom: 12px; }
@@ -67,44 +75,55 @@
         .field label { display: block; font-size: 11px; color: #8a7a9a; margin-bottom: 4px; padding-left: 4px; }
         .field input {
             width: 100%; padding: 10px 12px; border-radius: 14px;
-            border: 1.5px solid rgba(255, 255, 255, 0.8);
-            background: rgba(255, 255, 255, 0.5);
+            border: 1.5px solid rgba(200, 180, 220, 0.6);
+            background: rgba(255, 255, 255, 0.65);
             backdrop-filter: blur(10px);
             font-size: 14px; color: #3a3040;
             outline: none; transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(180, 140, 220, 0.1);
         }
-        .field input:focus { background: rgba(255, 255, 255, 0.85); border-color: #c4a5f0; }
+        .field input:focus {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #c4a5f0;
+            box-shadow: 0 2px 10px rgba(180, 140, 220, 0.2);
+        }
         .field input::placeholder { color: #b0a0c0; }
 
         .note-input {
             width: 100%; padding: 12px 16px; border-radius: 16px;
-            border: 1.5px solid rgba(255, 255, 255, 0.8);
-            background: rgba(255, 255, 255, 0.5);
+            border: 1.5px solid rgba(200, 180, 220, 0.6);
+            background: rgba(255, 255, 255, 0.65);
             font-size: 14px; color: #3a3040; margin-bottom: 12px;
             outline: none; transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(180, 140, 220, 0.1);
         }
         .note-input::placeholder { color: #b0a0c0; }
-        .note-input:focus { background: rgba(255, 255, 255, 0.85); border-color: #c4a5f0; }
+        .note-input:focus {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #c4a5f0;
+            box-shadow: 0 2px 10px rgba(180, 140, 220, 0.2);
+        }
 
         .primary-btn {
             width: 100%; padding: 13px; border-radius: 16px;
             border: none; background: linear-gradient(135deg, #b894e8 0%, #e89ab8 100%);
             color: white; font-size: 15px; font-weight: 600;
             cursor: pointer; transition: all 0.25s;
-            box-shadow: 0 6px 20px rgba(180, 140, 220, 0.35);
+            box-shadow: 0 8px 24px rgba(180, 140, 220, 0.45);
         }
-        .primary-btn:hover { transform: translateY(-2px); }
+        .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(180, 140, 220, 0.55); }
         .primary-btn:active { transform: translateY(0) scale(0.98); }
 
         .secondary-btn {
             width: 100%; padding: 11px; border-radius: 16px;
             border: 1.5px solid rgba(180, 140, 220, 0.4);
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.5);
             color: #7a5a9a; font-size: 14px; font-weight: 500;
             cursor: pointer; transition: all 0.25s;
             margin-top: 10px;
+            box-shadow: 0 2px 6px rgba(180, 140, 220, 0.1);
         }
-        .secondary-btn:hover { background: rgba(255, 255, 255, 0.7); }
+        .secondary-btn:hover { background: rgba(255, 255, 255, 0.8); }
 
         .saved-message {
             margin-top: 10px; text-align: center;
@@ -122,9 +141,10 @@
         .history-item {
             display: flex; align-items: center; gap: 10px;
             padding: 8px 12px;
-            background: rgba(255, 255, 255, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
             border-radius: 12px; font-size: 12px;
+            box-shadow: 0 2px 4px rgba(180, 140, 220, 0.08);
         }
         .history-date { color: #8a7a9a; font-size: 11px; min-width: 44px; }
         .history-mood { font-size: 16px; }
@@ -193,8 +213,8 @@
 
         .cycle-info {
             padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
             border-radius: 16px;
             font-size: 13px; color: #5a4a6a; line-height: 1.5;
             margin-bottom: 12px;
@@ -203,12 +223,12 @@
         .back-btn {
             width: 100%; padding: 11px; border-radius: 16px;
             border: 1.5px solid rgba(180, 140, 220, 0.4);
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.5);
             color: #7a5a9a; font-size: 14px; font-weight: 500;
             cursor: pointer; transition: all 0.25s;
             margin-top: 8px;
         }
-        .back-btn:hover { background: rgba(255, 255, 255, 0.7); }
+        .back-btn:hover { background: rgba(255, 255, 255, 0.8); }
 
         /* Экран чата */
         .chat-screen { display: none; }
@@ -232,7 +252,7 @@
         }
         .chat-msg.bot {
             align-self: flex-start;
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.8);
             color: #3a3040;
             border: 1px solid rgba(255, 255, 255, 0.9);
             border-bottom-left-radius: 4px;
@@ -246,12 +266,12 @@
         }
         .chat-input {
             flex: 1; padding: 12px 16px; border-radius: 16px;
-            border: 1.5px solid rgba(255, 255, 255, 0.8);
-            background: rgba(255, 255, 255, 0.5);
+            border: 1.5px solid rgba(200, 180, 220, 0.6);
+            background: rgba(255, 255, 255, 0.65);
             font-size: 14px; color: #3a3040;
             outline: none;
         }
-        .chat-input:focus { background: rgba(255, 255, 255, 0.85); border-color: #c4a5f0; }
+        .chat-input:focus { background: rgba(255, 255, 255, 0.95); border-color: #c4a5f0; }
         .chat-send-btn {
             width: 44px; height: 44px; border-radius: 16px;
             border: none; background: linear-gradient(135deg, #b894e8 0%, #e89ab8 100%);
@@ -266,9 +286,7 @@
     <div class="card">
         <!-- Главный экран -->
         <div class="main-screen" id="mainScreen">
-            <div class="logo">
-    <img src="avatar.jpg" alt="Нэя" style="width:100%;height:100%;object-fit:cover;border-radius:18px;">
-</div>
+            <div class="logo"><img src="avatar.jpg" alt="Нэя"></div>
             <h1>Нэя</h1>
             <p class="subtitle">Твой личный дневник настроения,<br>сна, энергии и цикла</p>
 
@@ -675,71 +693,4 @@
 
         function openChat() {
             document.getElementById('mainScreen').classList.add('hidden');
-            document.getElementById('chatScreen').classList.add('active');
-        }
-
-        function closeChat() {
-            document.getElementById('chatScreen').classList.remove('active');
-            document.getElementById('mainScreen').classList.remove('hidden');
-        }
-
-        async function sendChat() {
-            const input = document.getElementById('chatInput');
-            const message = input.value.trim();
-            if (!message) return;
-
-            const messages = document.getElementById('chatMessages');
-            const sendBtn = document.getElementById('chatSendBtn');
-
-            // Добавляем сообщение пользователя
-            const userMsg = document.createElement('div');
-            userMsg.className = 'chat-msg user';
-            userMsg.textContent = message;
-            messages.appendChild(userMsg);
-            messages.scrollTop = messages.scrollHeight;
-
-            input.value = '';
-            sendBtn.disabled = true;
-
-            // Индикатор "печатает..."
-            const typingMsg = document.createElement('div');
-            typingMsg.className = 'chat-msg bot typing';
-            typingMsg.textContent = 'Нэя печатает...';
-            messages.appendChild(typingMsg);
-            messages.scrollTop = messages.scrollHeight;
-
-            try {
-                const response = await fetch(CHAT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: message,
-                        context: buildContext()
-                    })
-                });
-                const data = await response.json();
-                typingMsg.remove();
-
-                const botMsg = document.createElement('div');
-                botMsg.className = 'chat-msg bot';
-                botMsg.textContent = data.reply || 'Не удалось получить ответ.';
-                messages.appendChild(botMsg);
-                messages.scrollTop = messages.scrollHeight;
-            } catch (e) {
-                typingMsg.remove();
-                const errMsg = document.createElement('div');
-                errMsg.className = 'chat-msg bot';
-                errMsg.textContent = 'Сервер недоступен. Попробуй позже.';
-                messages.appendChild(errMsg);
-                messages.scrollTop = messages.scrollHeight;
-            }
-
-            sendBtn.disabled = false;
-        }
-
-        // Инициализация
-        renderHistory();
-        renderChart();
-    </script>
-</body>
-</html>
+            document.getElementById
