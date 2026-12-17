@@ -47,20 +47,13 @@
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.04); }
         }
-        .logo img {
-            width: 100%; height: 100%; object-fit: cover;
-        }
+        .logo img { width: 100%; height: 100%; object-fit: cover; }
 
         h1 {
-            font-size: 26px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 4px;
+            font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 4px;
             background: linear-gradient(135deg, #8b6bb8 0%, #d88aa8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: -0.3px;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; letter-spacing: -0.3px;
         }
         .subtitle { font-size: 13px; color: #8a7a9a; text-align: center; margin-bottom: 20px; line-height: 1.4; }
         .section-title {
@@ -171,10 +164,7 @@
         .cycle-screen.active { display: block; }
         .main-screen.hidden { display: none; }
 
-        .calendar-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 12px;
-        }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .calendar-title { font-size: 15px; font-weight: 600; color: #5a4a6a; }
         .calendar-nav {
             width: 32px; height: 32px; border-radius: 10px;
@@ -182,14 +172,8 @@
             background: rgba(255, 255, 255, 0.5);
             color: #7a5a9a; font-size: 16px; cursor: pointer;
         }
-        .calendar-grid {
-            display: grid; grid-template-columns: repeat(7, 1fr);
-            gap: 4px; margin-bottom: 16px;
-        }
-        .calendar-weekday {
-            text-align: center; font-size: 10px; color: #a090b0;
-            padding: 4px 0;
-        }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 16px; }
+        .calendar-weekday { text-align: center; font-size: 10px; color: #a090b0; padding: 4px 0; }
         .calendar-day {
             aspect-ratio: 1; border-radius: 10px;
             display: flex; align-items: center; justify-content: center;
@@ -200,31 +184,14 @@
         }
         .calendar-day:hover { background: rgba(255, 255, 255, 0.7); }
         .calendar-day.empty { background: transparent; cursor: default; }
-        .calendar-day.period {
-            background: linear-gradient(135deg, #f0a5c4 0%, #e89ab8 100%);
-            color: white; font-weight: 600;
-        }
-        .calendar-day.ovulation {
-            background: rgba(196, 165, 240, 0.5);
-            border-color: #b894e8;
-        }
+        .calendar-day.period { background: linear-gradient(135deg, #f0a5c4 0%, #e89ab8 100%); color: white; font-weight: 600; }
+        .calendar-day.ovulation { background: rgba(196, 165, 240, 0.5); border-color: #b894e8; }
         .calendar-day.today { border-color: #b894e8; font-weight: 600; }
-        .calendar-day.predicted {
-            background: rgba(240, 165, 196, 0.3);
-            border: 1px dashed #e89ab8;
-        }
+        .calendar-day.predicted { background: rgba(240, 165, 196, 0.3); border: 1px dashed #e89ab8; }
 
-        .phase-legend {
-            display: flex; flex-wrap: wrap; gap: 8px;
-            justify-content: center; margin-bottom: 16px;
-        }
-        .legend-item {
-            display: flex; align-items: center; gap: 4px;
-            font-size: 10px; color: #8a7a9a;
-        }
-        .legend-dot {
-            width: 10px; height: 10px; border-radius: 3px;
-        }
+        .phase-legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+        .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #8a7a9a; }
+        .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
 
         .cycle-info {
             padding: 12px 16px;
@@ -272,13 +239,9 @@
             border: 1px solid rgba(255, 255, 255, 0.9);
             border-bottom-left-radius: 4px;
         }
-        .chat-msg.typing {
-            color: #a090b0; font-style: italic;
-        }
+        .chat-msg.typing { color: #a090b0; font-style: italic; }
 
-        .chat-input-row {
-            display: flex; gap: 8px; align-items: center;
-        }
+        .chat-input-row { display: flex; gap: 8px; align-items: center; }
         .chat-input {
             flex: 1; padding: 12px 16px; border-radius: 16px;
             border: 1.5px solid rgba(200, 180, 220, 0.6);
@@ -399,6 +362,9 @@
     <script>
         const SERVER_URL = 'https://neya-server.de4.netrun.io/analyze';
         const CHAT_URL = 'https://neya-server.de4.netrun.io/chat';
+        const ENTRIES_URL = 'https://neya-server.de4.netrun.io/entries';
+        const USER_ID = 'default';
+
         let selectedMood = null;
         const MOOD_EMOJIS = { 1: '😔', 2: '😐', 3: '🙂', 4: '😊', 5: '😄' };
         const DAY_NAMES = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
@@ -423,6 +389,10 @@
             return JSON.parse(localStorage.getItem('neya_entries') || '[]');
         }
 
+        function setEntries(entries) {
+            localStorage.setItem('neya_entries', JSON.stringify(entries));
+        }
+
         function getCycleDates() {
             return JSON.parse(localStorage.getItem('neya_cycle_dates') || '[]');
         }
@@ -445,6 +415,22 @@
             }).join('\n');
         }
 
+        async function syncFromServer() {
+            try {
+                const response = await fetch(`${ENTRIES_URL}?user_id=${USER_ID}`);
+                if (response.ok) {
+                    const serverEntries = await response.json();
+                    if (Array.isArray(serverEntries) && serverEntries.length > 0) {
+                        setEntries(serverEntries);
+                        renderHistory();
+                        renderChart();
+                    }
+                }
+            } catch (e) {
+                console.warn('Сервер недоступен, используем локальные данные:', e);
+            }
+        }
+
         async function saveEntry() {
             const note = document.getElementById('note').value.trim();
             if (!selectedMood) {
@@ -465,18 +451,31 @@
                 stress: stressVal ? parseInt(stressVal) : null,
                 cycle_day: cycleVal ? parseInt(cycleVal) : null,
                 note: note,
-                timestamp: Date.now()
+                timestamp: Math.floor(Date.now() / 1000),
+                user_id: USER_ID
             };
 
             const entries = getEntries();
             entries.push(entry);
-            localStorage.setItem('neya_entries', JSON.stringify(entries));
+            setEntries(entries);
 
             showMessage('Записано ✨');
             ['sleep', 'energy', 'stress', 'cycle', 'note'].forEach(id => document.getElementById(id).value = '');
             renderHistory();
             renderChart();
 
+            // Отправляем на сервер
+            try {
+                await fetch(ENTRIES_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(entry)
+                });
+            } catch (e) {
+                console.warn('Не удалось отправить запись на сервер:', e);
+            }
+
+            // Отправляем на анализ
             try {
                 const response = await fetch(SERVER_URL, {
                     method: 'POST',
@@ -496,7 +495,7 @@
                     showMessage(data.text);
                 }
             } catch (e) {
-                console.warn('Сервер недоступен:', e);
+                console.warn('Сервер анализа недоступен:', e);
             }
         }
 
@@ -771,6 +770,7 @@
         // Инициализация
         renderHistory();
         renderChart();
+        syncFromServer();
     </script>
 </body>
 </html>
