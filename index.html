@@ -269,6 +269,33 @@
             box-shadow: 0 4px 12px rgba(180, 140, 220, 0.35);
         }
         .chat-send-btn:disabled { opacity: 0.5; cursor: default; }
+
+        /* Экран отчёта */
+        .report-screen { display: none; }
+        .report-screen.active { display: block; }
+
+        .report-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px; margin-bottom: 16px;
+        }
+        .report-card {
+            padding: 14px 12px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(180, 140, 220, 0.1);
+        }
+        .report-card-label { font-size: 11px; color: #8a7a9a; margin-bottom: 4px; }
+        .report-card-value { font-size: 20px; font-weight: 600; color: #5a4a6a; }
+        .report-summary {
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 16px;
+            font-size: 13px; color: #5a4a6a; line-height: 1.5;
+            margin-bottom: 12px;
+        }
     </style>
 </head>
 <body>
@@ -281,6 +308,7 @@
 
             <button class="secondary-btn" onclick="openCycle()">📅 Календарь цикла</button>
             <button class="secondary-btn" onclick="openChat()">💬 Приватный чат с Нэей</button>
+            <button class="secondary-btn" onclick="openReport()">📊 Отчёт за месяц</button>
 
             <div class="divider"></div>
 
@@ -370,12 +398,24 @@
 
             <button class="back-btn" onclick="closeChat()">← Назад</button>
         </div>
+
+        <!-- Экран отчёта -->
+        <div class="report-screen" id="reportScreen">
+            <h1>Отчёт за месяц</h1>
+            <p class="subtitle">Твои паттерны за последние 30 дней</p>
+
+            <div class="report-grid" id="reportGrid"></div>
+            <div class="report-summary" id="reportSummary">Загрузка...</div>
+
+            <button class="back-btn" onclick="closeReport()">← Назад</button>
+        </div>
     </div>
 
     <script>
         const SERVER_URL = 'https://neya-server.de4.netrun.io/analyze';
         const CHAT_URL = 'https://neya-server.de4.netrun.io/chat';
         const ENTRIES_URL = 'https://neya-server.de4.netrun.io/entries';
+        const REPORT_URL = 'https://neya-server.de4.netrun.io/report';
         const USER_ID = 'default';
 
         let selectedMood = null;
@@ -787,6 +827,61 @@
             }
 
             sendBtn.disabled = false;
+        }
+
+        // ===== Экран отчёта =====
+
+        function openReport() {
+            document.getElementById('mainScreen').classList.add('hidden');
+            document.getElementById('reportScreen').classList.add('active');
+            loadReport();
+        }
+
+        function closeReport() {
+            document.getElementById('reportScreen').classList.remove('active');
+            document.getElementById('mainScreen').classList.remove('hidden');
+        }
+
+        async function loadReport() {
+            const grid = document.getElementById('reportGrid');
+            const summaryEl = document.getElementById('reportSummary');
+            grid.innerHTML = '';
+            summaryEl.textContent = 'Загрузка...';
+
+            try {
+                const response = await fetch(`${REPORT_URL}?user_id=${USER_ID}`);
+                if (!response.ok) {
+                    summaryEl.textContent = 'Не удалось загрузить отчёт.';
+                    return;
+                }
+                const data = await response.json();
+
+                if (!data.days_count || data.days_count === 0) {
+                    summaryEl.textContent = data.summary || 'Пока нет записей — начни вести дневник, и отчёт появится через несколько дней.';
+                    return;
+                }
+
+                const cards = [
+                    { label: 'Записей', value: data.days_count },
+                    { label: 'Ср. настроение', value: data.avg_mood ? data.avg_mood.toFixed(1) : '—' },
+                    { label: 'Ср. сон (ч)', value: data.avg_sleep ? data.avg_sleep.toFixed(1) : '—' },
+                    { label: 'Ср. энергия', value: data.avg_energy ? data.avg_energy.toFixed(1) : '—' },
+                    { label: 'Ср. стресс', value: data.avg_stress ? data.avg_stress.toFixed(1) : '—' },
+                    { label: 'Дней низк. настр.', value: data.low_mood_days },
+                    { label: 'Дней коротк. сна', value: data.short_sleep_days },
+                ];
+
+                grid.innerHTML = cards.map(c => `
+                    <div class="report-card">
+                        <div class="report-card-label">${c.label}</div>
+                        <div class="report-card-value">${c.value}</div>
+                    </div>
+                `).join('');
+
+                summaryEl.textContent = data.summary || '';
+            } catch (e) {
+                summaryEl.textContent = 'Сервер недоступен. Попробуй позже.';
+            }
         }
 
         // Инициализация
