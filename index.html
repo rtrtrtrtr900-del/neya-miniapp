@@ -328,6 +328,19 @@
             font-size: 14px;
             background: rgba(255, 255, 255, 0.5);
         }
+
+        /* Сон vs Энергия */
+        .sleep-energy-chart { margin-bottom: 16px; }
+        .sleep-energy-svg { width: 100%; height: 120px; display: block; overflow: visible; }
+        .sleep-energy-legend {
+            display: flex; gap: 12px; justify-content: center;
+            font-size: 10px; color: #7a6a8a; margin-top: 4px;
+        }
+        .se-legend-dot {
+            width: 10px; height: 10px; border-radius: 3px; display: inline-block;
+            margin-right: 4px; vertical-align: middle;
+        }
+
         .phase-bars { margin-bottom: 16px; }
         .phase-bar-row {
             display: flex; align-items: center; gap: 8px;
@@ -355,6 +368,33 @@
         }
         .observations h3 { font-size: 12px; color: #6a4a8a; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
         .observations p { margin-bottom: 6px; }
+
+        /* Что на тебя влияет */
+        .factor-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+        .factor-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            font-size: 12px; color: #4a3a6a;
+        }
+        .factor-icon { font-size: 16px; }
+        .factor-text { flex: 1; }
+        .factor-value {
+            font-weight: 700; font-size: 13px; color: #6a3f9a;
+            white-space: nowrap;
+        }
+        .factor-value.negative { color: #d04a6a; }
+        .factor-value.positive { color: #3a8a5a; }
+
+        /* Круговой индикатор фазы */
+        .phase-circle-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 16px; }
+        .phase-circle-svg { width: 140px; height: 140px; }
+        .phase-circle-label {
+            text-align: center; font-size: 12px; color: #6a4a8a;
+            font-weight: 600; margin-top: 4px;
+        }
 
         .share-btn {
             width: 100%; padding: 12px; border-radius: 16px;
@@ -474,6 +514,8 @@
 
             <div class="calendar-grid" id="calendarGrid"></div>
 
+            <div class="phase-circle-wrap" id="phaseCircleWrap"></div>
+
             <div class="phase-legend">
                 <div class="legend-item"><div class="legend-dot" style="background:#f47aa8;"></div> Менструация</div>
                 <div class="legend-item"><div class="legend-dot" style="background:rgba(168,127,240,0.85); border:1px solid #9b6ee8;"></div> Овуляция</div>
@@ -518,8 +560,14 @@
             <p class="section-title">Карта настроения</p>
             <div class="pixel-grid" id="pixelGrid"></div>
 
+            <p class="section-title">Сон и энергия</p>
+            <div class="sleep-energy-chart" id="sleepEnergyChart"></div>
+
             <p class="section-title">Настроение по фазам</p>
             <div class="phase-bars" id="phaseBars"></div>
+
+            <p class="section-title">Что на тебя влияет</p>
+            <div class="factor-list" id="factorList"></div>
 
             <div class="observations" id="observations">
                 <h3>Наблюдения</h3>
@@ -528,6 +576,15 @@
 
             <button class="share-btn" onclick="downloadReport()">📥 Скачать отчёт</button>
             <button class="back-btn" onclick="closeReport()">← Назад</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="reportModal">
+        <div class="modal-box">
+            <div class="modal-title">Отчёт за месяц</div>
+            <textarea class="modal-text" id="reportModalText" readonly></textarea>
+            <button class="modal-btn" onclick="copyReportFromModal()">Скопировать текст</button>
+            <button class="modal-close" onclick="closeReportModal()">Закрыть</button>
         </div>
     </div>
 
@@ -982,6 +1039,8 @@
                     <b>Прогноз следующей:</b> ${nextText}
                 `;
             }
+
+            renderPhaseCircle(document.getElementById('phaseCircleWrap'));
         }
 
         function toggleCycleDate(iso) {
@@ -1005,6 +1064,59 @@
             }
             saveManualOvulationDates(dates);
             renderCalendar();
+        }
+
+        function renderPhaseCircle(container) {
+            const cycleDates = getCycleDates();
+            if (cycleDates.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            const sorted = [...cycleDates].sort();
+            const lastStart = sorted[sorted.length - 1];
+            const today = new Date(getToday());
+            const dayOfCycle = Math.round((today - new Date(lastStart)) / (1000 * 60 * 60 * 24)) + 1;
+
+            const phases = [
+                { name: 'Менструальная', start: 1, end: 5, color: '#f47aa8' },
+                { name: 'Фолликулярная', start: 6, end: 13, color: '#f5b890' },
+                { name: 'Овуляция', start: 14, end: 16, color: '#a87ff0' },
+                { name: 'Лютеиновая', start: 17, end: 28, color: '#d8c8e8' }
+            ];
+
+            const cx = 70, cy = 70, r = 50;
+            let arcs = '';
+            phases.forEach(p => {
+                const startAngle = ((p.start - 1) / 28) * 360;
+                const endAngle = (p.end / 28) * 360;
+                const startRad = (startAngle - 90) * Math.PI / 180;
+                const endRad = (endAngle - 90) * Math.PI / 180;
+                const x1 = cx + r * Math.cos(startRad);
+                const y1 = cy + r * Math.sin(startRad);
+                const x2 = cx + r * Math.cos(endRad);
+                const y2 = cy + r * Math.sin(endRad);
+                const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+                const isCurrent = dayOfCycle >= p.start && dayOfCycle <= p.end;
+                arcs += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${p.color}" opacity="${isCurrent ? 1 : 0.35}" />`;
+            });
+
+            const angle = ((Math.min(Math.max(dayOfCycle, 1), 28) - 0.5) / 28) * 360 - 90;
+            const rad = angle * Math.PI / 180;
+            const dotX = cx + r * Math.cos(rad);
+            const dotY = cy + r * Math.sin(rad);
+
+            const currentPhase = phases.find(p => dayOfCycle >= p.start && dayOfCycle <= p.end);
+
+            container.innerHTML = `
+                <svg class="phase-circle-svg" viewBox="0 0 140 140">
+                    ${arcs}
+                    <circle cx="${dotX}" cy="${dotY}" r="6" fill="white" stroke="#6a3f9a" stroke-width="2.5"/>
+                    <circle cx="${cx}" cy="${cy}" r="24" fill="white" stroke="rgba(160,120,220,0.3)" stroke-width="1"/>
+                    <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="14" font-weight="700" fill="#6a3f9a">${dayOfCycle > 0 ? dayOfCycle : '—'}</text>
+                </svg>
+                <div class="phase-circle-label">${currentPhase ? currentPhase.name : 'Фаза'} · день ${dayOfCycle > 0 ? dayOfCycle : '—'}</div>
+            `;
         }
 
         function openChat() {
@@ -1150,7 +1262,9 @@
                 summaryEl.textContent = data.summary || '';
 
                 renderPixelGrid(pixelGrid);
+                renderSleepEnergyChart(document.getElementById('sleepEnergyChart'));
                 renderPhaseBars(phaseBars, data.mood_by_phase || {});
+                renderFactors(document.getElementById('factorList'));
                 renderObservations(observationsEl);
             } catch (e) {
                 summaryEl.textContent = 'Сервер недоступен. Попробуй позже.';
@@ -1181,6 +1295,71 @@
             }).join('');
         }
 
+        function renderSleepEnergyChart(container) {
+            const entries = getEntries();
+            const today = new Date();
+            const days = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                days.push({ iso, dayName: DAY_NAMES[d.getDay()] });
+            }
+
+            const byDate = {};
+            entries.forEach(e => {
+                if (!byDate[e.date]) byDate[e.date] = { sleep: null, energy: null };
+                if (e.sleep_hours !== null && e.sleep_hours !== undefined) byDate[e.date].sleep = e.sleep_hours;
+                if (e.energy !== null && e.energy !== undefined) byDate[e.date].energy = e.energy;
+            });
+
+            const maxSleep = 12;
+            const maxEnergy = 10;
+            const barW = 22;
+            const chartW = 320;
+            const chartH = 110;
+            const baseY = 85;
+
+            let bars = '';
+            let linePoints = [];
+
+            days.forEach((day, i) => {
+                const x = 30 + i * ((chartW - 60) / 6);
+                const data = byDate[day.iso] || {};
+
+                if (data.sleep !== null) {
+                    const h = Math.min(data.sleep / maxSleep, 1) * 60;
+                    bars += `<rect x="${x - barW / 2}" y="${baseY - h}" width="${barW}" height="${h}" rx="4" fill="rgba(168,127,240,0.55)" />`;
+                }
+
+                if (data.energy !== null) {
+                    const y = baseY - (data.energy / maxEnergy) * 60;
+                    linePoints.push({ x, y });
+                }
+
+                bars += `<text x="${x}" y="${chartH - 4}" text-anchor="middle" font-size="9" fill="#8a78a0">${day.dayName}</text>`;
+            });
+
+            let line = '';
+            if (linePoints.length > 1) {
+                const poly = linePoints.map(p => `${p.x},${p.y}`).join(' ');
+                line = `<polyline points="${poly}" fill="none" stroke="#f08aa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+            }
+            const dots = linePoints.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#f08aa8" stroke="white" stroke-width="1.5"/>`).join('');
+
+            container.innerHTML = `
+                <svg class="sleep-energy-svg" viewBox="0 0 ${chartW} ${chartH}" preserveAspectRatio="xMidYMid meet">
+                    ${bars}
+                    ${line}
+                    ${dots}
+                </svg>
+                <div class="sleep-energy-legend">
+                    <span><span class="se-legend-dot" style="background:rgba(168,127,240,0.55)"></span>Сон (ч)</span>
+                    <span><span class="se-legend-dot" style="background:#f08aa8"></span>Энергия (0–10)</span>
+                </div>
+            `;
+        }
+
         function renderPhaseBars(container, moodByPhase) {
             const phases = Object.entries(moodByPhase);
             if (phases.length === 0) {
@@ -1201,6 +1380,66 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        function renderFactors(container) {
+            const entries = getEntries();
+            const factors = [];
+
+            const lowSleep = entries.filter(e => e.sleep_hours !== null && e.sleep_hours < 6);
+            const normalSleep = entries.filter(e => e.sleep_hours !== null && e.sleep_hours >= 6);
+            if (lowSleep.length >= 2 && normalSleep.length >= 2) {
+                const avgLow = lowSleep.reduce((s, e) => s + e.mood, 0) / lowSleep.length;
+                const avgNorm = normalSleep.reduce((s, e) => s + e.mood, 0) / normalSleep.length;
+                const diff = (avgLow - avgNorm).toFixed(1);
+                factors.push({
+                    icon: '🛏',
+                    text: `Сон < 6ч → настроение ${diff < 0 ? 'ниже' : 'выше'} на ${Math.abs(diff)} балла`,
+                    value: `${diff > 0 ? '+' : ''}${diff}`,
+                    cls: diff < 0 ? 'negative' : 'positive'
+                });
+            }
+
+            const highStress = entries.filter(e => e.stress !== null && e.stress >= 7);
+            const lowStress = entries.filter(e => e.stress !== null && e.stress < 7);
+            if (highStress.length >= 2 && lowStress.length >= 2) {
+                const avgEnergyHigh = highStress.reduce((s, e) => s + (e.energy || 0), 0) / highStress.length;
+                const avgEnergyLow = lowStress.reduce((s, e) => s + (e.energy || 0), 0) / lowStress.length;
+                const diff = (avgEnergyHigh - avgEnergyLow).toFixed(1);
+                factors.push({
+                    icon: '😰',
+                    text: `Стресс ≥ 7 → энергия ${diff < 0 ? 'ниже' : 'выше'} на ${Math.abs(diff)} балла`,
+                    value: `${diff > 0 ? '+' : ''}${diff}`,
+                    cls: diff < 0 ? 'negative' : 'positive'
+                });
+            }
+
+            const cycleStart = entries.filter(e => e.cycle_day && e.cycle_day <= 5);
+            const cycleOther = entries.filter(e => e.cycle_day && e.cycle_day > 5);
+            if (cycleStart.length >= 2 && cycleOther.length >= 2) {
+                const avgMoodStart = cycleStart.reduce((s, e) => s + e.mood, 0) / cycleStart.length;
+                const avgMoodOther = cycleOther.reduce((s, e) => s + e.mood, 0) / cycleOther.length;
+                const diff = (avgMoodStart - avgMoodOther).toFixed(1);
+                factors.push({
+                    icon: '📅',
+                    text: `Дни цикла 1–5 → настроение ${diff < 0 ? 'ниже' : 'выше'} на ${Math.abs(diff)} балла`,
+                    value: `${diff > 0 ? '+' : ''}${diff}`,
+                    cls: diff < 0 ? 'negative' : 'positive'
+                });
+            }
+
+            if (factors.length === 0) {
+                container.innerHTML = '<div class="empty-history">Пока недостаточно данных для расчёта влияния. Добавляй записи.</div>';
+                return;
+            }
+
+            container.innerHTML = factors.map(f => `
+                <div class="factor-item">
+                    <span class="factor-icon">${f.icon}</span>
+                    <span class="factor-text">${f.text}</span>
+                    <span class="factor-value ${f.cls}">${f.value}</span>
+                </div>
+            `).join('');
         }
 
         function renderObservations(container) {
