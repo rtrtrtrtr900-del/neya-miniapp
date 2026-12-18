@@ -58,9 +58,10 @@
         }
         .subtitle { font-size: 13px; color: #7a5aa0; text-align: center; margin-bottom: 20px; line-height: 1.4; font-weight: 500; }
         .section-title {
-            font-size: 12px; color: #6a4a8a; margin-bottom: 10px; text-align: center;
+            font-size: 12px; color: #6a4a8a; margin: 18px 0 12px; text-align: center;
             text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
         }
+        .section-title:first-of-type { margin-top: 0; }
 
         .mood-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
         .mood-btn {
@@ -169,7 +170,7 @@
             padding: 2px 8px;
             border-radius: 8px;
         }
-        .empty-history { text-align: center; color: #9a88b0; font-size: 12px; padding: 12px 0; }
+        .empty-history { text-align: center; color: #7a5aa0; font-size: 13px; padding: 14px 0; line-height: 1.5; }
 
         .cycle-screen { display: none; }
         .cycle-screen.active { display: block; }
@@ -214,7 +215,7 @@
             background: rgba(255, 255, 255, 0.65);
             border: 1.5px solid rgba(255, 255, 255, 0.9);
             border-radius: 16px;
-            font-size: 13px; color: #4a3a6a; line-height: 1.5;
+            font-size: 13px; color: #4a3a6a; line-height: 1.6;
             margin-bottom: 12px;
         }
 
@@ -296,31 +297,33 @@
 
         .report-grid {
             display: grid; grid-template-columns: 1fr 1fr;
-            gap: 10px; margin-bottom: 16px;
+            gap: 12px; margin-bottom: 18px;
         }
         .report-card {
-            padding: 14px 12px;
-            background: rgba(255, 255, 255, 0.65);
-            border: 1.5px solid rgba(255, 255, 255, 0.9);
-            border-radius: 16px;
+            padding: 16px 14px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
             text-align: center;
-            box-shadow: 0 3px 8px rgba(150, 100, 220, 0.15);
+            box-shadow: 0 4px 12px rgba(150, 100, 220, 0.15);
         }
-        .report-card-label { font-size: 11px; color: #7a6a8a; margin-bottom: 4px; }
-        .report-card-value { font-size: 20px; font-weight: 700; color: #4a3a6a; }
+        .report-card-label { font-size: 11px; color: #7a6a8a; margin-bottom: 6px; font-weight: 500; }
+        .report-card-value { font-size: 24px; font-weight: 700; color: #4a3a6a; }
 
         .report-summary {
-            padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.65);
-            border: 1.5px solid rgba(255, 255, 255, 0.9);
-            border-radius: 16px;
-            font-size: 13px; color: #4a3a6a; line-height: 1.5;
-            margin-bottom: 12px;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            font-size: 13px; color: #4a3a6a; line-height: 1.7;
+            margin-bottom: 16px;
         }
+        .report-summary .summary-line { margin-bottom: 4px; }
+        .report-summary .summary-line:last-child { margin-bottom: 0; }
 
         .pixel-grid {
             display: grid; grid-template-columns: repeat(7, 1fr);
-            gap: 4px; margin-bottom: 16px;
+            gap: 4px; margin-bottom: 18px;
         }
         .pixel-day {
             aspect-ratio: 1; border-radius: 8px;
@@ -330,18 +333,18 @@
         }
 
         /* Сон vs Энергия */
-        .sleep-energy-chart { margin-bottom: 16px; }
+        .sleep-energy-chart { margin-bottom: 18px; }
         .sleep-energy-svg { width: 100%; height: 120px; display: block; overflow: visible; }
         .sleep-energy-legend {
-            display: flex; gap: 12px; justify-content: center;
-            font-size: 10px; color: #7a6a8a; margin-top: 4px;
+            display: flex; gap: 14px; justify-content: center;
+            font-size: 10px; color: #7a6a8a; margin-top: 6px;
         }
         .se-legend-dot {
             width: 10px; height: 10px; border-radius: 3px; display: inline-block;
             margin-right: 4px; vertical-align: middle;
         }
 
-        .phase-bars { margin-bottom: 16px; }
+        .phase-bars { margin-bottom: 18px; }
         .phase-bar-row {
             display: flex; align-items: center; gap: 8px;
             margin-bottom: 8px; font-size: 12px; color: #4a3a6a;
@@ -359,41 +362,42 @@
         .phase-bar-value { width: 32px; text-align: right; font-size: 11px; font-weight: 600; }
 
         .observations {
-            padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.65);
-            border: 1.5px solid rgba(255, 255, 255, 0.9);
-            border-radius: 16px;
-            font-size: 13px; color: #4a3a6a; line-height: 1.5;
-            margin-bottom: 12px;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            font-size: 13px; color: #4a3a6a; line-height: 1.6;
+            margin-bottom: 16px;
         }
         .observations h3 { font-size: 12px; color: #6a4a8a; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
         .observations p { margin-bottom: 6px; }
 
         /* Что на тебя влияет */
-        .factor-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+        .factor-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
         .factor-item {
             display: flex; align-items: center; gap: 10px;
-            padding: 10px 12px;
-            background: rgba(255, 255, 255, 0.6);
-            border: 1.5px solid rgba(255, 255, 255, 0.9);
-            border-radius: 12px;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 14px;
             font-size: 12px; color: #4a3a6a;
+            box-shadow: 0 2px 6px rgba(150, 100, 220, 0.1);
         }
-        .factor-icon { font-size: 16px; }
-        .factor-text { flex: 1; }
+        .factor-icon { font-size: 18px; }
+        .factor-text { flex: 1; line-height: 1.4; }
         .factor-value {
-            font-weight: 700; font-size: 13px; color: #6a3f9a;
+            font-weight: 700; font-size: 14px; color: #6a3f9a;
             white-space: nowrap;
         }
         .factor-value.negative { color: #d04a6a; }
         .factor-value.positive { color: #3a8a5a; }
 
         /* Круговой индикатор фазы */
-        .phase-circle-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 16px; }
-        .phase-circle-svg { width: 140px; height: 140px; }
+        .phase-circle-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
+        .phase-circle-svg { width: 150px; height: 150px; }
         .phase-circle-label {
-            text-align: center; font-size: 12px; color: #6a4a8a;
-            font-weight: 600; margin-top: 4px;
+            text-align: center; font-size: 13px; color: #6a4a8a;
+            font-weight: 600; margin-top: 6px;
         }
 
         .share-btn {
@@ -504,7 +508,7 @@
 
         <div class="cycle-screen" id="cycleScreen">
             <h1>Цикл</h1>
-            <p class="subtitle">Отметь начало менструации — Нэя подскажет фазу.<br>Долгий тап по дню — отметить овуляцию.</p>
+            <p class="subtitle">Отметь начало цикла — Нэя подскажет фазу.<br>Долгий тап по дню — овуляция.</p>
 
             <div class="calendar-header">
                 <button class="calendar-nav" onclick="changeMonth(-1)">‹</button>
@@ -523,7 +527,7 @@
             </div>
 
             <div class="cycle-info" id="cycleInfo">
-                Отметь день начала менструации, чтобы увидеть прогноз.
+                Отметь день начала цикла, чтобы увидеть прогноз.
             </div>
 
             <button class="back-btn" onclick="closeCycle()">← Назад</button>
@@ -552,7 +556,7 @@
 
         <div class="report-screen" id="reportScreen">
             <h1>Отчёт за месяц</h1>
-            <p class="subtitle">Твои паттерны за последние 30 дней</p>
+            <p class="subtitle">Твои паттерны за месяц</p>
 
             <div class="report-grid" id="reportGrid"></div>
             <div class="report-summary" id="reportSummary">Загрузка...</div>
@@ -1007,7 +1011,7 @@
 
             const info = document.getElementById('cycleInfo');
             if (cycleDates.length === 0) {
-                info.innerHTML = 'Отметь день начала менструации, чтобы увидеть прогноз.';
+                info.innerHTML = 'Отметь день начала цикла, чтобы увидеть прогноз.';
             } else {
                 const today = new Date(todayStr);
                 const lastStartDate = new Date(lastStart);
@@ -1085,7 +1089,7 @@
                 { name: 'Лютеиновая', start: 17, end: 28, color: '#d8c8e8' }
             ];
 
-            const cx = 70, cy = 70, r = 50;
+            const cx = 75, cy = 75, r = 55;
             let arcs = '';
             phases.forEach(p => {
                 const startAngle = ((p.start - 1) / 28) * 360;
@@ -1098,7 +1102,7 @@
                 const y2 = cy + r * Math.sin(endRad);
                 const largeArc = endAngle - startAngle > 180 ? 1 : 0;
                 const isCurrent = dayOfCycle >= p.start && dayOfCycle <= p.end;
-                arcs += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${p.color}" opacity="${isCurrent ? 1 : 0.35}" />`;
+                arcs += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${p.color}" opacity="${isCurrent ? 1 : 0.25}" />`;
             });
 
             const angle = ((Math.min(Math.max(dayOfCycle, 1), 28) - 0.5) / 28) * 360 - 90;
@@ -1109,11 +1113,11 @@
             const currentPhase = phases.find(p => dayOfCycle >= p.start && dayOfCycle <= p.end);
 
             container.innerHTML = `
-                <svg class="phase-circle-svg" viewBox="0 0 140 140">
+                <svg class="phase-circle-svg" viewBox="0 0 150 150">
                     ${arcs}
-                    <circle cx="${dotX}" cy="${dotY}" r="6" fill="white" stroke="#6a3f9a" stroke-width="2.5"/>
-                    <circle cx="${cx}" cy="${cy}" r="24" fill="white" stroke="rgba(160,120,220,0.3)" stroke-width="1"/>
-                    <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="14" font-weight="700" fill="#6a3f9a">${dayOfCycle > 0 ? dayOfCycle : '—'}</text>
+                    <circle cx="${dotX}" cy="${dotY}" r="7" fill="white" stroke="#6a3f9a" stroke-width="3"/>
+                    <circle cx="${cx}" cy="${cy}" r="26" fill="white" stroke="rgba(160,120,220,0.35)" stroke-width="1.5"/>
+                    <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="16" font-weight="700" fill="#6a3f9a">${dayOfCycle > 0 ? dayOfCycle : '—'}</text>
                 </svg>
                 <div class="phase-circle-label">${currentPhase ? currentPhase.name : 'Фаза'} · день ${dayOfCycle > 0 ? dayOfCycle : '—'}</div>
             `;
@@ -1259,7 +1263,9 @@
                     </div>
                 `).join('');
 
-                summaryEl.textContent = data.summary || '';
+                // summary разбиваем на строки
+                const summaryLines = (data.summary || '').split('. ').filter(s => s.trim().length > 0);
+                summaryEl.innerHTML = summaryLines.map(l => `<div class="summary-line">${escapeHtml(l)}${l.endsWith('.') ? '' : '.'}</div>`).join('');
 
                 renderPixelGrid(pixelGrid);
                 renderSleepEnergyChart(document.getElementById('sleepEnergyChart'));
@@ -1329,7 +1335,7 @@
 
                 if (data.sleep !== null) {
                     const h = Math.min(data.sleep / maxSleep, 1) * 60;
-                    bars += `<rect x="${x - barW / 2}" y="${baseY - h}" width="${barW}" height="${h}" rx="4" fill="rgba(168,127,240,0.55)" />`;
+                    bars += `<rect x="${x - barW / 2}" y="${baseY - h}" width="${barW}" height="${h}" rx="4" fill="rgba(168,127,240,0.35)" />`;
                 }
 
                 if (data.energy !== null) {
@@ -1343,9 +1349,9 @@
             let line = '';
             if (linePoints.length > 1) {
                 const poly = linePoints.map(p => `${p.x},${p.y}`).join(' ');
-                line = `<polyline points="${poly}" fill="none" stroke="#f08aa8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+                line = `<polyline points="${poly}" fill="none" stroke="#f08aa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
             }
-            const dots = linePoints.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#f08aa8" stroke="white" stroke-width="1.5"/>`).join('');
+            const dots = linePoints.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#f08aa8" stroke="white" stroke-width="1.5"/>`).join('');
 
             container.innerHTML = `
                 <svg class="sleep-energy-svg" viewBox="0 0 ${chartW} ${chartH}" preserveAspectRatio="xMidYMid meet">
@@ -1354,7 +1360,7 @@
                     ${dots}
                 </svg>
                 <div class="sleep-energy-legend">
-                    <span><span class="se-legend-dot" style="background:rgba(168,127,240,0.55)"></span>Сон (ч)</span>
+                    <span><span class="se-legend-dot" style="background:rgba(168,127,240,0.35)"></span>Сон (ч)</span>
                     <span><span class="se-legend-dot" style="background:#f08aa8"></span>Энергия (0–10)</span>
                 </div>
             `;
@@ -1429,7 +1435,7 @@
             }
 
             if (factors.length === 0) {
-                container.innerHTML = '<div class="empty-history">Пока недостаточно данных для расчёта влияния. Добавляй записи.</div>';
+                container.innerHTML = '<div class="empty-history">📊 Пока мало данных. Добавь ещё пару записей — и здесь появятся твои паттерны.</div>';
                 return;
             }
 
@@ -1461,7 +1467,7 @@
             }
 
             if (obs.length === 0) {
-                obs.push('Пока недостаточно данных для наблюдений. Добавляй записи — и здесь появятся паттерны.');
+                obs.push('Наблюдения появятся, когда накопится 2–3 записи с разным сном и стрессом.');
             }
 
             container.innerHTML = '<h3>Наблюдения</h3>' + obs.map(o => `<p>${o}</p>`).join('');
