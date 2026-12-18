@@ -422,7 +422,6 @@
         .factor-value.negative { color: #d04a6a; }
         .factor-value.positive { color: #3a8a5a; }
 
-        /* Тренды */
         .trends-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
         .trend-item {
             display: flex; align-items: center; gap: 10px;
@@ -561,6 +560,7 @@
 
             <button class="secondary-btn" onclick="shareApp()">💌 Поделиться Нэей с подружками</button>
             <button class="secondary-btn" onclick="contactDeveloper()">💬 Помоги нам стать лучше</button>
+            <button class="secondary-btn" id="remindBtn" onclick="toggleRemind()">🔔 Напоминать мне раз в день</button>
         </div>
 
         <div class="cycle-screen" id="cycleScreen">
@@ -659,6 +659,7 @@
         const ENTRIES_URL = 'https://neya-server.de4.netrun.io/entries';
         const REPORT_URL = 'https://neya-server.de4.netrun.io/report';
         const WEEKLY_URL = 'https://neya-server.de4.netrun.io/weekly';
+        const REMIND_CONSENT_URL = 'https://neya-server.de4.netrun.io/remind/consent';
         const BOT_LINK = 'https://max.ru/se1000007367_bot';
         const FEEDBACK_BOT_LINK = 'https://max.ru/se1000007367_1_bot';
 
@@ -1027,7 +1028,6 @@
                 predictedOvulation = d.toISOString().slice(0, 10);
             }
 
-            // Фертильное окно: 5 дней до овуляции + день овуляции
             let fertileStart = null;
             let fertileEnd = null;
             if (predictedOvulation) {
@@ -1137,7 +1137,6 @@
                     }
                 }
 
-                // Шанс беременности
                 let chanceText = '—';
                 if (fertileStart && fertileEnd) {
                     if (todayStr >= fertileStart && todayStr <= fertileEnd) {
@@ -1667,9 +1666,43 @@
             window.open(FEEDBACK_BOT_LINK, '_blank');
         }
 
+        // ===== НАПОМИНАНИЯ =====
+        function getRemindConsent() {
+            return localStorage.getItem('neya_remind') === '1';
+        }
+
+        function updateRemindBtn() {
+            const btn = document.getElementById('remindBtn');
+            if (!btn) return;
+            if (getRemindConsent()) {
+                btn.textContent = '🔔 Напоминания включены (нажми, чтобы выключить)';
+                btn.style.background = 'rgba(168, 127, 240, 0.25)';
+            } else {
+                btn.textContent = '🔔 Напоминать мне раз в день';
+                btn.style.background = 'rgba(255, 255, 255, 0.65)';
+            }
+        }
+
+        async function toggleRemind() {
+            const enabled = !getRemindConsent();
+            localStorage.setItem('neya_remind', enabled ? '1' : '0');
+            updateRemindBtn();
+
+            try {
+                await fetch(REMIND_CONSENT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: USER_ID, enabled: enabled })
+                });
+            } catch (e) {
+                console.warn('Не удалось сохранить согласие на сервере:', e);
+            }
+        }
+
         renderHistory();
         renderChart();
         syncFromServer();
+        updateRemindBtn();
     </script>
 </body>
 </html>
