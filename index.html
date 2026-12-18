@@ -454,7 +454,7 @@
 
             <div class="divider"></div>
 
-            <button class="secondary-btn" onclick="shareApp()">💌 Поделиться Нэей с друзьями</button>
+            <button class="secondary-btn" onclick="shareApp()">💌 Поделиться Нэей с подружками</button>
             <button class="secondary-btn" onclick="contactDeveloper()">💬 Написать разработчику</button>
         </div>
 
@@ -523,6 +523,7 @@
             </div>
 
             <button class="share-btn" onclick="shareReport()">📤 Поделиться отчётом</button>
+            <button class="share-btn" onclick="downloadReport()">📥 Скачать отчёт</button>
             <button class="back-btn" onclick="closeReport()">← Назад</button>
         </div>
     </div>
@@ -1172,23 +1173,44 @@
             container.innerHTML = '<h3>Наблюдения</h3>' + obs.map(o => `<p>${o}</p>`).join('');
         }
 
+        function buildReportText() {
+            const d = lastReportData;
+            if (!d) return '';
+            return `Нэя — отчёт за месяц\n\nЗаписей: ${d.days_count}\nСр. настроение: ${d.avg_mood ? d.avg_mood.toFixed(1) : '—'}\nСр. сон: ${d.avg_sleep ? d.avg_sleep.toFixed(1) : '—'} ч\nСр. энергия: ${d.avg_energy ? d.avg_energy.toFixed(1) : '—'}\nСр. стресс: ${d.avg_stress ? d.avg_stress.toFixed(1) : '—'}\n\n${d.summary}`;
+        }
+
         function shareReport() {
             if (!lastReportData) {
                 alert('Отчёт ещё не загружен.');
                 return;
             }
-            const d = lastReportData;
-            const text = `Нэя — отчёт за месяц\n\nЗаписей: ${d.days_count}\nСр. настроение: ${d.avg_mood ? d.avg_mood.toFixed(1) : '—'}\nСр. сон: ${d.avg_sleep ? d.avg_sleep.toFixed(1) : '—'} ч\nСр. энергия: ${d.avg_energy ? d.avg_energy.toFixed(1) : '—'}\nСр. стресс: ${d.avg_stress ? d.avg_stress.toFixed(1) : '—'}\n\n${d.summary}`;
-
+            const text = buildReportText();
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(text).then(() => {
-                    alert('Отчёт скопирован в буфер обмена');
+                    openReportModal(text);
                 }).catch(() => {
                     openReportModal(text);
                 });
             } else {
                 openReportModal(text);
             }
+        }
+
+        function downloadReport() {
+            if (!lastReportData) {
+                alert('Отчёт ещё не загружен.');
+                return;
+            }
+            const text = buildReportText();
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'neya-report.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         }
 
         function openReportModal(text) {
@@ -1212,7 +1234,20 @@
         }
 
         function shareApp() {
-            window.open(BOT_LINK, '_blank');
+            const shareText = 'Попробуй Нэю — дневник настроения, сна и цикла';
+            if (window.WebApp && window.WebApp.shareMaxContent) {
+                window.WebApp.shareMaxContent({
+                    text: shareText,
+                    link: BOT_LINK
+                }).then(({status}) => {
+                    if (status === 'shared') console.log('Отправлено');
+                }).catch(err => {
+                    console.error('Ошибка шеринга:', err);
+                    window.open(BOT_LINK, '_blank');
+                });
+            } else {
+                window.open(BOT_LINK, '_blank');
+            }
         }
 
         function contactDeveloper() {
