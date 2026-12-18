@@ -39,7 +39,7 @@
             width: 68px; height: 68px; border-radius: 50%;
             background: linear-gradient(135deg, #b18cf5 0%, #f48fb1 100%);
             display: flex; align-items: center; justify-content: center;
-            font-size: 26px; margin: 0 auto 10px;
+            font-size: 26px; margin: 0 auto 16px;
             box-shadow: 0 8px 24px rgba(150, 100, 220, 0.45);
             overflow: hidden;
             animation: breathe 3.5s ease-in-out infinite;
@@ -50,19 +50,13 @@
         }
         .logo img { width: 100%; height: 100%; object-fit: cover; }
 
-        .logo-caption {
-            text-align: center; font-size: 11px; color: #7a5aa0;
-            letter-spacing: 0.3px; margin-bottom: 8px;
-            font-weight: 500;
-        }
-
         h1 {
-            font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 4px;
+            font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 6px;
             background: linear-gradient(135deg, #7a4fd0 0%, #e07a9a 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text; letter-spacing: -0.3px;
         }
-        .subtitle { font-size: 13px; color: #7a6a8a; text-align: center; margin-bottom: 20px; line-height: 1.4; }
+        .subtitle { font-size: 13px; color: #7a5aa0; text-align: center; margin-bottom: 20px; line-height: 1.4; font-weight: 500; }
         .section-title {
             font-size: 12px; color: #6a4a8a; margin-bottom: 10px; text-align: center;
             text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
@@ -199,6 +193,9 @@
             border: 1px solid transparent;
             cursor: pointer; transition: all 0.2s;
             position: relative;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
         }
         .calendar-day:hover { background: rgba(255, 255, 255, 0.9); }
         .calendar-day.empty { background: transparent; cursor: default; }
@@ -407,9 +404,8 @@
     <div class="card">
         <div class="main-screen" id="mainScreen">
             <div class="logo"><img src="avatar.jpg" alt="Нэя"></div>
-            <div class="logo-caption">Анонимный AI дневник женского здоровья</div>
             <h1>Нэя</h1>
-            <p class="subtitle">Твой личный дневник настроения,<br>сна, энергии и цикла</p>
+            <p class="subtitle">Анонимный AI дневник женского здоровья</p>
 
             <button class="secondary-btn" onclick="openCycle()">📅 Календарь цикла</button>
             <button class="secondary-btn" onclick="openChat()">💬 Приватный чат с Нэей</button>
@@ -551,9 +547,32 @@
         const ENTRIES_URL = 'https://neya-server.de4.netrun.io/entries';
         const REPORT_URL = 'https://neya-server.de4.netrun.io/report';
         const WEEKLY_URL = 'https://neya-server.de4.netrun.io/weekly';
-        const USER_ID = 'default';
         const BOT_LINK = 'https://max.ru/se1000007367_bot';
         const FEEDBACK_BOT_LINK = 'https://max.ru/se1000007367_1_bot';
+
+        // ===== USER ID =====
+        function getUserId() {
+            let uid = localStorage.getItem('neya_user_id');
+            if (uid) return uid;
+
+            try {
+                if (window.WebApp && window.WebApp.initDataUnsafe &&
+                    window.WebApp.initDataUnsafe.user &&
+                    window.WebApp.initDataUnsafe.user.id) {
+                    uid = 'max_' + window.WebApp.initDataUnsafe.user.id;
+                }
+            } catch (e) {
+                console.warn('MAX user id недоступен:', e);
+            }
+
+            if (!uid) {
+                uid = 'local_' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '_' + Math.random().toString(36).slice(2));
+            }
+            localStorage.setItem('neya_user_id', uid);
+            return uid;
+        }
+
+        const USER_ID = getUserId();
 
         let selectedMood = null;
         const MOOD_EMOJIS = { 1: '😔', 2: '😐', 3: '🙂', 4: '😊', 5: '😄' };
@@ -566,15 +585,19 @@
         let currentYear = new Date().getFullYear();
         let lastReportData = null;
 
+        // ===== ЛОКАЛЬНАЯ ДАТА =====
+        function getToday() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
         function selectMood(el, value) {
             document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
             el.classList.add('selected');
             selectedMood = value;
-        }
-
-        function getToday() {
-            const d = new Date();
-            return d.toISOString().slice(0, 10);
         }
 
         function getEntries() {
@@ -607,8 +630,8 @@
             return entries.map(e => {
                 const parts = [`${e.date}: настроение ${e.mood}`];
                 if (e.sleep_hours) parts.push(`сон ${e.sleep_hours}ч`);
-                if (e.energy) parts.push(`энергия ${e.energy}`);
-                if (e.stress) parts.push(`стресс ${e.stress}`);
+                if (e.energy !== null && e.energy !== undefined) parts.push(`энергия ${e.energy}`);
+                if (e.stress !== null && e.stress !== undefined) parts.push(`стресс ${e.stress}`);
                 if (e.cycle_day) parts.push(`день цикла ${e.cycle_day}`);
                 if (e.note) parts.push(`заметка: ${e.note}`);
                 return parts.join(', ');
@@ -617,7 +640,7 @@
 
         async function syncFromServer() {
             try {
-                const response = await fetch(`${ENTRIES_URL}?user_id=${USER_ID}`);
+                const response = await fetch(`${ENTRIES_URL}?user_id=${encodeURIComponent(USER_ID)}`);
                 if (response.ok) {
                     const serverEntries = await response.json();
                     if (Array.isArray(serverEntries) && serverEntries.length > 0) {
@@ -643,13 +666,16 @@
             const stressVal = document.getElementById('stress').value;
             const cycleVal = document.getElementById('cycle').value;
 
+            let cycleDay = cycleVal ? parseInt(cycleVal) : null;
+            if (cycleDay !== null && (cycleDay < 1 || cycleDay > 60)) cycleDay = null;
+
             const entry = {
                 date: getToday(),
                 mood: selectedMood,
                 sleep_hours: sleepVal ? parseFloat(sleepVal) : null,
-                energy: energyVal ? parseInt(energyVal) : null,
-                stress: stressVal ? parseInt(stressVal) : null,
-                cycle_day: cycleVal ? parseInt(cycleVal) : null,
+                energy: energyVal !== '' ? parseInt(energyVal) : null,
+                stress: stressVal !== '' ? parseInt(stressVal) : null,
+                cycle_day: cycleDay,
                 note: note,
                 timestamp: Math.floor(Date.now() / 1000),
                 user_id: USER_ID
@@ -685,7 +711,8 @@
                         stress: entry.stress,
                         cycle_day: entry.cycle_day,
                         note: entry.note,
-                        date: entry.date
+                        date: entry.date,
+                        user_id: USER_ID
                     })
                 });
                 const data = await response.json();
@@ -716,8 +743,8 @@
             list.innerHTML = entries.map(e => {
                 const meta = [];
                 if (e.sleep_hours) meta.push(`🛏 ${e.sleep_hours}ч`);
-                if (e.energy) meta.push(`⚡ ${e.energy}/10`);
-                if (e.stress) meta.push(`😰 ${e.stress}/10`);
+                if (e.energy !== null && e.energy !== undefined) meta.push(`⚡ ${e.energy}/10`);
+                if (e.stress !== null && e.stress !== undefined) meta.push(`😰 ${e.stress}/10`);
                 if (e.cycle_day) meta.push(`📅 день ${e.cycle_day}`);
 
                 return `
@@ -748,8 +775,9 @@
             for (let i = 6; i >= 0; i--) {
                 const d = new Date(today);
                 d.setDate(today.getDate() - i);
+                const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                 days.push({
-                    iso: d.toISOString().slice(0, 10),
+                    iso,
                     dayName: DAY_NAMES[d.getDay()]
                 });
             }
@@ -861,10 +889,11 @@
                 nextPredictEnd = d2.toISOString().slice(0, 10);
             }
 
+            // Овуляция: за 14 дней до следующей менструации (физиологичнее)
             let predictedOvulation = null;
             if (lastStart) {
                 const d = new Date(lastStart);
-                d.setDate(d.getDate() + Math.round(avgLength / 2));
+                d.setDate(d.getDate() + avgLength - 14);
                 predictedOvulation = d.toISOString().slice(0, 10);
             }
 
@@ -898,10 +927,43 @@
                     titleText += ' — прогноз овуляции';
                 }
 
-                html += `<div class="${classes}" title="${titleText}" onclick="toggleCycleDate('${iso}')" oncontextmenu="toggleOvulationDate(event, '${iso}')">${day}</div>`;
+                html += `<div class="${classes}" title="${titleText}" data-iso="${iso}">${day}</div>`;
             }
 
             grid.innerHTML = html;
+
+            // Обработчики: клик — менструация, долгий тап / правый клик — овуляция
+            grid.querySelectorAll('.calendar-day:not(.empty)').forEach(el => {
+                const iso = el.dataset.iso;
+                let longPressTimer = null;
+                let longPressed = false;
+
+                el.addEventListener('click', (e) => {
+                    if (longPressed) { longPressed = false; return; }
+                    toggleCycleDate(iso);
+                });
+
+                el.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                    toggleOvulationDate(e, iso);
+                });
+
+                el.addEventListener('touchstart', () => {
+                    longPressed = false;
+                    longPressTimer = setTimeout(() => {
+                        longPressed = true;
+                        toggleOvulationDate({ preventDefault: () => {} }, iso);
+                    }, 500);
+                }, { passive: true });
+
+                el.addEventListener('touchend', () => {
+                    if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+                });
+
+                el.addEventListener('touchmove', () => {
+                    if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+                });
+            });
 
             const info = document.getElementById('cycleInfo');
             if (cycleDates.length === 0) {
@@ -912,7 +974,8 @@
                 const dayOfCycle = Math.round((today - lastStartDate) / (1000 * 60 * 60 * 24)) + 1;
 
                 let phase = '';
-                if (dayOfCycle <= 5) phase = 'Менструальная фаза';
+                if (dayOfCycle < 1) phase = 'Дата в будущем';
+                else if (dayOfCycle <= 5) phase = 'Менструальная фаза';
                 else if (dayOfCycle <= 13) phase = 'Фолликулярная фаза';
                 else if (dayOfCycle <= 16) phase = 'Овуляция';
                 else phase = 'Лютеиновая фаза';
@@ -930,7 +993,7 @@
                 }
 
                 info.innerHTML = `
-                    <b>День цикла:</b> ${dayOfCycle}<br>
+                    <b>День цикла:</b> ${dayOfCycle > 0 ? dayOfCycle : '—'}<br>
                     <b>Фаза:</b> ${phase}<br>
                     <b>Средняя длина цикла:</b> ${avgLength} дн.<br>
                     <b>Прогноз следующей:</b> ${nextText}
@@ -950,7 +1013,7 @@
         }
 
         function toggleOvulationDate(event, iso) {
-            event.preventDefault();
+            if (event && event.preventDefault) event.preventDefault();
             let dates = getManualOvulationDates();
             if (dates.includes(iso)) {
                 dates = dates.filter(d => d !== iso);
@@ -977,7 +1040,7 @@
             if (messages.querySelector('.chat-msg.weekly')) return;
 
             try {
-                const response = await fetch(`${WEEKLY_URL}?user_id=${USER_ID}`);
+                const response = await fetch(`${WEEKLY_URL}?user_id=${encodeURIComponent(USER_ID)}`);
                 if (!response.ok) return;
                 const data = await response.json();
                 if (data && data.text && data.text.trim().length > 0) {
@@ -1021,8 +1084,9 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         message: message,
-                        context: buildContext(),
-                        private_mode: privateMode
+                        context: privateMode ? '' : buildContext(),
+                        private_mode: privateMode,
+                        user_id: USER_ID
                     })
                 });
                 const data = await response.json();
@@ -1070,7 +1134,7 @@
             observationsEl.innerHTML = '<h3>Наблюдения</h3><p>Загрузка...</p>';
 
             try {
-                const response = await fetch(`${REPORT_URL}?user_id=${USER_ID}`);
+                const response = await fetch(`${REPORT_URL}?user_id=${encodeURIComponent(USER_ID)}`);
                 if (!response.ok) {
                     summaryEl.textContent = 'Не удалось загрузить отчёт.';
                     return;
@@ -1117,7 +1181,7 @@
             for (let i = 29; i >= 0; i--) {
                 const d = new Date(today);
                 d.setDate(today.getDate() - i);
-                const iso = d.toISOString().slice(0, 10);
+                const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                 const dayEntries = entries.filter(e => e.date === iso);
                 let mood = null;
                 if (dayEntries.length > 0) {
