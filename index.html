@@ -114,6 +114,25 @@
             box-shadow: 0 2px 12px rgba(150, 100, 220, 0.25);
         }
 
+        /* Чипы симптомов */
+        .symptoms-row {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            margin-bottom: 12px;
+        }
+        .symptom-chip {
+            padding: 6px 12px; border-radius: 12px;
+            border: 1.5px solid rgba(170, 140, 220, 0.45);
+            background: rgba(255, 255, 255, 0.65);
+            font-size: 12px; color: #5a4a7a; cursor: pointer;
+            transition: all 0.2s; user-select: none;
+        }
+        .symptom-chip:hover { background: rgba(255, 255, 255, 0.95); }
+        .symptom-chip.selected {
+            background: linear-gradient(135deg, #a87ff0 0%, #f08aa8 100%);
+            color: white; border-color: transparent;
+            box-shadow: 0 2px 8px rgba(150, 100, 220, 0.35);
+        }
+
         .primary-btn {
             width: 100%; padding: 14px; border-radius: 16px;
             border: none; background: linear-gradient(135deg, #9b6ee8 0%, #f07a9e 100%);
@@ -170,6 +189,15 @@
             padding: 2px 8px;
             border-radius: 8px;
         }
+        .history-symptoms {
+            display: flex; flex-wrap: wrap; gap: 4px;
+            padding-left: 2px; margin-top: 2px;
+        }
+        .history-symptoms span {
+            font-size: 10px; color: #6a3f9a;
+            background: rgba(168, 127, 240, 0.15);
+            padding: 1px 6px; border-radius: 6px;
+        }
         .empty-history { text-align: center; color: #7a5aa0; font-size: 13px; padding: 14px 0; line-height: 1.5; }
 
         .cycle-screen { display: none; }
@@ -205,6 +233,10 @@
         .calendar-day.today { border-color: #9b6ee8; font-weight: 700; }
         .calendar-day.predicted { background: rgba(244, 122, 168, 0.35); border: 1.5px dashed #e85a90; }
         .calendar-day.ovulation { background: rgba(168, 127, 240, 0.35); border-color: #9b6ee8; }
+        .calendar-day.fertile {
+            background: rgba(168, 127, 240, 0.15);
+            border: 1px dashed rgba(168, 127, 240, 0.6);
+        }
 
         .phase-legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
         .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #7a6a8a; }
@@ -332,7 +364,6 @@
             background: rgba(255, 255, 255, 0.5);
         }
 
-        /* Сон vs Энергия */
         .sleep-energy-chart { margin-bottom: 18px; }
         .sleep-energy-svg { width: 100%; height: 120px; display: block; overflow: visible; }
         .sleep-energy-legend {
@@ -372,7 +403,6 @@
         .observations h3 { font-size: 12px; color: #6a4a8a; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
         .observations p { margin-bottom: 6px; }
 
-        /* Что на тебя влияет */
         .factor-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
         .factor-item {
             display: flex; align-items: center; gap: 10px;
@@ -392,7 +422,20 @@
         .factor-value.negative { color: #d04a6a; }
         .factor-value.positive { color: #3a8a5a; }
 
-        /* Круговой индикатор фазы */
+        /* Тренды */
+        .trends-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+        .trend-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 14px;
+            font-size: 12px; color: #4a3a6a;
+        }
+        .trend-icon { font-size: 18px; }
+        .trend-text { flex: 1; }
+        .trend-value { font-weight: 700; font-size: 14px; color: #6a3f9a; white-space: nowrap; }
+
         .phase-circle-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
         .phase-circle-svg { width: 150px; height: 150px; }
         .phase-circle-label {
@@ -488,6 +531,20 @@
                 </div>
             </div>
 
+            <p class="section-title" style="margin-top: 4px;">Симптомы</p>
+            <div class="symptoms-row" id="symptomsRow">
+                <div class="symptom-chip" data-symptom="Спазмы">Спазмы</div>
+                <div class="symptom-chip" data-symptom="Головная боль">Головная боль</div>
+                <div class="symptom-chip" data-symptom="Выделения">Выделения</div>
+                <div class="symptom-chip" data-symptom="Вздутие">Вздутие</div>
+                <div class="symptom-chip" data-symptom="Тяга к сладкому">Тяга к сладкому</div>
+                <div class="symptom-chip" data-symptom="Секс">Секс</div>
+                <div class="symptom-chip" data-symptom="Боль в груди">Боль в груди</div>
+                <div class="symptom-chip" data-symptom="Усталость">Усталость</div>
+                <div class="symptom-chip" data-symptom="Тошнота">Тошнота</div>
+                <div class="symptom-chip" data-symptom="Бессонница">Бессонница</div>
+            </div>
+
             <input type="text" class="note-input" placeholder="Коротко о дне..." id="note">
             <button class="primary-btn" onclick="saveEntry()">Записать</button>
             <p class="saved-message" id="savedMsg"></p>
@@ -523,6 +580,7 @@
             <div class="phase-legend">
                 <div class="legend-item"><div class="legend-dot" style="background:#f47aa8;"></div> Менструация</div>
                 <div class="legend-item"><div class="legend-dot" style="background:rgba(168,127,240,0.85); border:1px solid #9b6ee8;"></div> Овуляция</div>
+                <div class="legend-item"><div class="legend-dot" style="background:rgba(168,127,240,0.15); border:1px dashed rgba(168,127,240,0.6);"></div> Фертильное окно</div>
                 <div class="legend-item"><div class="legend-dot" style="background:rgba(244,122,168,0.35); border:1.5px dashed #e85a90;"></div> Прогноз</div>
             </div>
 
@@ -572,6 +630,9 @@
 
             <p class="section-title">Что на тебя влияет</p>
             <div class="factor-list" id="factorList"></div>
+
+            <p class="section-title">Тренды</p>
+            <div class="trends-list" id="trendsList"></div>
 
             <div class="observations" id="observations">
                 <h3>Наблюдения</h3>
@@ -625,6 +686,8 @@
         const USER_ID = getUserId();
 
         let selectedMood = null;
+        let selectedSymptoms = new Set();
+
         const MOOD_EMOJIS = { 1: '😔', 2: '😐', 3: '🙂', 4: '😊', 5: '😄' };
         const MOOD_COLORS = { 1: '#f08aa8', 2: '#f5b890', 3: '#f2d98a', 4: '#a8d89a', 5: '#8ac4f0' };
         const DAY_NAMES = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
@@ -634,6 +697,19 @@
         let currentMonth = new Date().getMonth();
         let currentYear = new Date().getFullYear();
         let lastReportData = null;
+
+        document.querySelectorAll('.symptom-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const sym = chip.dataset.symptom;
+                if (selectedSymptoms.has(sym)) {
+                    selectedSymptoms.delete(sym);
+                    chip.classList.remove('selected');
+                } else {
+                    selectedSymptoms.add(sym);
+                    chip.classList.add('selected');
+                }
+            });
+        });
 
         function getToday() {
             const d = new Date();
@@ -682,6 +758,7 @@
                 if (e.energy !== null && e.energy !== undefined) parts.push(`энергия ${e.energy}`);
                 if (e.stress !== null && e.stress !== undefined) parts.push(`стресс ${e.stress}`);
                 if (e.cycle_day) parts.push(`день цикла ${e.cycle_day}`);
+                if (e.symptoms && e.symptoms.length > 0) parts.push(`симптомы: ${e.symptoms.join(', ')}`);
                 if (e.note) parts.push(`заметка: ${e.note}`);
                 return parts.join(', ');
             }).join('\n');
@@ -725,6 +802,7 @@
                 energy: energyVal !== '' ? parseInt(energyVal) : null,
                 stress: stressVal !== '' ? parseInt(stressVal) : null,
                 cycle_day: cycleDay,
+                symptoms: Array.from(selectedSymptoms),
                 note: note,
                 timestamp: Math.floor(Date.now() / 1000),
                 user_id: USER_ID
@@ -736,6 +814,8 @@
 
             showMessage('Записано ✨');
             ['sleep', 'energy', 'stress', 'cycle', 'note'].forEach(id => document.getElementById(id).value = '');
+            selectedSymptoms.clear();
+            document.querySelectorAll('.symptom-chip').forEach(c => c.classList.remove('selected'));
             renderHistory();
             renderChart();
 
@@ -796,6 +876,10 @@
                 if (e.stress !== null && e.stress !== undefined) meta.push(`😰 ${e.stress}/10`);
                 if (e.cycle_day) meta.push(`📅 день ${e.cycle_day}`);
 
+                const symptomsHtml = (e.symptoms && e.symptoms.length > 0)
+                    ? `<div class="history-symptoms">${e.symptoms.map(s => `<span>${escapeHtml(s)}</span>`).join('')}</div>`
+                    : '';
+
                 return `
                     <div class="history-item">
                         <div class="history-row">
@@ -804,6 +888,7 @@
                             <span class="history-note">${escapeHtml(e.note || '—')}</span>
                         </div>
                         ${meta.length ? `<div class="history-meta">${meta.map(m => `<span>${m}</span>`).join('')}</div>` : ''}
+                        ${symptomsHtml}
                     </div>
                 `;
             }).join('');
@@ -942,6 +1027,17 @@
                 predictedOvulation = d.toISOString().slice(0, 10);
             }
 
+            // Фертильное окно: 5 дней до овуляции + день овуляции
+            let fertileStart = null;
+            let fertileEnd = null;
+            if (predictedOvulation) {
+                const ov = new Date(predictedOvulation);
+                const fs = new Date(ov);
+                fs.setDate(fs.getDate() - 5);
+                fertileStart = fs.toISOString().slice(0, 10);
+                fertileEnd = predictedOvulation;
+            }
+
             for (let i = 0; i < startWeekday; i++) {
                 html += '<div class="calendar-day empty"></div>';
             }
@@ -970,6 +1066,11 @@
                 if (lastStart && predictedOvulation === iso && !manualOvulation.includes(iso) && !cycleDates.includes(iso)) {
                     classes += ' ovulation';
                     titleText += ' — прогноз овуляции';
+                }
+
+                if (fertileStart && fertileEnd && iso >= fertileStart && iso <= fertileEnd && iso !== predictedOvulation && !cycleDates.includes(iso) && !manualOvulation.includes(iso)) {
+                    classes += ' fertile';
+                    titleText += ' — фертильное окно';
                 }
 
                 html += `<div class="${classes}" title="${titleText}" data-iso="${iso}">${day}</div>`;
@@ -1036,11 +1137,25 @@
                     }
                 }
 
+                // Шанс беременности
+                let chanceText = '—';
+                if (fertileStart && fertileEnd) {
+                    if (todayStr >= fertileStart && todayStr <= fertileEnd) {
+                        if (todayStr === predictedOvulation) chanceText = 'Высокий (день овуляции)';
+                        else chanceText = 'Средний (фертильное окно)';
+                    } else if (todayStr > fertileEnd) {
+                        chanceText = 'Низкий';
+                    } else {
+                        chanceText = 'Низкий (до окна ещё далеко)';
+                    }
+                }
+
                 info.innerHTML = `
                     <b>День цикла:</b> ${dayOfCycle > 0 ? dayOfCycle : '—'}<br>
                     <b>Фаза:</b> ${phase}<br>
                     <b>Средняя длина цикла:</b> ${avgLength} дн.<br>
-                    <b>Прогноз следующей:</b> ${nextText}
+                    <b>Прогноз следующей:</b> ${nextText}<br>
+                    <b>Шанс беременности:</b> ${chanceText}
                 `;
             }
 
@@ -1263,7 +1378,6 @@
                     </div>
                 `).join('');
 
-                // summary разбиваем на строки
                 const summaryLines = (data.summary || '').split('. ').filter(s => s.trim().length > 0);
                 summaryEl.innerHTML = summaryLines.map(l => `<div class="summary-line">${escapeHtml(l)}${l.endsWith('.') ? '' : '.'}</div>`).join('');
 
@@ -1271,6 +1385,7 @@
                 renderSleepEnergyChart(document.getElementById('sleepEnergyChart'));
                 renderPhaseBars(phaseBars, data.mood_by_phase || {});
                 renderFactors(document.getElementById('factorList'));
+                renderTrends(document.getElementById('trendsList'));
                 renderObservations(observationsEl);
             } catch (e) {
                 summaryEl.textContent = 'Сервер недоступен. Попробуй позже.';
@@ -1446,6 +1561,51 @@
                     <span class="factor-value ${f.cls}">${f.value}</span>
                 </div>
             `).join('');
+        }
+
+        function renderTrends(container) {
+            const cycleDates = getCycleDates();
+            if (cycleDates.length < 2) {
+                container.innerHTML = '<div class="empty-history">📈 Тренды появятся, когда будет 2+ отмеченных цикла.</div>';
+                return;
+            }
+
+            const sorted = [...cycleDates].sort();
+            const diffs = [];
+            for (let i = 1; i < sorted.length; i++) {
+                const d1 = new Date(sorted[i - 1]);
+                const d2 = new Date(sorted[i]);
+                const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+                if (diff >= 20 && diff <= 45) diffs.push(diff);
+            }
+
+            if (diffs.length === 0) {
+                container.innerHTML = '<div class="empty-history">📈 Пока нет данных для тренда длины цикла.</div>';
+                return;
+            }
+
+            const avg = Math.round(diffs.reduce((a, b) => a + b, 0) / diffs.length);
+            const min = Math.min(...diffs);
+            const max = Math.max(...diffs);
+            const typical = diffs.filter(d => Math.abs(d - avg) <= 2).length;
+
+            container.innerHTML = `
+                <div class="trend-item">
+                    <span class="trend-icon">📏</span>
+                    <span class="trend-text">Средняя длина цикла</span>
+                    <span class="trend-value">${avg} дн.</span>
+                </div>
+                <div class="trend-item">
+                    <span class="trend-icon">📊</span>
+                    <span class="trend-text">Вариация (мин–макс)</span>
+                    <span class="trend-value">${min}–${max} дн.</span>
+                </div>
+                <div class="trend-item">
+                    <span class="trend-icon">✅</span>
+                    <span class="trend-text">Типичных циклов (в пределах ±2 дн.)</span>
+                    <span class="trend-value">${typical} из ${diffs.length}</span>
+                </div>
+            `;
         }
 
         function renderObservations(container) {
