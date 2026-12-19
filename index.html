@@ -114,7 +114,6 @@
             box-shadow: 0 2px 12px rgba(150, 100, 220, 0.25);
         }
 
-        /* Чипы симптомов */
         .symptoms-row {
             display: flex; flex-wrap: wrap; gap: 6px;
             margin-bottom: 12px;
@@ -176,7 +175,7 @@
             box-shadow: 0 2px 6px rgba(150, 100, 220, 0.12);
         }
         .history-row { display: flex; align-items: center; gap: 10px; }
-        .history-date { color: #7a6a8a; font-size: 11px; min-width: 44px; font-weight: 500; }
+        .history-date { color: #7a6a8a; font-size: 11px; min-width: 72px; font-weight: 500; }
         .history-mood { font-size: 16px; }
         .history-note { color: #4a3a6a; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .history-meta {
@@ -720,6 +719,14 @@
             return `${y}-${m}-${day}`;
         }
 
+        // Формат даты: 19.12.2026 (день.месяц.год)
+        function formatDateRu(iso) {
+            if (!iso) return '';
+            const parts = iso.split('-');
+            if (parts.length !== 3) return iso;
+            return `${parts[2]}.${parts[1]}.${parts[0]}`;
+        }
+
         function selectMood(el, value) {
             document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
             el.classList.add('selected');
@@ -754,7 +761,7 @@
             const entries = getEntries().slice(-7);
             if (entries.length === 0) return null;
             return entries.map(e => {
-                const parts = [`${e.date}: настроение ${e.mood}`];
+                const parts = [`${formatDateRu(e.date)}: настроение ${e.mood}`];
                 if (e.sleep_hours) parts.push(`сон ${e.sleep_hours}ч`);
                 if (e.energy !== null && e.energy !== undefined) parts.push(`энергия ${e.energy}`);
                 if (e.stress !== null && e.stress !== undefined) parts.push(`стресс ${e.stress}`);
@@ -884,7 +891,7 @@
                 return `
                     <div class="history-item">
                         <div class="history-row">
-                            <span class="history-date">${e.date.slice(5)}</span>
+                            <span class="history-date">${formatDateRu(e.date)}</span>
                             <span class="history-mood">${MOOD_EMOJIS[e.mood] || '🙂'}</span>
                             <span class="history-note">${escapeHtml(e.note || '—')}</span>
                         </div>
@@ -1045,7 +1052,7 @@
             for (let day = 1; day <= daysInMonth; day++) {
                 const iso = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                 let classes = 'calendar-day';
-                let titleText = iso;
+                let titleText = formatDateRu(iso);
 
                 if (cycleDates.includes(iso)) {
                     classes += ' period';
@@ -1129,11 +1136,11 @@
                 if (nextPredictStart) {
                     const diffDays = Math.round((new Date(nextPredictStart) - today) / (1000 * 60 * 60 * 24));
                     if (diffDays > 0) {
-                        nextText = `${nextPredictStart.slice(5)} (через ${diffDays} дн.)`;
+                        nextText = `${formatDateRu(nextPredictStart)} (через ${diffDays} дн.)`;
                     } else if (diffDays === 0) {
-                        nextText = `${nextPredictStart.slice(5)} (сегодня)`;
+                        nextText = `${formatDateRu(nextPredictStart)} (сегодня)`;
                     } else {
-                        nextText = `${nextPredictStart.slice(5)} (прогноз в прошлом — отметь новое начало)`;
+                        nextText = `${formatDateRu(nextPredictStart)} (прогноз в прошлом — отметь новое начало)`;
                     }
                 }
 
@@ -1409,9 +1416,9 @@
 
             container.innerHTML = cells.map(c => {
                 if (c.mood) {
-                    return `<div class="pixel-day" style="background:${MOOD_COLORS[c.mood]};" title="${c.iso}: настроение ${c.mood}">${MOOD_EMOJIS[c.mood]}</div>`;
+                    return `<div class="pixel-day" style="background:${MOOD_COLORS[c.mood]};" title="${formatDateRu(c.iso)}: настроение ${c.mood}">${MOOD_EMOJIS[c.mood]}</div>`;
                 }
-                return `<div class="pixel-day" title="${c.iso}: нет записи"></div>`;
+                return `<div class="pixel-day" title="${formatDateRu(c.iso)}: нет записи"></div>`;
             }).join('');
         }
 
@@ -1666,7 +1673,6 @@
             window.open(FEEDBACK_BOT_LINK, '_blank');
         }
 
-        // ===== НАПОМИНАНИЯ =====
         function getRemindConsent() {
             return localStorage.getItem('neya_remind') === '1';
         }
