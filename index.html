@@ -27,7 +27,7 @@
             background: rgba(255, 255, 255, 0.62);
             backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
             border: 1.5px solid rgba(255, 255, 255, 0.85);
-            border-radius: 34px; padding: 32px 24px;
+            border-radius: 34px; padding: 28px 22px;
             max-width: 420px; width: 100%;
             box-shadow: 0 10px 40px rgba(120, 80, 180, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             animation: fadeIn 0.6s ease-out;
@@ -36,11 +36,11 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
         .logo {
-            width: 84px; height: 84px;
-            border-radius: 22px;
+            width: 64px; height: 64px;
+            border-radius: 18px;
             background: transparent;
             display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 16px;
+            margin: 0 auto 10px;
             box-shadow: 0 8px 24px rgba(150, 100, 220, 0.45);
             overflow: hidden;
             animation: breathe 3.5s ease-in-out infinite;
@@ -52,19 +52,42 @@
         .logo img { width: 100%; height: 100%; object-fit: cover; }
 
         h1 {
-            font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 6px;
+            font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 2px;
             background: linear-gradient(135deg, #7a4fd0 0%, #e07a9a 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text; letter-spacing: -0.3px;
         }
-        .subtitle { font-size: 13px; color: #7a5aa0; text-align: center; margin-bottom: 20px; line-height: 1.4; font-weight: 500; }
+        .subtitle { font-size: 12px; color: #7a5aa0; text-align: center; margin-bottom: 14px; line-height: 1.35; font-weight: 500; }
         .section-title {
-            font-size: 12px; color: #6a4a8a; margin: 18px 0 12px; text-align: center;
+            font-size: 12px; color: #6a4a8a; margin: 16px 0 10px; text-align: center;
             text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
         }
         .section-title:first-of-type { margin-top: 0; }
 
-        .mood-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 16px; }
+        /* Навигация: одна главная + две второстепенные */
+        .nav-row {
+            display: flex; gap: 8px; margin-bottom: 12px;
+        }
+        .nav-primary {
+            flex: 1.2; padding: 14px 10px; border-radius: 16px;
+            border: none; background: linear-gradient(135deg, #9b6ee8 0%, #f07a9e 100%);
+            color: white; font-size: 14px; font-weight: 700;
+            cursor: pointer; transition: all 0.25s;
+            box-shadow: 0 8px 22px rgba(150, 100, 220, 0.45);
+        }
+        .nav-primary:hover { transform: translateY(-2px); }
+        .nav-secondary {
+            flex: 1; padding: 14px 8px; border-radius: 16px;
+            border: 1.5px solid rgba(160, 120, 220, 0.55);
+            background: rgba(255, 255, 255, 0.65);
+            color: #6a3f9a; font-size: 13px; font-weight: 600;
+            cursor: pointer; transition: all 0.25s;
+            box-shadow: 0 3px 10px rgba(150, 100, 220, 0.15);
+        }
+        .nav-secondary:hover { background: rgba(255, 255, 255, 0.95); }
+
+        /* Настроение */
+        .mood-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
         .mood-btn {
             width: 46px; height: 46px; border-radius: 14px;
             border: 1.5px solid rgba(255, 255, 255, 0.9);
@@ -81,24 +104,83 @@
             box-shadow: 0 0 0 3px rgba(160, 110, 230, 0.35), 0 6px 16px rgba(150, 100, 220, 0.45);
         }
 
-        .field-row { display: flex; gap: 10px; margin-bottom: 12px; }
-        .field { flex: 1; }
-        .field label { display: block; font-size: 11px; color: #7a6a8a; margin-bottom: 4px; padding-left: 4px; font-weight: 500; }
-        .field input {
-            width: 100%; padding: 10px 12px; border-radius: 14px;
+        /* Слайдер сна */
+        .slider-block {
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1.5px solid rgba(170, 140, 220, 0.35);
+            border-radius: 16px;
+        }
+        .slider-label-row {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 6px;
+        }
+        .slider-label { font-size: 12px; color: #7a6a8a; font-weight: 600; }
+        .slider-value { font-size: 14px; color: #6a3f9a; font-weight: 700; }
+        .sleep-slider {
+            width: 100%; accent-color: #a87ff0;
+        }
+
+        /* Чипы энергии и стресса */
+        .chips-block {
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1.5px solid rgba(170, 140, 220, 0.35);
+            border-radius: 16px;
+        }
+        .chips-title { font-size: 12px; color: #7a6a8a; margin-bottom: 8px; font-weight: 600; }
+        .chips-row { display: flex; gap: 5px; flex-wrap: wrap; }
+        .metric-chip {
+            width: 30px; height: 30px; border-radius: 10px;
+            border: 1.5px solid rgba(170, 140, 220, 0.45);
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 12px; font-weight: 600; color: #5a4a7a;
+            cursor: pointer; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .metric-chip:hover { background: rgba(255, 255, 255, 1); }
+        .metric-chip.selected {
+            background: linear-gradient(135deg, #a87ff0 0%, #f08aa8 100%);
+            color: white; border-color: transparent;
+            box-shadow: 0 3px 10px rgba(150, 100, 220, 0.4);
+        }
+
+        /* День цикла */
+        .cycle-day-block {
+            margin-bottom: 12px;
+            padding: 10px 14px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1.5px solid rgba(170, 140, 220, 0.35);
+            border-radius: 16px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .cycle-day-label { font-size: 12px; color: #7a6a8a; font-weight: 600; }
+        .cycle-day-input {
+            width: 80px; padding: 6px 10px; border-radius: 10px;
             border: 1.5px solid rgba(170, 140, 220, 0.5);
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(10px);
-            font-size: 14px; color: #2e2340;
-            outline: none; transition: all 0.2s;
-            box-shadow: 0 2px 8px rgba(150, 100, 220, 0.12);
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 14px; color: #2e2340; text-align: center;
+            outline: none;
         }
-        .field input:focus {
-            background: rgba(255, 255, 255, 1);
-            border-color: #a87ff0;
-            box-shadow: 0 2px 12px rgba(150, 100, 220, 0.25);
+        .cycle-day-input:focus { border-color: #a87ff0; }
+
+        /* Симптомы */
+        .symptoms-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .symptom-chip {
+            padding: 6px 12px; border-radius: 12px;
+            border: 1.5px solid rgba(170, 140, 220, 0.45);
+            background: rgba(255, 255, 255, 0.65);
+            font-size: 12px; color: #5a4a7a; cursor: pointer;
+            transition: all 0.2s; user-select: none;
         }
-        .field input::placeholder { color: #a090b8; }
+        .symptom-chip:hover { background: rgba(255, 255, 255, 0.95); }
+        .symptom-chip.selected {
+            background: linear-gradient(135deg, #a87ff0 0%, #f08aa8 100%);
+            color: white; border-color: transparent;
+            box-shadow: 0 2px 8px rgba(150, 100, 220, 0.35);
+        }
 
         .note-input {
             width: 100%; padding: 12px 16px; border-radius: 16px;
@@ -113,24 +195,6 @@
             background: rgba(255, 255, 255, 1);
             border-color: #a87ff0;
             box-shadow: 0 2px 12px rgba(150, 100, 220, 0.25);
-        }
-
-        .symptoms-row {
-            display: flex; flex-wrap: wrap; gap: 6px;
-            margin-bottom: 12px;
-        }
-        .symptom-chip {
-            padding: 6px 12px; border-radius: 12px;
-            border: 1.5px solid rgba(170, 140, 220, 0.45);
-            background: rgba(255, 255, 255, 0.65);
-            font-size: 12px; color: #5a4a7a; cursor: pointer;
-            transition: all 0.2s; user-select: none;
-        }
-        .symptom-chip:hover { background: rgba(255, 255, 255, 0.95); }
-        .symptom-chip.selected {
-            background: linear-gradient(135deg, #a87ff0 0%, #f08aa8 100%);
-            color: white; border-color: transparent;
-            box-shadow: 0 2px 8px rgba(150, 100, 220, 0.35);
         }
 
         .primary-btn {
@@ -162,8 +226,8 @@
         }
         .saved-message.visible { opacity: 1; }
 
-        .divider { height: 1px; background: rgba(150, 120, 200, 0.25); margin: 20px 0 16px; }
-        .chart-container { margin-bottom: 16px; }
+        .divider { height: 1px; background: rgba(150, 120, 200, 0.25); margin: 18px 0 14px; }
+        .chart-container { margin-bottom: 14px; }
         .chart-svg { width: 100%; height: 80px; display: block; overflow: visible; }
 
         .history-list { display: flex; flex-direction: column; gap: 6px; }
@@ -179,25 +243,10 @@
         .history-date { color: #7a6a8a; font-size: 11px; min-width: 72px; font-weight: 500; }
         .history-mood { font-size: 16px; }
         .history-note { color: #4a3a6a; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .history-meta {
-            display: flex; flex-wrap: wrap; gap: 8px;
-            font-size: 11px; color: #6a5a8a;
-            padding-left: 2px;
-        }
-        .history-meta span {
-            background: rgba(255, 255, 255, 0.75);
-            padding: 2px 8px;
-            border-radius: 8px;
-        }
-        .history-symptoms {
-            display: flex; flex-wrap: wrap; gap: 4px;
-            padding-left: 2px; margin-top: 2px;
-        }
-        .history-symptoms span {
-            font-size: 10px; color: #6a3f9a;
-            background: rgba(168, 127, 240, 0.15);
-            padding: 1px 6px; border-radius: 6px;
-        }
+        .history-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #6a5a8a; padding-left: 2px; }
+        .history-meta span { background: rgba(255, 255, 255, 0.75); padding: 2px 8px; border-radius: 8px; }
+        .history-symptoms { display: flex; flex-wrap: wrap; gap: 4px; padding-left: 2px; margin-top: 2px; }
+        .history-symptoms span { font-size: 10px; color: #6a3f9a; background: rgba(168, 127, 240, 0.15); padding: 1px 6px; border-radius: 6px; }
         .empty-history { text-align: center; color: #7a5aa0; font-size: 13px; padding: 14px 0; line-height: 1.5; }
 
         .cycle-screen { display: none; }
@@ -493,9 +542,11 @@
             <h1>Нэя</h1>
             <p class="subtitle">Анонимный AI дневник женского здоровья</p>
 
-            <button class="secondary-btn" onclick="openCycle()">📅 Календарь цикла</button>
-            <button class="secondary-btn" onclick="openChat()">💬 Приватный чат с Нэей</button>
-            <button class="secondary-btn" onclick="openReport()">📊 Отчёт за месяц</button>
+            <div class="nav-row">
+                <button class="nav-primary" onclick="openChat()">💬 Чат с Нэей</button>
+                <button class="nav-secondary" onclick="openCycle()">📅 Цикл</button>
+                <button class="nav-secondary" onclick="openReport()">📊 Отчёт</button>
+            </div>
 
             <div class="divider"></div>
 
@@ -508,26 +559,27 @@
                 <button class="mood-btn" onclick="selectMood(this, 5)">😄</button>
             </div>
 
-            <div class="field-row">
-                <div class="field">
-                    <label>Сон (ч)</label>
-                    <input type="number" id="sleep" placeholder="7.5" step="0.5" min="0" max="24">
+            <div class="slider-block">
+                <div class="slider-label-row">
+                    <span class="slider-label">🛏 Сон (ч)</span>
+                    <span class="slider-value" id="sleepValue">7.5 ч</span>
                 </div>
-                <div class="field">
-                    <label>Энергия (0–10)</label>
-                    <input type="number" id="energy" placeholder="7" min="0" max="10">
-                </div>
+                <input type="range" id="sleep" class="sleep-slider" min="0" max="12" step="0.5" value="7.5" oninput="document.getElementById('sleepValue').textContent = this.value + ' ч'">
             </div>
 
-            <div class="field-row">
-                <div class="field">
-                    <label>Стресс (0–10)</label>
-                    <input type="number" id="stress" placeholder="3" min="0" max="10">
-                </div>
-                <div class="field">
-                    <label>День цикла</label>
-                    <input type="number" id="cycle" placeholder="14" min="1" max="60">
-                </div>
+            <div class="chips-block">
+                <div class="chips-title">⚡ Энергия (0–10)</div>
+                <div class="chips-row" id="energyChips"></div>
+            </div>
+
+            <div class="chips-block">
+                <div class="chips-title">😰 Стресс (0–10)</div>
+                <div class="chips-row" id="stressChips"></div>
+            </div>
+
+            <div class="cycle-day-block">
+                <span class="cycle-day-label">📅 День цикла</span>
+                <input type="number" id="cycle" class="cycle-day-input" placeholder="14" min="1" max="60">
             </div>
 
             <p class="section-title" style="margin-top: 4px;">Симптомы</p>
@@ -688,6 +740,8 @@
 
         let selectedMood = null;
         let selectedSymptoms = new Set();
+        let selectedEnergy = null;
+        let selectedStress = null;
 
         const MOOD_EMOJIS = { 1: '😔', 2: '😐', 3: '🙂', 4: '😊', 5: '😄' };
         const MOOD_COLORS = { 1: '#f08aa8', 2: '#f5b890', 3: '#f2d98a', 4: '#a8d89a', 5: '#8ac4f0' };
@@ -698,6 +752,34 @@
         let currentMonth = new Date().getMonth();
         let currentYear = new Date().getFullYear();
         let lastReportData = null;
+
+        // === Чипы энергии/стресса ===
+        function buildMetricChips(containerId, selectedRef, onSelect) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            for (let i = 0; i <= 10; i++) {
+                const chip = document.createElement('div');
+                chip.className = 'metric-chip';
+                chip.textContent = i;
+                chip.addEventListener('click', () => {
+                    container.querySelectorAll('.metric-chip').forEach(c => c.classList.remove('selected'));
+                    if (selectedRef.value === i) {
+                        selectedRef.value = null;
+                    } else {
+                        chip.classList.add('selected');
+                        selectedRef.value = i;
+                    }
+                    onSelect && onSelect();
+                });
+                container.appendChild(chip);
+            }
+        }
+
+        const energyState = { value: null };
+        const stressState = { value: null };
+
+        buildMetricChips('energyChips', energyState);
+        buildMetricChips('stressChips', stressState);
 
         document.querySelectorAll('.symptom-chip').forEach(chip => {
             chip.addEventListener('click', () => {
@@ -796,8 +878,6 @@
             }
 
             const sleepVal = document.getElementById('sleep').value;
-            const energyVal = document.getElementById('energy').value;
-            const stressVal = document.getElementById('stress').value;
             const cycleVal = document.getElementById('cycle').value;
 
             let cycleDay = cycleVal ? parseInt(cycleVal) : null;
@@ -807,8 +887,8 @@
                 date: getToday(),
                 mood: selectedMood,
                 sleep_hours: sleepVal ? parseFloat(sleepVal) : null,
-                energy: energyVal !== '' ? parseInt(energyVal) : null,
-                stress: stressVal !== '' ? parseInt(stressVal) : null,
+                energy: energyState.value,
+                stress: stressState.value,
                 cycle_day: cycleDay,
                 symptoms: Array.from(selectedSymptoms),
                 note: note,
@@ -821,9 +901,14 @@
             setEntries(entries);
 
             showMessage('Записано ✨');
-            ['sleep', 'energy', 'stress', 'cycle', 'note'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('note').value = '';
+            document.getElementById('cycle').value = '';
             selectedSymptoms.clear();
             document.querySelectorAll('.symptom-chip').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('#energyChips .metric-chip').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('#stressChips .metric-chip').forEach(c => c.classList.remove('selected'));
+            energyState.value = null;
+            stressState.value = null;
             renderHistory();
             renderChart();
 
