@@ -35,7 +35,6 @@
         }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Верхняя панель с «Назад» */
         .top-bar {
             display: flex; align-items: center; margin-bottom: 8px;
             min-height: 32px;
@@ -79,10 +78,7 @@
         }
         .section-title:first-of-type { margin-top: 0; }
 
-        /* Навигация: иконка сверху, слово снизу */
-        .nav-row {
-            display: flex; gap: 8px; margin-bottom: 12px;
-        }
+        .nav-row { display: flex; gap: 8px; margin-bottom: 12px; }
         .nav-btn {
             flex: 1; padding: 10px 6px; border-radius: 16px;
             border: 1.5px solid rgba(160, 120, 220, 0.55);
@@ -102,7 +98,6 @@
         }
         .nav-btn.nav-primary:hover { transform: translateY(-2px); }
 
-        /* Настроение */
         .mood-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
         .mood-btn {
             width: 46px; height: 46px; border-radius: 14px;
@@ -120,7 +115,6 @@
             box-shadow: 0 0 0 3px rgba(160, 110, 230, 0.35), 0 6px 16px rgba(150, 100, 220, 0.45);
         }
 
-        /* Слайдер сна */
         .slider-block {
             margin-bottom: 12px;
             padding: 10px 14px;
@@ -136,7 +130,6 @@
         .slider-value { font-size: 14px; color: #6a3f9a; font-weight: 700; }
         .sleep-slider { width: 100%; accent-color: #a87ff0; }
 
-        /* Чипы энергии и стресса: 2 ряда по 5 */
         .chips-block {
             margin-bottom: 12px;
             padding: 10px 12px;
@@ -161,7 +154,6 @@
             box-shadow: 0 3px 10px rgba(150, 100, 220, 0.4);
         }
 
-        /* День цикла */
         .cycle-day-block {
             margin-bottom: 12px;
             padding: 10px 14px;
@@ -180,7 +172,6 @@
         }
         .cycle-day-input:focus { border-color: #a87ff0; }
 
-        /* Симптомы */
         .symptoms-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
         .symptom-chip {
             padding: 6px 12px; border-radius: 12px;
@@ -211,7 +202,6 @@
             box-shadow: 0 2px 12px rgba(150, 100, 220, 0.25);
         }
 
-        /* Sticky кнопка «Записать» */
         .sticky-save {
             position: sticky; bottom: 12px; z-index: 10;
             padding-top: 8px;
@@ -237,6 +227,60 @@
         }
         .secondary-btn:hover { background: rgba(255, 255, 255, 0.95); }
 
+        .accent-btn {
+            width: 100%; padding: 12px; border-radius: 16px;
+            border: 1.5px solid rgba(160, 120, 220, 0.55);
+            background: rgba(168, 127, 240, 0.2);
+            color: #6a3f9a; font-size: 14px; font-weight: 600;
+            cursor: pointer; transition: all 0.25s;
+            margin-top: 10px;
+        }
+        .accent-btn:hover { background: rgba(168, 127, 240, 0.35); }
+
+        .text-link-btn {
+            width: 100%; padding: 10px; border-radius: 12px;
+            border: none; background: transparent;
+            color: #7a5aa0; font-size: 13px; font-weight: 500;
+            cursor: pointer; transition: all 0.25s;
+            margin-top: 6px;
+            text-decoration: underline;
+        }
+        .text-link-btn:hover { color: #6a3f9a; }
+
+        .remind-toggle-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.65);
+            border: 1.5px solid rgba(160, 120, 220, 0.45);
+            border-radius: 16px;
+            margin-top: 10px;
+        }
+        .remind-toggle-label { font-size: 13px; color: #6a3f9a; font-weight: 600; }
+        .switch {
+            position: relative; display: inline-block;
+            width: 46px; height: 26px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider-sw {
+            position: absolute; cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(170, 140, 220, 0.4);
+            transition: .3s; border-radius: 26px;
+        }
+        .slider-sw:before {
+            position: absolute; content: "";
+            height: 20px; width: 20px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .3s; border-radius: 50%;
+        }
+        .switch input:checked + .slider-sw {
+            background: linear-gradient(135deg, #9b6ee8 0%, #f07a9e 100%);
+        }
+        .switch input:checked + .slider-sw:before {
+            transform: translateX(20px);
+        }
+
         .saved-message {
             margin-top: 10px; text-align: center;
             font-size: 12px; color: #5a4a7a; line-height: 1.4;
@@ -247,7 +291,7 @@
 
         .divider { height: 1px; background: rgba(150, 120, 200, 0.25); margin: 18px 0 14px; }
         .chart-container { margin-bottom: 14px; }
-        .chart-svg { width: 100%; height: 80px; display: block; overflow: visible; }
+        .chart-svg { width: 100%; height: 90px; display: block; overflow: visible; }
 
         .history-list { display: flex; flex-direction: column; gap: 6px; }
         .history-item {
@@ -257,15 +301,15 @@
             border: 1.5px solid rgba(255, 255, 255, 0.9);
             border-radius: 12px; font-size: 12px;
             box-shadow: 0 2px 6px rgba(150, 100, 220, 0.12);
+            cursor: pointer;
+            transition: all 0.2s;
         }
+        .history-item:hover { background: rgba(255, 255, 255, 0.9); }
         .history-row { display: flex; align-items: center; gap: 10px; }
         .history-date { color: #7a6a8a; font-size: 11px; min-width: 72px; font-weight: 500; }
         .history-mood { font-size: 16px; }
         .history-note { color: #4a3a6a; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .history-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #6a5a8a; padding-left: 2px; }
-        .history-meta span { background: rgba(255, 255, 255, 0.75); padding: 2px 8px; border-radius: 8px; }
-        .history-symptoms { display: flex; flex-wrap: wrap; gap: 4px; padding-left: 2px; margin-top: 2px; }
-        .history-symptoms span { font-size: 10px; color: #6a3f9a; background: rgba(168, 127, 240, 0.15); padding: 1px 6px; border-radius: 6px; }
+        .history-metrics { font-size: 11px; color: #6a5a8a; padding-left: 2px; }
         .empty-history { text-align: center; color: #7a5aa0; font-size: 13px; padding: 14px 0; line-height: 1.5; }
 
         .cycle-screen { display: none; }
@@ -521,10 +565,11 @@
             border-radius: 24px; padding: 24px;
             max-width: 360px; width: 100%;
             box-shadow: 0 12px 48px rgba(80, 40, 120, 0.35);
+            max-height: 85vh; overflow-y: auto;
         }
         .modal-title { font-size: 16px; font-weight: 700; color: #4a3a6a; margin-bottom: 12px; }
         .modal-text {
-            width: 100%; min-height: 160px; padding: 12px;
+            width: 100%; min-height: 120px; padding: 12px;
             border-radius: 14px; border: 1.5px solid rgba(160, 120, 220, 0.5);
             background: rgba(255, 255, 255, 0.9);
             font-size: 13px; color: #2e2340; line-height: 1.5;
@@ -541,6 +586,28 @@
             border: 1.5px solid rgba(160, 120, 220, 0.55);
             background: rgba(255, 255, 255, 0.8);
             color: #6a3f9a; font-size: 13px; cursor: pointer; margin-top: 8px;
+        }
+
+        .day-entry-card {
+            padding: 12px 14px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #4a3a6a;
+            line-height: 1.5;
+        }
+        .day-entry-card .time { font-size: 11px; color: #8a78a0; margin-bottom: 4px; }
+        .delete-entry-btn {
+            margin-top: 8px;
+            padding: 6px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(208, 74, 106, 0.4);
+            background: rgba(208, 74, 106, 0.1);
+            color: #d04a6a;
+            font-size: 11px;
+            cursor: pointer;
         }
     </style>
 </head>
@@ -631,9 +698,17 @@
 
             <div class="divider"></div>
 
-            <button class="secondary-btn" onclick="shareApp()">💌 Поделиться Нэей с подружками</button>
-            <button class="secondary-btn" onclick="contactDeveloper()">💬 Помоги нам стать лучше</button>
-            <button class="secondary-btn" id="remindBtn" onclick="toggleRemind()">🔔 Напоминать мне раз в день</button>
+            <button class="accent-btn" onclick="shareApp()">💌 Поделиться Нэей с подружками</button>
+
+            <div class="remind-toggle-row">
+                <span class="remind-toggle-label">🔔 Напоминания</span>
+                <label class="switch">
+                    <input type="checkbox" id="remindToggle" onchange="toggleRemind()">
+                    <span class="slider-sw"></span>
+                </label>
+            </div>
+
+            <button class="text-link-btn" onclick="contactDeveloper()">💬 Помоги нам стать лучше</button>
         </div>
 
         <div class="cycle-screen" id="cycleScreen">
@@ -727,6 +802,14 @@
             <textarea class="modal-text" id="reportModalText" readonly></textarea>
             <button class="modal-btn" onclick="copyReportFromModal()">Скопировать текст</button>
             <button class="modal-close" onclick="closeReportModal()">Закрыть</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="dayModal">
+        <div class="modal-box">
+            <div class="modal-title" id="dayModalTitle">Запись</div>
+            <div id="dayModalContent"></div>
+            <button class="modal-close" onclick="closeDayModal()">Закрыть</button>
         </div>
     </div>
 
@@ -976,8 +1059,9 @@
             setTimeout(() => msg.classList.remove('visible'), 8000);
         }
 
+        // Одна строка за день (последняя запись), клик — карточка дня
         function renderHistory() {
-            const entries = getEntries().slice(-7).reverse();
+            const entries = getEntries();
             const list = document.getElementById('historyList');
 
             if (entries.length === 0) {
@@ -985,29 +1069,84 @@
                 return;
             }
 
-            list.innerHTML = entries.map(e => {
-                const meta = [];
-                if (e.sleep_hours) meta.push(`🛏 ${e.sleep_hours}ч`);
-                if (e.energy !== null && e.energy !== undefined) meta.push(`⚡ ${e.energy}/10`);
-                if (e.stress !== null && e.stress !== undefined) meta.push(`😰 ${e.stress}/10`);
-                if (e.cycle_day) meta.push(`📅 день ${e.cycle_day}`);
+            // Группируем по дате, берём последнюю запись за день
+            const byDate = {};
+            entries.forEach(e => {
+                if (!byDate[e.date] || e.timestamp > byDate[e.date].timestamp) {
+                    byDate[e.date] = e;
+                }
+            });
 
-                const symptomsHtml = (e.symptoms && e.symptoms.length > 0)
-                    ? `<div class="history-symptoms">${e.symptoms.map(s => `<span>${escapeHtml(s)}</span>`).join('')}</div>`
-                    : '';
+            const lastDays = Object.values(byDate)
+                .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+                .slice(0, 7);
+
+            list.innerHTML = lastDays.map(e => {
+                const metrics = [];
+                if (e.sleep_hours) metrics.push(`Сон ${e.sleep_hours}ч`);
+                if (e.energy !== null && e.energy !== undefined) metrics.push(`Энергия ${e.energy}`);
+                if (e.stress !== null && e.stress !== undefined) metrics.push(`Стресс ${e.stress}`);
+                const metricsText = metrics.length ? metrics.join(' · ') : '';
 
                 return `
-                    <div class="history-item">
+                    <div class="history-item" onclick="openDayModal('${e.date}')">
                         <div class="history-row">
                             <span class="history-date">${formatDateRu(e.date)}</span>
                             <span class="history-mood">${MOOD_EMOJIS[e.mood] || '🙂'}</span>
-                            <span class="history-note">${escapeHtml(e.note || '—')}</span>
+                            <span class="history-note">${escapeHtml(e.note || '')}</span>
                         </div>
-                        ${meta.length ? `<div class="history-meta">${meta.map(m => `<span>${m}</span>`).join('')}</div>` : ''}
-                        ${symptomsHtml}
+                        ${metricsText ? `<div class="history-metrics">${escapeHtml(metricsText)}</div>` : ''}
                     </div>
                 `;
             }).join('');
+        }
+
+        function openDayModal(dateIso) {
+            const entries = getEntries().filter(e => e.date === dateIso);
+            const title = document.getElementById('dayModalTitle');
+            const content = document.getElementById('dayModalContent');
+            title.textContent = `Записи за ${formatDateRu(dateIso)}`;
+
+            if (entries.length === 0) {
+                content.innerHTML = '<p style="color:#7a6a8a;">Нет записей за этот день.</p>';
+            } else {
+                content.innerHTML = entries.map((e, idx) => {
+                    const time = e.timestamp ? new Date(e.timestamp * 1000).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}) : '';
+                    const parts = [];
+                    if (e.sleep_hours) parts.push(`Сон: ${e.sleep_hours}ч`);
+                    if (e.energy !== null && e.energy !== undefined) parts.push(`Энергия: ${e.energy}/10`);
+                    if (e.stress !== null && e.stress !== undefined) parts.push(`Стресс: ${e.stress}/10`);
+                    if (e.cycle_day) parts.push(`День цикла: ${e.cycle_day}`);
+                    if (e.symptoms && e.symptoms.length) parts.push(`Симптомы: ${e.symptoms.join(', ')}`);
+
+                    return `
+                        <div class="day-entry-card">
+                            <div class="time">${time} · ${MOOD_EMOJIS[e.mood] || '🙂'}</div>
+                            ${e.note ? `<div><b>Заметка:</b> ${escapeHtml(e.note)}</div>` : ''}
+                            ${parts.length ? `<div>${escapeHtml(parts.join(' · '))}</div>` : ''}
+                            <button class="delete-entry-btn" onclick="deleteEntry('${dateIso}', ${idx})">Удалить запись</button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('dayModal').classList.add('active');
+        }
+
+        function closeDayModal() {
+            document.getElementById('dayModal').classList.remove('active');
+        }
+
+        function deleteEntry(dateIso, idx) {
+            const entries = getEntries();
+            const dayEntries = entries.filter(e => e.date === dateIso);
+            if (idx < 0 || idx >= dayEntries.length) return;
+            const target = dayEntries[idx];
+            const newEntries = entries.filter(e => e !== target);
+            setEntries(newEntries);
+            renderHistory();
+            renderChart();
+            closeDayModal();
         }
 
         function escapeHtml(str) {
@@ -1051,8 +1190,23 @@
 
             const validPoints = points.filter(p => p.mood !== null);
 
+            // Горизонтальные линии-ориентиры (1, 3, 5)
+            const lines = [1, 3, 5].map(level => {
+                const y = 60 - (level - 1) * 11;
+                const label = level === 1 ? 'плохо' : level === 3 ? 'средне' : 'отлично';
+                return `
+                    <line x1="20" y1="${y}" x2="300" y2="${y}" stroke="rgba(160,130,210,0.18)" stroke-width="1" stroke-dasharray="3,3"/>
+                    <text x="2" y="${y + 3}" font-size="8" fill="#a090b8">${label}</text>
+                `;
+            }).join('');
+
             if (validPoints.length === 0) {
-                container.innerHTML = '<div class="empty-history">График появится после первых записей</div>';
+                container.innerHTML = `
+                    <svg class="chart-svg" viewBox="0 0 320 85" preserveAspectRatio="xMidYMid meet">
+                        ${lines}
+                    </svg>
+                    <div class="empty-history">График появится после первых записей</div>
+                `;
                 return;
             }
 
@@ -1063,6 +1217,7 @@
 
             container.innerHTML = `
                 <svg class="chart-svg" viewBox="0 0 320 85" preserveAspectRatio="xMidYMid meet">
+                    ${lines}
                     <polyline points="${polyline}" fill="none" stroke="#a87ff0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                     ${validPoints.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#f08aa8" stroke="white" stroke-width="1.5"/>`).join('')}
                     ${labels}
@@ -1784,22 +1939,15 @@
             return localStorage.getItem('neya_remind') === '1';
         }
 
-        function updateRemindBtn() {
-            const btn = document.getElementById('remindBtn');
-            if (!btn) return;
-            if (getRemindConsent()) {
-                btn.textContent = '🔔 Напоминания включены (нажми, чтобы выключить)';
-                btn.style.background = 'rgba(168, 127, 240, 0.25)';
-            } else {
-                btn.textContent = '🔔 Напоминать мне раз в день';
-                btn.style.background = 'rgba(255, 255, 255, 0.65)';
-            }
+        function updateRemindToggle() {
+            const toggle = document.getElementById('remindToggle');
+            if (toggle) toggle.checked = getRemindConsent();
         }
 
         async function toggleRemind() {
-            const enabled = !getRemindConsent();
+            const toggle = document.getElementById('remindToggle');
+            const enabled = toggle.checked;
             localStorage.setItem('neya_remind', enabled ? '1' : '0');
-            updateRemindBtn();
 
             try {
                 await fetch(REMIND_CONSENT_URL, {
@@ -1815,7 +1963,7 @@
         renderHistory();
         renderChart();
         syncFromServer();
-        updateRemindBtn();
+        updateRemindToggle();
     </script>
 </body>
 </html>
