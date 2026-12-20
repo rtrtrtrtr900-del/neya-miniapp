@@ -27,7 +27,7 @@
             background: rgba(255, 255, 255, 0.62);
             backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
             border: 1.5px solid rgba(255, 255, 255, 0.85);
-            border-radius: 34px; padding: 28px 22px 90px;
+            border-radius: 34px; padding: 28px 22px;
             max-width: 420px; width: 100%;
             box-shadow: 0 10px 40px rgba(120, 80, 180, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             animation: fadeIn 0.6s ease-out;
@@ -37,14 +37,14 @@
 
         .top-bar {
             display: flex; align-items: center; margin-bottom: 8px;
-            min-height: 32px;
+            min-height: 36px;
         }
         .back-arrow {
-            width: 36px; height: 36px; border-radius: 12px;
+            height: 38px; padding: 0 14px; border-radius: 12px;
             border: 1.5px solid rgba(160, 120, 220, 0.45);
             background: rgba(255, 255, 255, 0.65);
-            color: #6a3f9a; font-size: 18px; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
+            color: #6a3f9a; font-size: 14px; font-weight: 600; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 4px;
             transition: all 0.2s;
         }
         .back-arrow:hover { background: rgba(255, 255, 255, 0.95); }
@@ -130,6 +130,7 @@
         .slider-value { font-size: 14px; color: #6a3f9a; font-weight: 700; }
         .sleep-slider { width: 100%; accent-color: #a87ff0; }
 
+        /* Чипы 0–10: два ряда по 5 */
         .chips-block {
             margin-bottom: 12px;
             padding: 10px 12px;
@@ -138,12 +139,14 @@
             border-radius: 16px;
         }
         .chips-title { font-size: 12px; color: #7a6a8a; margin-bottom: 8px; font-weight: 600; }
-        .chips-row { display: flex; gap: 6px; flex-wrap: wrap; }
+        .chips-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+        }
         .metric-chip {
-            flex: 1; min-width: 0; height: 32px; border-radius: 10px;
+            height: 36px; border-radius: 10px;
             border: 1.5px solid rgba(170, 140, 220, 0.45);
             background: rgba(255, 255, 255, 0.7);
-            font-size: 12px; font-weight: 600; color: #5a4a7a;
+            font-size: 13px; font-weight: 600; color: #5a4a7a;
             cursor: pointer; transition: all 0.2s;
             display: flex; align-items: center; justify-content: center;
         }
@@ -202,10 +205,6 @@
             box-shadow: 0 2px 12px rgba(150, 100, 220, 0.25);
         }
 
-        .sticky-save {
-            position: sticky; bottom: 12px; z-index: 10;
-            padding-top: 8px;
-        }
         .primary-btn {
             width: 100%; padding: 14px; border-radius: 16px;
             border: none; background: linear-gradient(135deg, #9b6ee8 0%, #f07a9e 100%);
@@ -609,6 +608,17 @@
             font-size: 11px;
             cursor: pointer;
         }
+
+        .progress-block {
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            font-size: 13px; color: #4a3a6a; line-height: 1.6;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .progress-block b { color: #6a3f9a; }
     </style>
 </head>
 <body>
@@ -654,12 +664,12 @@
 
             <div class="chips-block">
                 <div class="chips-title">⚡ Энергия (0–10)</div>
-                <div class="chips-row" id="energyChips"></div>
+                <div class="chips-grid" id="energyChips"></div>
             </div>
 
             <div class="chips-block">
                 <div class="chips-title">😰 Стресс (0–10)</div>
-                <div class="chips-row" id="stressChips"></div>
+                <div class="chips-grid" id="stressChips"></div>
             </div>
 
             <div class="cycle-day-block">
@@ -683,10 +693,8 @@
 
             <input type="text" class="note-input" placeholder="Коротко о дне..." id="note">
 
-            <div class="sticky-save">
-                <button class="primary-btn" onclick="saveEntry()">Записать</button>
-                <p class="saved-message" id="savedMsg"></p>
-            </div>
+            <button class="primary-btn" onclick="saveEntry()">Записать</button>
+            <p class="saved-message" id="savedMsg"></p>
 
             <div class="divider"></div>
 
@@ -713,7 +721,7 @@
 
         <div class="cycle-screen" id="cycleScreen">
             <div class="top-bar">
-                <button class="back-arrow" onclick="closeCycle()">←</button>
+                <button class="back-arrow" onclick="closeCycle()">← Назад</button>
             </div>
             <h1>Цикл</h1>
             <p class="subtitle">Отметь начало цикла — Нэя подскажет фазу.<br>Долгий тап по дню — овуляция.</p>
@@ -738,11 +746,13 @@
             <div class="cycle-info" id="cycleInfo">
                 Отметь день начала цикла, чтобы увидеть прогноз.
             </div>
+
+            <button class="secondary-btn" onclick="markPeriodStart()">🩸 Отметить месячные (сегодня)</button>
         </div>
 
         <div class="chat-screen" id="chatScreen">
             <div class="top-bar">
-                <button class="back-arrow" onclick="closeChat()">←</button>
+                <button class="back-arrow" onclick="closeChat()">← Назад</button>
             </div>
             <h1>Приватный чат</h1>
             <p class="subtitle">Здесь можно спросить о чём угодно —<br>никто не осудит и не узнает</p>
@@ -764,13 +774,15 @@
 
         <div class="report-screen" id="reportScreen">
             <div class="top-bar">
-                <button class="back-arrow" onclick="closeReport()">←</button>
+                <button class="back-arrow" onclick="closeReport()">← Назад</button>
             </div>
             <h1>Отчёт за месяц</h1>
             <p class="subtitle">Твои паттерны за месяц</p>
 
             <div class="report-grid" id="reportGrid"></div>
             <div class="report-summary" id="reportSummary">Загрузка...</div>
+
+            <div class="progress-block" id="progressBlock" style="display: none;"></div>
 
             <p class="section-title">Карта настроения</p>
             <div class="pixel-grid" id="pixelGrid"></div>
@@ -848,8 +860,6 @@
 
         let selectedMood = null;
         let selectedSymptoms = new Set();
-        let selectedEnergy = null;
-        let selectedStress = null;
 
         const MOOD_EMOJIS = { 1: '😔', 2: '😐', 3: '🙂', 4: '😊', 5: '😄' };
         const MOOD_COLORS = { 1: '#f08aa8', 2: '#f5b890', 3: '#f2d98a', 4: '#a8d89a', 5: '#8ac4f0' };
@@ -861,6 +871,7 @@
         let currentYear = new Date().getFullYear();
         let lastReportData = null;
 
+        // Чипы 0–10 в два ряда (5 + 5) — с помощью grid
         function buildMetricChips(containerId, selectedRef) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
@@ -1059,7 +1070,6 @@
             setTimeout(() => msg.classList.remove('visible'), 8000);
         }
 
-        // Одна строка за день (последняя запись), клик — карточка дня
         function renderHistory() {
             const entries = getEntries();
             const list = document.getElementById('historyList');
@@ -1069,7 +1079,6 @@
                 return;
             }
 
-            // Группируем по дате, берём последнюю запись за день
             const byDate = {};
             entries.forEach(e => {
                 if (!byDate[e.date] || e.timestamp > byDate[e.date].timestamp) {
@@ -1190,7 +1199,6 @@
 
             const validPoints = points.filter(p => p.mood !== null);
 
-            // Горизонтальные линии-ориентиры (1, 3, 5)
             const lines = [1, 3, 5].map(level => {
                 const y = 60 - (level - 1) * 11;
                 const label = level === 1 ? 'плохо' : level === 3 ? 'средне' : 'отлично';
@@ -1389,7 +1397,7 @@
                 const dayOfCycle = Math.round((today - lastStartDate) / (1000 * 60 * 60 * 24)) + 1;
 
                 let phase = '';
-                if (dayOfCycle < 1) phase = 'Дата в будущем';
+                if (dayOfCycle < 1) phase = 'Ожидается фолликулярная фаза';
                 else if (dayOfCycle <= 5) phase = 'Менструальная фаза';
                 else if (dayOfCycle <= 13) phase = 'Фолликулярная фаза';
                 else if (dayOfCycle <= 16) phase = 'Овуляция';
@@ -1429,6 +1437,19 @@
             }
 
             renderPhaseCircle(document.getElementById('phaseCircleWrap'));
+        }
+
+        function markPeriodStart() {
+            const today = getToday();
+            let dates = getCycleDates();
+            if (!dates.includes(today)) {
+                dates.push(today);
+                saveCycleDates(dates);
+                renderCalendar();
+                alert('Отмечено начало цикла: ' + formatDateRu(today));
+            } else {
+                alert('Сегодня уже отмечено как начало цикла.');
+            }
         }
 
         function toggleCycleDate(iso) {
@@ -1609,12 +1630,14 @@
             const pixelGrid = document.getElementById('pixelGrid');
             const phaseBars = document.getElementById('phaseBars');
             const observationsEl = document.getElementById('observations');
+            const progressEl = document.getElementById('progressBlock');
 
             grid.innerHTML = '';
             summaryEl.textContent = 'Загрузка...';
             pixelGrid.innerHTML = '';
             phaseBars.innerHTML = '';
             observationsEl.innerHTML = '<h3>Наблюдения</h3><p>Загрузка...</p>';
+            progressEl.style.display = 'none';
 
             try {
                 const response = await fetch(`${REPORT_URL}?user_id=${encodeURIComponent(USER_ID)}`);
@@ -1648,6 +1671,14 @@
 
                 const summaryLines = (data.summary || '').split('. ').filter(s => s.trim().length > 0);
                 summaryEl.innerHTML = summaryLines.map(l => `<div class="summary-line">${escapeHtml(l)}${l.endsWith('.') ? '' : '.'}</div>`).join('');
+
+                // Если мало данных — показываем один блок прогресса вместо 4 пустых
+                if (data.days_count < 3) {
+                    progressEl.style.display = 'block';
+                    progressEl.innerHTML = `Заполнено <b>${data.days_count} из 3</b> дней — после 3 записей Нэя покажет твои первые закономерности.`;
+                } else {
+                    progressEl.style.display = 'none';
+                }
 
                 renderPixelGrid(pixelGrid);
                 renderSleepEnergyChart(document.getElementById('sleepEnergyChart'));
