@@ -36,18 +36,23 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
         .top-bar {
-            display: flex; align-items: center; margin-bottom: 8px;
-            min-height: 36px;
+            display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+            min-height: 40px;
         }
         .back-arrow {
-            height: 38px; padding: 0 14px; border-radius: 12px;
+            height: 40px; padding: 0 14px; border-radius: 12px;
             border: 1.5px solid rgba(160, 120, 220, 0.45);
             background: rgba(255, 255, 255, 0.65);
             color: #6a3f9a; font-size: 14px; font-weight: 600; cursor: pointer;
             display: flex; align-items: center; justify-content: center; gap: 4px;
             transition: all 0.2s;
+            white-space: nowrap;
         }
         .back-arrow:hover { background: rgba(255, 255, 255, 0.95); }
+        .screen-title {
+            flex: 1; text-align: center; font-size: 15px; font-weight: 700;
+            color: #4a3a6a; letter-spacing: -0.2px;
+        }
 
         .logo {
             width: 64px; height: 64px;
@@ -84,11 +89,12 @@
             border: 1.5px solid rgba(160, 120, 220, 0.55);
             background: rgba(255, 255, 255, 0.65);
             color: #6a3f9a; cursor: pointer; transition: all 0.25s;
-            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
             box-shadow: 0 3px 10px rgba(150, 100, 220, 0.15);
         }
         .nav-btn:hover { background: rgba(255, 255, 255, 0.95); }
-        .nav-btn .nav-icon { font-size: 20px; line-height: 1; }
+        .nav-btn .nav-icon { width: 22px; height: 22px; line-height: 0; display: flex; align-items: center; justify-content: center; }
+        .nav-btn .nav-icon svg { width: 100%; height: 100%; }
         .nav-btn .nav-label { font-size: 12px; font-weight: 600; }
         .nav-btn.nav-primary {
             border: none;
@@ -97,6 +103,7 @@
             box-shadow: 0 8px 22px rgba(150, 100, 220, 0.45);
         }
         .nav-btn.nav-primary:hover { transform: translateY(-2px); }
+        .nav-btn.nav-primary svg * { stroke: #fff; }
 
         .mood-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
         .mood-btn {
@@ -104,16 +111,20 @@
             border: 1.5px solid rgba(255, 255, 255, 0.9);
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(10px);
-            font-size: 19px; cursor: pointer;
+            cursor: pointer;
             transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: flex; align-items: center; justify-content: center;
+            padding: 8px;
         }
+        .mood-btn svg { width: 100%; height: 100%; }
         .mood-btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.85); }
         .mood-btn.selected {
             background: linear-gradient(135deg, #a87ff0 0%, #f08aa8 100%);
             border-color: transparent; transform: scale(1.1);
             box-shadow: 0 0 0 3px rgba(160, 110, 230, 0.35), 0 6px 16px rgba(150, 100, 220, 0.45);
         }
+        .mood-btn.selected svg * { stroke: #fff; }
+        .mood-btn.selected svg circle[fill] { fill: #fff; }
 
         .slider-block {
             margin-bottom: 12px;
@@ -126,11 +137,11 @@
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 6px;
         }
-        .slider-label { font-size: 12px; color: #7a6a8a; font-weight: 600; }
+        .slider-label { font-size: 12px; color: #7a6a8a; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .slider-label svg { width: 16px; height: 16px; }
         .slider-value { font-size: 14px; color: #6a3f9a; font-weight: 700; }
         .sleep-slider { width: 100%; accent-color: #a87ff0; }
 
-        /* Чипы 0–10: два ряда по 5 */
         .chips-block {
             margin-bottom: 12px;
             padding: 10px 12px;
@@ -138,7 +149,8 @@
             border: 1.5px solid rgba(170, 140, 220, 0.35);
             border-radius: 16px;
         }
-        .chips-title { font-size: 12px; color: #7a6a8a; margin-bottom: 8px; font-weight: 600; }
+        .chips-title { font-size: 12px; color: #7a6a8a; margin-bottom: 8px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .chips-title svg { width: 16px; height: 16px; }
         .chips-grid {
             display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
         }
@@ -165,7 +177,8 @@
             border-radius: 16px;
             display: flex; justify-content: space-between; align-items: center;
         }
-        .cycle-day-label { font-size: 12px; color: #7a6a8a; font-weight: 600; }
+        .cycle-day-label { font-size: 12px; color: #7a6a8a; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .cycle-day-label svg { width: 16px; height: 16px; }
         .cycle-day-input {
             width: 80px; padding: 6px 10px; border-radius: 10px;
             border: 1.5px solid rgba(170, 140, 220, 0.5);
@@ -306,7 +319,8 @@
         .history-item:hover { background: rgba(255, 255, 255, 0.9); }
         .history-row { display: flex; align-items: center; gap: 10px; }
         .history-date { color: #7a6a8a; font-size: 11px; min-width: 72px; font-weight: 500; }
-        .history-mood { font-size: 16px; }
+        .history-mood { width: 22px; height: 22px; flex-shrink: 0; }
+        .history-mood svg { width: 100%; height: 100%; }
         .history-note { color: #4a3a6a; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .history-metrics { font-size: 11px; color: #6a5a8a; padding-left: 2px; }
         .empty-history { text-align: center; color: #7a5aa0; font-size: 13px; padding: 14px 0; line-height: 1.5; }
@@ -350,7 +364,7 @@
         }
 
         .phase-legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
-        .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #7a6a8a; }
+        .legend-item { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #5A5266; font-weight: 500; }
         .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
 
         .cycle-info {
@@ -464,6 +478,7 @@
             font-size: 14px;
             background: rgba(255, 255, 255, 0.5);
         }
+        .pixel-day svg { width: 80%; height: 80%; }
 
         .sleep-energy-chart { margin-bottom: 18px; }
         .sleep-energy-svg { width: 100%; height: 120px; display: block; overflow: visible; }
@@ -596,8 +611,10 @@
             font-size: 13px;
             color: #4a3a6a;
             line-height: 1.5;
+            position: relative;
         }
-        .day-entry-card .time { font-size: 11px; color: #8a78a0; margin-bottom: 4px; }
+        .day-entry-card .time { font-size: 11px; color: #8a78a0; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+        .day-entry-card .time svg { width: 16px; height: 16px; }
         .delete-entry-btn {
             margin-top: 8px;
             padding: 6px 10px;
@@ -630,15 +647,32 @@
 
             <div class="nav-row">
                 <button class="nav-btn nav-primary" onclick="openChat()">
-                    <span class="nav-icon">💬</span>
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
                     <span class="nav-label">Чат</span>
                 </button>
                 <button class="nav-btn" onclick="openCycle()">
-                    <span class="nav-icon">📅</span>
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </span>
                     <span class="nav-label">Цикл</span>
                 </button>
                 <button class="nav-btn" onclick="openReport()">
-                    <span class="nav-icon">📊</span>
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </span>
                     <span class="nav-label">Отчёт</span>
                 </button>
             </div>
@@ -647,33 +681,91 @@
 
             <p class="section-title">Как ты сегодня?</p>
             <div class="mood-row">
-                <button class="mood-btn" onclick="selectMood(this, 1)">😔</button>
-                <button class="mood-btn" onclick="selectMood(this, 2)">😐</button>
-                <button class="mood-btn" onclick="selectMood(this, 3)">🙂</button>
-                <button class="mood-btn" onclick="selectMood(this, 4)">😊</button>
-                <button class="mood-btn" onclick="selectMood(this, 5)">😄</button>
+                <button class="mood-btn" onclick="selectMood(this, 1)" aria-label="Очень плохо">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8 16c1-1.5 2.5-2 4-2s3 .5 4 2"/>
+                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                    </svg>
+                </button>
+                <button class="mood-btn" onclick="selectMood(this, 2)" aria-label="Плохо">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8.5 15.5c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/>
+                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                    </svg>
+                </button>
+                <button class="mood-btn" onclick="selectMood(this, 3)" aria-label="Нормально">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <line x1="8.5" y1="15" x2="15.5" y2="15"/>
+                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                    </svg>
+                </button>
+                <button class="mood-btn" onclick="selectMood(this, 4)" aria-label="Хорошо">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/>
+                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                    </svg>
+                </button>
+                <button class="mood-btn" onclick="selectMood(this, 5)" aria-label="Отлично">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M8 14c1 1.5 2.5 2 4 2s3-.5 4-2"/>
+                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                    </svg>
+                </button>
             </div>
 
             <div class="slider-block">
                 <div class="slider-label-row">
-                    <span class="slider-label">🛏 Сон (ч)</span>
+                    <span class="slider-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#7a6a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>
+                        </svg>
+                        Сон (ч)
+                    </span>
                     <span class="slider-value" id="sleepValue">7.5 ч</span>
                 </div>
                 <input type="range" id="sleep" class="sleep-slider" min="0" max="12" step="0.5" value="7.5" oninput="document.getElementById('sleepValue').textContent = this.value + ' ч'">
             </div>
 
             <div class="chips-block">
-                <div class="chips-title">⚡ Энергия (0–10)</div>
+                <div class="chips-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#7a6a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    Энергия (1–10)
+                </div>
                 <div class="chips-grid" id="energyChips"></div>
             </div>
 
             <div class="chips-block">
-                <div class="chips-title">😰 Стресс (0–10)</div>
+                <div class="chips-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#7a6a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M8 15h8"/><circle cx="9" cy="9" r="1" fill="#7a6a8a"/><circle cx="15" cy="9" r="1" fill="#7a6a8a"/>
+                    </svg>
+                    Стресс (1–10)
+                </div>
                 <div class="chips-grid" id="stressChips"></div>
             </div>
 
             <div class="cycle-day-block">
-                <span class="cycle-day-label">📅 День цикла</span>
+                <span class="cycle-day-label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#7a6a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    День цикла
+                </span>
                 <input type="number" id="cycle" class="cycle-day-input" placeholder="14" min="1" max="60">
             </div>
 
@@ -722,8 +814,8 @@
         <div class="cycle-screen" id="cycleScreen">
             <div class="top-bar">
                 <button class="back-arrow" onclick="closeCycle()">← Назад</button>
+                <span class="screen-title">Цикл</span>
             </div>
-            <h1>Цикл</h1>
             <p class="subtitle">Отметь начало цикла — Нэя подскажет фазу.<br>Долгий тап по дню — овуляция.</p>
 
             <div class="calendar-header">
@@ -753,8 +845,8 @@
         <div class="chat-screen" id="chatScreen">
             <div class="top-bar">
                 <button class="back-arrow" onclick="closeChat()">← Назад</button>
+                <span class="screen-title">Приватный чат</span>
             </div>
-            <h1>Приватный чат</h1>
             <p class="subtitle">Здесь можно спросить о чём угодно —<br>никто не осудит и не узнает</p>
 
             <label class="private-toggle">
@@ -775,8 +867,8 @@
         <div class="report-screen" id="reportScreen">
             <div class="top-bar">
                 <button class="back-arrow" onclick="closeReport()">← Назад</button>
+                <span class="screen-title">Отчёт за месяц</span>
             </div>
-            <h1>Отчёт за месяц</h1>
             <p class="subtitle">Твои паттерны за месяц</p>
 
             <div class="report-grid" id="reportGrid"></div>
@@ -861,21 +953,30 @@
         let selectedMood = null;
         let selectedSymptoms = new Set();
 
-        const MOOD_EMOJIS = { 1: '😔', 2: '😐', 3: '🙂', 4: '😊', 5: '😄' };
         const MOOD_COLORS = { 1: '#f08aa8', 2: '#f5b890', 3: '#f2d98a', 4: '#a8d89a', 5: '#8ac4f0' };
         const DAY_NAMES = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
         const MONTH_NAMES = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
                              'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
 
+        function moodSvg(mood) {
+            const paths = {
+                1: '<circle cx="12" cy="12" r="9"/><path d="M8 16c1-1.5 2.5-2 4-2s3 .5 4 2"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>',
+                2: '<circle cx="12" cy="12" r="9"/><path d="M8.5 15.5c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>',
+                3: '<circle cx="12" cy="12" r="9"/><line x1="8.5" y1="15" x2="15.5" y2="15"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>',
+                4: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>',
+                5: '<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.5 2.5 2 4 2s3-.5 4-2"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>'
+            };
+            return `<svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">${paths[mood] || paths[3]}</svg>`;
+        }
+
         let currentMonth = new Date().getMonth();
         let currentYear = new Date().getFullYear();
         let lastReportData = null;
 
-        // Чипы 0–10 в два ряда (5 + 5) — с помощью grid
         function buildMetricChips(containerId, selectedRef) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
-            for (let i = 0; i <= 10; i++) {
+            for (let i = 1; i <= 10; i++) {
                 const chip = document.createElement('div');
                 chip.className = 'metric-chip';
                 chip.textContent = i;
@@ -949,11 +1050,11 @@
         }
 
         function getManualOvulationDates() {
-            return JSON.parse(localStorage.getItem('neya_ovulation_dates') || '[]');
+            return JSON.parse(localStorage.getItem('neya_manual_ovulation') || '[]');
         }
 
         function saveManualOvulationDates(dates) {
-            localStorage.setItem('neya_ovulation_dates', JSON.stringify(dates));
+            localStorage.setItem('neya_manual_ovulation', JSON.stringify(dates));
         }
 
         function buildContext() {
@@ -1051,7 +1152,8 @@
                         cycle_day: entry.cycle_day,
                         note: entry.note,
                         date: entry.date,
-                        user_id: USER_ID
+                        user_id: USER_ID,
+                        symptoms: entry.symptoms
                     })
                 });
                 const data = await response.json();
@@ -1081,7 +1183,7 @@
 
             const byDate = {};
             entries.forEach(e => {
-                if (!byDate[e.date] || e.timestamp > byDate[e.date].timestamp) {
+                if (!byDate[e.date] || (e.timestamp || 0) > (byDate[e.date].timestamp || 0)) {
                     byDate[e.date] = e;
                 }
             });
@@ -1101,7 +1203,7 @@
                     <div class="history-item" onclick="openDayModal('${e.date}')">
                         <div class="history-row">
                             <span class="history-date">${formatDateRu(e.date)}</span>
-                            <span class="history-mood">${MOOD_EMOJIS[e.mood] || '🙂'}</span>
+                            <span class="history-mood">${moodSvg(e.mood || 3)}</span>
                             <span class="history-note">${escapeHtml(e.note || '')}</span>
                         </div>
                         ${metricsText ? `<div class="history-metrics">${escapeHtml(metricsText)}</div>` : ''}
@@ -1119,7 +1221,7 @@
             if (entries.length === 0) {
                 content.innerHTML = '<p style="color:#7a6a8a;">Нет записей за этот день.</p>';
             } else {
-                content.innerHTML = entries.map((e, idx) => {
+                content.innerHTML = entries.map(e => {
                     const time = e.timestamp ? new Date(e.timestamp * 1000).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}) : '';
                     const parts = [];
                     if (e.sleep_hours) parts.push(`Сон: ${e.sleep_hours}ч`);
@@ -1128,12 +1230,14 @@
                     if (e.cycle_day) parts.push(`День цикла: ${e.cycle_day}`);
                     if (e.symptoms && e.symptoms.length) parts.push(`Симптомы: ${e.symptoms.join(', ')}`);
 
+                    const ts = e.timestamp || 0;
+
                     return `
                         <div class="day-entry-card">
-                            <div class="time">${time} · ${MOOD_EMOJIS[e.mood] || '🙂'}</div>
+                            <div class="time">${time} ${moodSvg(e.mood || 3)}</div>
                             ${e.note ? `<div><b>Заметка:</b> ${escapeHtml(e.note)}</div>` : ''}
                             ${parts.length ? `<div>${escapeHtml(parts.join(' · '))}</div>` : ''}
-                            <button class="delete-entry-btn" onclick="deleteEntry('${dateIso}', ${idx})">Удалить запись</button>
+                            <button class="delete-entry-btn" onclick="deleteEntry('${dateIso}', ${ts})">Удалить запись</button>
                         </div>
                     `;
                 }).join('');
@@ -1146,20 +1250,18 @@
             document.getElementById('dayModal').classList.remove('active');
         }
 
-        function deleteEntry(dateIso, idx) {
+        function deleteEntry(dateIso, ts) {
             const entries = getEntries();
-            const dayEntries = entries.filter(e => e.date === dateIso);
-            if (idx < 0 || idx >= dayEntries.length) return;
-            const target = dayEntries[idx];
-            const newEntries = entries.filter(e => e !== target);
+            const newEntries = entries.filter(e => !(e.date === dateIso && (e.timestamp || 0) === ts));
             setEntries(newEntries);
             renderHistory();
             renderChart();
             closeDayModal();
+            openDayModal(dateIso);
         }
 
         function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, c => ({
+            return String(str).replace(/[&<>"']/g, c => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[c]));
         }
@@ -1672,7 +1774,6 @@
                 const summaryLines = (data.summary || '').split('. ').filter(s => s.trim().length > 0);
                 summaryEl.innerHTML = summaryLines.map(l => `<div class="summary-line">${escapeHtml(l)}${l.endsWith('.') ? '' : '.'}</div>`).join('');
 
-                // Если мало данных — показываем один блок прогресса вместо 4 пустых
                 if (data.days_count < 3) {
                     progressEl.style.display = 'block';
                     progressEl.innerHTML = `Заполнено <b>${data.days_count} из 3</b> дней — после 3 записей Нэя покажет твои первые закономерности.`;
@@ -1709,7 +1810,7 @@
 
             container.innerHTML = cells.map(c => {
                 if (c.mood) {
-                    return `<div class="pixel-day" style="background:${MOOD_COLORS[c.mood]};" title="${formatDateRu(c.iso)}: настроение ${c.mood}">${MOOD_EMOJIS[c.mood]}</div>`;
+                    return `<div class="pixel-day" style="background:${MOOD_COLORS[c.mood]};" title="${formatDateRu(c.iso)}: настроение ${c.mood}">${moodSvg(c.mood)}</div>`;
                 }
                 return `<div class="pixel-day" title="${formatDateRu(c.iso)}: нет записи"></div>`;
             }).join('');
@@ -1775,7 +1876,7 @@
                 </svg>
                 <div class="sleep-energy-legend">
                     <span><span class="se-legend-dot" style="background:rgba(168,127,240,0.35)"></span>Сон (ч)</span>
-                    <span><span class="se-legend-dot" style="background:#f08aa8"></span>Энергия (0–10)</span>
+                    <span><span class="se-legend-dot" style="background:#f08aa8"></span>Энергия (1–10)</span>
                 </div>
             `;
         }
