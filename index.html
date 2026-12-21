@@ -124,7 +124,6 @@
             box-shadow: 0 0 0 3px rgba(160, 110, 230, 0.35), 0 6px 16px rgba(150, 100, 220, 0.45);
         }
         .mood-btn.selected svg * { stroke: #fff; }
-        .mood-btn.selected svg circle[fill] { fill: #fff; }
 
         .slider-block {
             margin-bottom: 12px;
@@ -682,43 +681,43 @@
             <p class="section-title">Как ты сегодня?</p>
             <div class="mood-row">
                 <button class="mood-btn" onclick="selectMood(this, 1)" aria-label="Очень плохо">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="9"/>
-                        <path d="M8 16c1-1.5 2.5-2 4-2s3 .5 4 2"/>
-                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
-                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <path d="M8.5 16c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8"/>
+                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
+                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
                     </svg>
                 </button>
                 <button class="mood-btn" onclick="selectMood(this, 2)" aria-label="Плохо">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="9"/>
-                        <path d="M8.5 15.5c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/>
-                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
-                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <path d="M9 15.5c.9-.8 1.9-1.2 3-1.2s2.1.4 3 1.2"/>
+                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
+                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
                     </svg>
                 </button>
                 <button class="mood-btn" onclick="selectMood(this, 3)" aria-label="Нормально">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="9"/>
-                        <line x1="8.5" y1="15" x2="15.5" y2="15"/>
-                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
-                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <path d="M9 15h6"/>
+                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
+                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
                     </svg>
                 </button>
                 <button class="mood-btn" onclick="selectMood(this, 4)" aria-label="Хорошо">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="9"/>
-                        <path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/>
-                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
-                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <path d="M9 14.5c.9.8 1.9 1.2 3 1.2s2.1-.4 3-1.2"/>
+                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
+                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
                     </svg>
                 </button>
                 <button class="mood-btn" onclick="selectMood(this, 5)" aria-label="Отлично">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="9"/>
-                        <path d="M8 14c1 1.5 2.5 2 4 2s3-.5 4-2"/>
-                        <circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
-                        <circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>
+                        <path d="M8.5 14c1 1.3 2.2 1.9 3.5 1.9s2.5-.6 3.5-1.9"/>
+                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
+                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
                     </svg>
                 </button>
             </div>
@@ -960,13 +959,13 @@
 
         function moodSvg(mood) {
             const paths = {
-                1: '<circle cx="12" cy="12" r="9"/><path d="M8 16c1-1.5 2.5-2 4-2s3 .5 4 2"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>',
-                2: '<circle cx="12" cy="12" r="9"/><path d="M8.5 15.5c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>',
-                3: '<circle cx="12" cy="12" r="9"/><line x1="8.5" y1="15" x2="15.5" y2="15"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>',
-                4: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>',
-                5: '<circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.5 2.5 2 4 2s3-.5 4-2"/><circle cx="9" cy="10" r="1" fill="#6a3f9a" stroke="none"/><circle cx="15" cy="10" r="1" fill="#6a3f9a" stroke="none"/>'
+                1: '<circle cx="12" cy="12" r="9"/><path d="M8.5 16c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>',
+                2: '<circle cx="12" cy="12" r="9"/><path d="M9 15.5c.9-.8 1.9-1.2 3-1.2s2.1.4 3 1.2"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>',
+                3: '<circle cx="12" cy="12" r="9"/><path d="M9 15h6"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>',
+                4: '<circle cx="12" cy="12" r="9"/><path d="M9 14.5c.9.8 1.9 1.2 3 1.2s2.1-.4 3-1.2"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>',
+                5: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.3 2.2 1.9 3.5 1.9s2.5-.6 3.5-1.9"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>'
             };
-            return `<svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round">${paths[mood] || paths[3]}</svg>`;
+            return `<svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths[mood] || paths[3]}</svg>`;
         }
 
         let currentMonth = new Date().getMonth();
