@@ -27,7 +27,7 @@
             background: rgba(255, 255, 255, 0.62);
             backdrop-filter: blur(26px); -webkit-backdrop-filter: blur(26px);
             border: 1.5px solid rgba(255, 255, 255, 0.85);
-            border-radius: 34px; padding: 28px 22px;
+            border-radius: 34px; padding: 24px 20px 96px;
             max-width: 420px; width: 100%;
             box-shadow: 0 10px 40px rgba(120, 80, 180, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
             animation: fadeIn 0.6s ease-out;
@@ -55,11 +55,11 @@
         }
 
         .logo {
-            width: 64px; height: 64px;
+            width: 60px; height: 60px;
             border-radius: 18px;
             background: transparent;
             display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 10px;
+            margin: 0 auto 8px;
             box-shadow: 0 8px 24px rgba(150, 100, 220, 0.45);
             overflow: hidden;
             animation: breathe 3.5s ease-in-out infinite;
@@ -71,31 +71,31 @@
         .logo img { width: 100%; height: 100%; object-fit: cover; }
 
         h1 {
-            font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 2px;
+            font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 2px;
             background: linear-gradient(135deg, #7a4fd0 0%, #e07a9a 100%);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
             background-clip: text; letter-spacing: -0.3px;
         }
-        .subtitle { font-size: 12px; color: #7a5aa0; text-align: center; margin-bottom: 14px; line-height: 1.35; font-weight: 500; }
+        .subtitle { font-size: 12px; color: #7a5aa0; text-align: center; margin-bottom: 12px; line-height: 1.35; font-weight: 500; }
         .section-title {
-            font-size: 12px; color: #6a4a8a; margin: 16px 0 10px; text-align: center;
+            font-size: 12px; color: #6a4a8a; margin: 14px 0 8px; text-align: center;
             text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
         }
         .section-title:first-of-type { margin-top: 0; }
 
-        .nav-row { display: flex; gap: 8px; margin-bottom: 12px; }
+        .nav-row { display: flex; gap: 8px; margin-bottom: 10px; }
         .nav-btn {
-            flex: 1; padding: 10px 6px; border-radius: 16px;
+            flex: 1; padding: 8px 6px; border-radius: 16px;
             border: 1.5px solid rgba(160, 120, 220, 0.55);
             background: rgba(255, 255, 255, 0.65);
             color: #6a3f9a; cursor: pointer; transition: all 0.25s;
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
             box-shadow: 0 3px 10px rgba(150, 100, 220, 0.15);
         }
         .nav-btn:hover { background: rgba(255, 255, 255, 0.95); }
-        .nav-btn .nav-icon { width: 22px; height: 22px; line-height: 0; display: flex; align-items: center; justify-content: center; }
+        .nav-btn .nav-icon { width: 20px; height: 20px; line-height: 0; display: flex; align-items: center; justify-content: center; }
         .nav-btn .nav-icon svg { width: 100%; height: 100%; }
-        .nav-btn .nav-label { font-size: 12px; font-weight: 600; }
+        .nav-btn .nav-label { font-size: 11px; font-weight: 600; }
         .nav-btn.nav-primary {
             border: none;
             background: linear-gradient(135deg, #9b6ee8 0%, #f07a9e 100%);
@@ -105,59 +105,56 @@
         .nav-btn.nav-primary:hover { transform: translateY(-2px); }
         .nav-btn.nav-primary svg * { stroke: #fff; }
 
-        .mood-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+        .mood-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
         .mood-btn {
-            width: 46px; height: 46px; border-radius: 14px;
+            width: 44px; height: 44px; border-radius: 14px;
             border: 1.5px solid rgba(255, 255, 255, 0.9);
             background: rgba(255, 255, 255, 0.6);
             backdrop-filter: blur(10px);
-            cursor: pointer;
+            font-size: 20px; cursor: pointer;
             transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
             display: flex; align-items: center; justify-content: center;
-            padding: 8px;
         }
-        .mood-btn svg { width: 100%; height: 100%; }
         .mood-btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.85); }
         .mood-btn.selected {
             background: linear-gradient(135deg, #a87ff0 0%, #f08aa8 100%);
             border-color: transparent; transform: scale(1.1);
             box-shadow: 0 0 0 3px rgba(160, 110, 230, 0.35), 0 6px 16px rgba(150, 100, 220, 0.45);
         }
-        .mood-btn.selected svg * { stroke: #fff; }
 
         .slider-block {
-            margin-bottom: 12px;
-            padding: 10px 14px;
+            margin-bottom: 8px;
+            padding: 8px 12px;
             background: rgba(255, 255, 255, 0.6);
             border: 1.5px solid rgba(170, 140, 220, 0.35);
-            border-radius: 16px;
+            border-radius: 14px;
         }
         .slider-label-row {
             display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
         .slider-label { font-size: 12px; color: #7a6a8a; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-        .slider-label svg { width: 16px; height: 16px; }
-        .slider-value { font-size: 14px; color: #6a3f9a; font-weight: 700; }
+        .slider-label svg { width: 15px; height: 15px; }
+        .slider-value { font-size: 13px; color: #6a3f9a; font-weight: 700; }
         .sleep-slider { width: 100%; accent-color: #a87ff0; }
 
         .chips-block {
-            margin-bottom: 12px;
-            padding: 10px 12px;
+            margin-bottom: 8px;
+            padding: 8px 10px;
             background: rgba(255, 255, 255, 0.6);
             border: 1.5px solid rgba(170, 140, 220, 0.35);
-            border-radius: 16px;
+            border-radius: 14px;
         }
-        .chips-title { font-size: 12px; color: #7a6a8a; margin-bottom: 8px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-        .chips-title svg { width: 16px; height: 16px; }
+        .chips-title { font-size: 12px; color: #7a6a8a; margin-bottom: 6px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+        .chips-title svg { width: 15px; height: 15px; }
         .chips-grid {
-            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
         }
         .metric-chip {
-            height: 36px; border-radius: 10px;
+            height: 32px; border-radius: 9px;
             border: 1.5px solid rgba(170, 140, 220, 0.45);
             background: rgba(255, 255, 255, 0.7);
-            font-size: 13px; font-weight: 600; color: #5a4a7a;
+            font-size: 12px; font-weight: 600; color: #5a4a7a;
             cursor: pointer; transition: all 0.2s;
             display: flex; align-items: center; justify-content: center;
         }
@@ -169,30 +166,30 @@
         }
 
         .cycle-day-block {
-            margin-bottom: 12px;
-            padding: 10px 14px;
+            margin-bottom: 8px;
+            padding: 8px 12px;
             background: rgba(255, 255, 255, 0.6);
             border: 1.5px solid rgba(170, 140, 220, 0.35);
-            border-radius: 16px;
+            border-radius: 14px;
             display: flex; justify-content: space-between; align-items: center;
         }
         .cycle-day-label { font-size: 12px; color: #7a6a8a; font-weight: 600; display: flex; align-items: center; gap: 6px; }
-        .cycle-day-label svg { width: 16px; height: 16px; }
+        .cycle-day-label svg { width: 15px; height: 15px; }
         .cycle-day-input {
-            width: 80px; padding: 6px 10px; border-radius: 10px;
+            width: 72px; padding: 5px 8px; border-radius: 9px;
             border: 1.5px solid rgba(170, 140, 220, 0.5);
             background: rgba(255, 255, 255, 0.9);
-            font-size: 14px; color: #2e2340; text-align: center;
+            font-size: 13px; color: #2e2340; text-align: center;
             outline: none;
         }
         .cycle-day-input:focus { border-color: #a87ff0; }
 
-        .symptoms-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .symptoms-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
         .symptom-chip {
-            padding: 6px 12px; border-radius: 12px;
+            padding: 5px 10px; border-radius: 10px;
             border: 1.5px solid rgba(170, 140, 220, 0.45);
             background: rgba(255, 255, 255, 0.65);
-            font-size: 12px; color: #5a4a7a; cursor: pointer;
+            font-size: 11px; color: #5a4a7a; cursor: pointer;
             transition: all 0.2s; user-select: none;
         }
         .symptom-chip:hover { background: rgba(255, 255, 255, 0.95); }
@@ -203,10 +200,10 @@
         }
 
         .note-input {
-            width: 100%; padding: 12px 16px; border-radius: 16px;
+            width: 100%; padding: 10px 14px; border-radius: 14px;
             border: 1.5px solid rgba(170, 140, 220, 0.5);
             background: rgba(255, 255, 255, 0.75);
-            font-size: 14px; color: #2e2340; margin-bottom: 12px;
+            font-size: 13px; color: #2e2340; margin-bottom: 8px;
             outline: none; transition: all 0.2s;
             box-shadow: 0 2px 8px rgba(150, 100, 220, 0.12);
         }
@@ -217,8 +214,15 @@
             box-shadow: 0 2px 12px rgba(150, 100, 220, 0.25);
         }
 
+        .sticky-save {
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+            padding: 8px 0 12px;
+            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 40%);
+        }
         .primary-btn {
-            width: 100%; padding: 14px; border-radius: 16px;
+            width: 100%; padding: 13px; border-radius: 16px;
             border: none; background: linear-gradient(135deg, #9b6ee8 0%, #f07a9e 100%);
             color: white; font-size: 15px; font-weight: 700;
             cursor: pointer; transition: all 0.25s;
@@ -228,59 +232,59 @@
         .primary-btn:active { transform: translateY(0) scale(0.98); }
 
         .secondary-btn {
-            width: 100%; padding: 12px; border-radius: 16px;
+            width: 100%; padding: 11px; border-radius: 14px;
             border: 1.5px solid rgba(160, 120, 220, 0.55);
             background: rgba(255, 255, 255, 0.65);
-            color: #6a3f9a; font-size: 14px; font-weight: 600;
+            color: #6a3f9a; font-size: 13px; font-weight: 600;
             cursor: pointer; transition: all 0.25s;
-            margin-top: 10px;
+            margin-top: 8px;
             box-shadow: 0 3px 10px rgba(150, 100, 220, 0.15);
         }
         .secondary-btn:hover { background: rgba(255, 255, 255, 0.95); }
 
         .accent-btn {
-            width: 100%; padding: 12px; border-radius: 16px;
+            width: 100%; padding: 11px; border-radius: 14px;
             border: 1.5px solid rgba(160, 120, 220, 0.55);
             background: rgba(168, 127, 240, 0.2);
-            color: #6a3f9a; font-size: 14px; font-weight: 600;
+            color: #6a3f9a; font-size: 13px; font-weight: 600;
             cursor: pointer; transition: all 0.25s;
-            margin-top: 10px;
+            margin-top: 8px;
         }
         .accent-btn:hover { background: rgba(168, 127, 240, 0.35); }
 
         .text-link-btn {
-            width: 100%; padding: 10px; border-radius: 12px;
+            width: 100%; padding: 8px; border-radius: 12px;
             border: none; background: transparent;
-            color: #7a5aa0; font-size: 13px; font-weight: 500;
+            color: #7a5aa0; font-size: 12px; font-weight: 500;
             cursor: pointer; transition: all 0.25s;
-            margin-top: 6px;
+            margin-top: 4px;
             text-decoration: underline;
         }
         .text-link-btn:hover { color: #6a3f9a; }
 
         .remind-toggle-row {
             display: flex; align-items: center; justify-content: space-between;
-            padding: 12px 16px;
+            padding: 10px 14px;
             background: rgba(255, 255, 255, 0.65);
             border: 1.5px solid rgba(160, 120, 220, 0.45);
-            border-radius: 16px;
-            margin-top: 10px;
+            border-radius: 14px;
+            margin-top: 8px;
         }
-        .remind-toggle-label { font-size: 13px; color: #6a3f9a; font-weight: 600; }
+        .remind-toggle-label { font-size: 12px; color: #6a3f9a; font-weight: 600; }
         .switch {
             position: relative; display: inline-block;
-            width: 46px; height: 26px;
+            width: 42px; height: 24px;
         }
         .switch input { opacity: 0; width: 0; height: 0; }
         .slider-sw {
             position: absolute; cursor: pointer;
             top: 0; left: 0; right: 0; bottom: 0;
             background-color: rgba(170, 140, 220, 0.4);
-            transition: .3s; border-radius: 26px;
+            transition: .3s; border-radius: 24px;
         }
         .slider-sw:before {
             position: absolute; content: "";
-            height: 20px; width: 20px;
+            height: 18px; width: 18px;
             left: 3px; bottom: 3px;
             background-color: white;
             transition: .3s; border-radius: 50%;
@@ -289,54 +293,53 @@
             background: linear-gradient(135deg, #9b6ee8 0%, #f07a9e 100%);
         }
         .switch input:checked + .slider-sw:before {
-            transform: translateX(20px);
+            transform: translateX(18px);
         }
 
         .saved-message {
-            margin-top: 10px; text-align: center;
-            font-size: 12px; color: #5a4a7a; line-height: 1.4;
+            margin-top: 6px; text-align: center;
+            font-size: 11px; color: #5a4a7a; line-height: 1.4;
             opacity: 0; transition: opacity 0.3s;
-            min-height: 18px;
+            min-height: 16px;
         }
         .saved-message.visible { opacity: 1; }
 
-        .divider { height: 1px; background: rgba(150, 120, 200, 0.25); margin: 18px 0 14px; }
-        .chart-container { margin-bottom: 14px; }
-        .chart-svg { width: 100%; height: 90px; display: block; overflow: visible; }
+        .divider { height: 1px; background: rgba(150, 120, 200, 0.25); margin: 14px 0 12px; }
+        .chart-container { margin-bottom: 12px; }
+        .chart-svg { width: 100%; height: 80px; display: block; overflow: visible; }
 
-        .history-list { display: flex; flex-direction: column; gap: 6px; }
+        .history-list { display: flex; flex-direction: column; gap: 5px; }
         .history-item {
-            display: flex; flex-direction: column; gap: 4px;
-            padding: 10px 12px;
+            display: flex; flex-direction: column; gap: 3px;
+            padding: 8px 10px;
             background: rgba(255, 255, 255, 0.6);
             border: 1.5px solid rgba(255, 255, 255, 0.9);
-            border-radius: 12px; font-size: 12px;
+            border-radius: 10px; font-size: 12px;
             box-shadow: 0 2px 6px rgba(150, 100, 220, 0.12);
             cursor: pointer;
             transition: all 0.2s;
         }
         .history-item:hover { background: rgba(255, 255, 255, 0.9); }
-        .history-row { display: flex; align-items: center; gap: 10px; }
-        .history-date { color: #7a6a8a; font-size: 11px; min-width: 72px; font-weight: 500; }
-        .history-mood { width: 22px; height: 22px; flex-shrink: 0; }
-        .history-mood svg { width: 100%; height: 100%; }
+        .history-row { display: flex; align-items: center; gap: 8px; }
+        .history-date { color: #7a6a8a; font-size: 11px; min-width: 68px; font-weight: 500; }
+        .history-mood { font-size: 16px; }
         .history-note { color: #4a3a6a; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .history-metrics { font-size: 11px; color: #6a5a8a; padding-left: 2px; }
-        .empty-history { text-align: center; color: #7a5aa0; font-size: 13px; padding: 14px 0; line-height: 1.5; }
+        .history-metrics { font-size: 10px; color: #6a5a8a; padding-left: 2px; }
+        .empty-history { text-align: center; color: #7a5aa0; font-size: 12px; padding: 12px 0; line-height: 1.5; }
 
         .cycle-screen { display: none; }
         .cycle-screen.active { display: block; }
         .main-screen.hidden { display: none; }
 
-        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .calendar-title { font-size: 15px; font-weight: 700; color: #4a3a6a; }
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .calendar-title { font-size: 14px; font-weight: 700; color: #4a3a6a; }
         .calendar-nav {
-            width: 34px; height: 34px; border-radius: 10px;
+            width: 32px; height: 32px; border-radius: 10px;
             border: 1.5px solid rgba(160, 120, 220, 0.5);
             background: rgba(255, 255, 255, 0.7);
             color: #6a3f9a; font-size: 16px; cursor: pointer; font-weight: 600;
         }
-        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 16px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 14px; }
         .calendar-weekday { text-align: center; font-size: 10px; color: #8a78a0; padding: 4px 0; font-weight: 600; }
         .calendar-day {
             aspect-ratio: 1; border-radius: 10px;
@@ -362,17 +365,17 @@
             border: 1px dashed rgba(168, 127, 240, 0.6);
         }
 
-        .phase-legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+        .phase-legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px; }
         .legend-item { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #5A5266; font-weight: 500; }
         .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
 
         .cycle-info {
-            padding: 12px 16px;
+            padding: 10px 14px;
             background: rgba(255, 255, 255, 0.65);
             border: 1.5px solid rgba(255, 255, 255, 0.9);
-            border-radius: 16px;
-            font-size: 13px; color: #4a3a6a; line-height: 1.6;
-            margin-bottom: 12px;
+            border-radius: 14px;
+            font-size: 12px; color: #4a3a6a; line-height: 1.6;
+            margin-bottom: 10px;
         }
 
         .chat-screen { display: none; }
@@ -381,10 +384,10 @@
         .chat-messages {
             display: flex; flex-direction: column; gap: 8px;
             max-height: 300px; overflow-y: auto;
-            margin-bottom: 12px; padding: 4px;
+            margin-bottom: 10px; padding: 4px;
         }
         .chat-msg {
-            padding: 10px 14px; border-radius: 16px;
+            padding: 9px 13px; border-radius: 16px;
             font-size: 13px; line-height: 1.45;
             max-width: 85%; word-wrap: break-word;
         }
@@ -416,17 +419,17 @@
 
         .chat-input-row { display: flex; gap: 8px; align-items: center; }
         .chat-input {
-            flex: 1; padding: 12px 16px; border-radius: 16px;
+            flex: 1; padding: 10px 14px; border-radius: 14px;
             border: 1.5px solid rgba(170, 140, 220, 0.5);
             background: rgba(255, 255, 255, 0.75);
-            font-size: 14px; color: #2e2340;
+            font-size: 13px; color: #2e2340;
             outline: none;
         }
         .chat-input:focus { background: rgba(255, 255, 255, 1); border-color: #a87ff0; }
         .chat-send-btn {
-            width: 46px; height: 46px; border-radius: 16px;
+            width: 44px; height: 44px; border-radius: 14px;
             border: none; background: linear-gradient(135deg, #9b6ee8 0%, #f07a9e 100%);
-            color: white; font-size: 18px; cursor: pointer;
+            color: white; font-size: 17px; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
             box-shadow: 0 6px 16px rgba(150, 100, 220, 0.45);
         }
@@ -434,7 +437,7 @@
 
         .private-toggle {
             display: flex; align-items: center; justify-content: center; gap: 8px;
-            margin-bottom: 12px; font-size: 12px; color: #6a3f9a;
+            margin-bottom: 10px; font-size: 12px; color: #6a3f9a;
         }
         .private-toggle input { accent-color: #9b6ee8; }
 
@@ -443,33 +446,33 @@
 
         .report-grid {
             display: grid; grid-template-columns: 1fr 1fr;
-            gap: 12px; margin-bottom: 18px;
+            gap: 10px; margin-bottom: 14px;
         }
         .report-card {
-            padding: 16px 14px;
+            padding: 14px 12px;
             background: rgba(255, 255, 255, 0.7);
             border: 1.5px solid rgba(255, 255, 255, 0.95);
-            border-radius: 18px;
+            border-radius: 16px;
             text-align: center;
             box-shadow: 0 4px 12px rgba(150, 100, 220, 0.15);
         }
-        .report-card-label { font-size: 11px; color: #7a6a8a; margin-bottom: 6px; font-weight: 500; }
-        .report-card-value { font-size: 24px; font-weight: 700; color: #4a3a6a; }
+        .report-card-label { font-size: 11px; color: #7a6a8a; margin-bottom: 4px; font-weight: 500; }
+        .report-card-value { font-size: 22px; font-weight: 700; color: #4a3a6a; }
 
         .report-summary {
-            padding: 16px 18px;
+            padding: 14px 16px;
             background: rgba(255, 255, 255, 0.7);
             border: 1.5px solid rgba(255, 255, 255, 0.95);
-            border-radius: 18px;
-            font-size: 13px; color: #4a3a6a; line-height: 1.7;
-            margin-bottom: 16px;
+            border-radius: 16px;
+            font-size: 12px; color: #4a3a6a; line-height: 1.7;
+            margin-bottom: 14px;
         }
         .report-summary .summary-line { margin-bottom: 4px; }
         .report-summary .summary-line:last-child { margin-bottom: 0; }
 
         .pixel-grid {
             display: grid; grid-template-columns: repeat(7, 1fr);
-            gap: 4px; margin-bottom: 18px;
+            gap: 4px; margin-bottom: 14px;
         }
         .pixel-day {
             aspect-ratio: 1; border-radius: 8px;
@@ -477,10 +480,9 @@
             font-size: 14px;
             background: rgba(255, 255, 255, 0.5);
         }
-        .pixel-day svg { width: 80%; height: 80%; }
 
-        .sleep-energy-chart { margin-bottom: 18px; }
-        .sleep-energy-svg { width: 100%; height: 120px; display: block; overflow: visible; }
+        .sleep-energy-chart { margin-bottom: 14px; }
+        .sleep-energy-svg { width: 100%; height: 110px; display: block; overflow: visible; }
         .sleep-energy-legend {
             display: flex; gap: 14px; justify-content: center;
             font-size: 10px; color: #7a6a8a; margin-top: 6px;
@@ -490,7 +492,7 @@
             margin-right: 4px; vertical-align: middle;
         }
 
-        .phase-bars { margin-bottom: 18px; }
+        .phase-bars { margin-bottom: 14px; }
         .phase-bar-row {
             display: flex; align-items: center; gap: 8px;
             margin-bottom: 8px; font-size: 12px; color: #4a3a6a;
@@ -508,62 +510,62 @@
         .phase-bar-value { width: 32px; text-align: right; font-size: 11px; font-weight: 600; }
 
         .observations {
-            padding: 16px 18px;
+            padding: 14px 16px;
             background: rgba(255, 255, 255, 0.7);
             border: 1.5px solid rgba(255, 255, 255, 0.95);
-            border-radius: 18px;
-            font-size: 13px; color: #4a3a6a; line-height: 1.6;
-            margin-bottom: 16px;
+            border-radius: 16px;
+            font-size: 12px; color: #4a3a6a; line-height: 1.6;
+            margin-bottom: 14px;
         }
-        .observations h3 { font-size: 12px; color: #6a4a8a; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+        .observations h3 { font-size: 11px; color: #6a4a8a; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
         .observations p { margin-bottom: 6px; }
 
-        .factor-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+        .factor-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
         .factor-item {
-            display: flex; align-items: center; gap: 10px;
-            padding: 12px 14px;
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 12px;
             background: rgba(255, 255, 255, 0.7);
             border: 1.5px solid rgba(255, 255, 255, 0.95);
-            border-radius: 14px;
+            border-radius: 12px;
             font-size: 12px; color: #4a3a6a;
             box-shadow: 0 2px 6px rgba(150, 100, 220, 0.1);
         }
-        .factor-icon { font-size: 18px; }
+        .factor-icon { font-size: 16px; }
         .factor-text { flex: 1; line-height: 1.4; }
         .factor-value {
-            font-weight: 700; font-size: 14px; color: #6a3f9a;
+            font-weight: 700; font-size: 13px; color: #6a3f9a;
             white-space: nowrap;
         }
         .factor-value.negative { color: #d04a6a; }
         .factor-value.positive { color: #3a8a5a; }
 
-        .trends-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+        .trends-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
         .trend-item {
-            display: flex; align-items: center; gap: 10px;
-            padding: 12px 14px;
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 12px;
             background: rgba(255, 255, 255, 0.7);
             border: 1.5px solid rgba(255, 255, 255, 0.95);
-            border-radius: 14px;
+            border-radius: 12px;
             font-size: 12px; color: #4a3a6a;
         }
-        .trend-icon { font-size: 18px; }
+        .trend-icon { font-size: 16px; }
         .trend-text { flex: 1; }
-        .trend-value { font-weight: 700; font-size: 14px; color: #6a3f9a; white-space: nowrap; }
+        .trend-value { font-weight: 700; font-size: 13px; color: #6a3f9a; white-space: nowrap; }
 
-        .phase-circle-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 18px; }
-        .phase-circle-svg { width: 150px; height: 150px; }
+        .phase-circle-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 14px; }
+        .phase-circle-svg { width: 130px; height: 130px; }
         .phase-circle-label {
-            text-align: center; font-size: 13px; color: #6a4a8a;
-            font-weight: 600; margin-top: 6px;
+            text-align: center; font-size: 12px; color: #6a4a8a;
+            font-weight: 600; margin-top: 4px;
         }
 
         .share-btn {
-            width: 100%; padding: 12px; border-radius: 16px;
+            width: 100%; padding: 10px; border-radius: 14px;
             border: 1.5px solid rgba(160, 120, 220, 0.55);
             background: rgba(255, 255, 255, 0.65);
-            color: #6a3f9a; font-size: 14px; font-weight: 600;
+            color: #6a3f9a; font-size: 13px; font-weight: 600;
             cursor: pointer; transition: all 0.25s;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .share-btn:hover { background: rgba(255, 255, 255, 0.95); }
 
@@ -575,49 +577,49 @@
         .modal-overlay.active { display: flex; }
         .modal-box {
             background: rgba(255, 255, 255, 0.98);
-            border-radius: 24px; padding: 24px;
-            max-width: 360px; width: 100%;
+            border-radius: 22px; padding: 20px;
+            max-width: 340px; width: 100%;
             box-shadow: 0 12px 48px rgba(80, 40, 120, 0.35);
             max-height: 85vh; overflow-y: auto;
         }
-        .modal-title { font-size: 16px; font-weight: 700; color: #4a3a6a; margin-bottom: 12px; }
+        .modal-title { font-size: 15px; font-weight: 700; color: #4a3a6a; margin-bottom: 10px; }
         .modal-text {
-            width: 100%; min-height: 120px; padding: 12px;
-            border-radius: 14px; border: 1.5px solid rgba(160, 120, 220, 0.5);
+            width: 100%; min-height: 110px; padding: 10px;
+            border-radius: 12px; border: 1.5px solid rgba(160, 120, 220, 0.5);
             background: rgba(255, 255, 255, 0.9);
-            font-size: 13px; color: #2e2340; line-height: 1.5;
+            font-size: 12px; color: #2e2340; line-height: 1.5;
             resize: vertical; outline: none; font-family: inherit;
         }
         .modal-btn {
-            width: 100%; padding: 12px; border-radius: 14px;
+            width: 100%; padding: 10px; border-radius: 12px;
             border: none; background: linear-gradient(135deg, #9b6ee8 0%, #f07a9e 100%);
-            color: white; font-size: 14px; font-weight: 700;
-            cursor: pointer; margin-top: 12px;
+            color: white; font-size: 13px; font-weight: 700;
+            cursor: pointer; margin-top: 10px;
         }
         .modal-close {
-            width: 100%; padding: 10px; border-radius: 14px;
+            width: 100%; padding: 9px; border-radius: 12px;
             border: 1.5px solid rgba(160, 120, 220, 0.55);
             background: rgba(255, 255, 255, 0.8);
-            color: #6a3f9a; font-size: 13px; cursor: pointer; margin-top: 8px;
+            color: #6a3f9a; font-size: 12px; cursor: pointer; margin-top: 6px;
         }
 
         .day-entry-card {
-            padding: 12px 14px;
+            padding: 10px 12px;
             background: rgba(255, 255, 255, 0.7);
             border: 1.5px solid rgba(255, 255, 255, 0.95);
-            border-radius: 14px;
-            margin-bottom: 10px;
-            font-size: 13px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 12px;
             color: #4a3a6a;
             line-height: 1.5;
             position: relative;
         }
         .day-entry-card .time { font-size: 11px; color: #8a78a0; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-        .day-entry-card .time svg { width: 16px; height: 16px; }
+        .day-entry-card .time .em { font-size: 16px; }
         .delete-entry-btn {
-            margin-top: 8px;
-            padding: 6px 10px;
-            border-radius: 10px;
+            margin-top: 6px;
+            padding: 5px 9px;
+            border-radius: 9px;
             border: 1px solid rgba(208, 74, 106, 0.4);
             background: rgba(208, 74, 106, 0.1);
             color: #d04a6a;
@@ -626,12 +628,12 @@
         }
 
         .progress-block {
-            padding: 16px 18px;
+            padding: 14px 16px;
             background: rgba(255, 255, 255, 0.7);
             border: 1.5px solid rgba(255, 255, 255, 0.95);
-            border-radius: 18px;
-            font-size: 13px; color: #4a3a6a; line-height: 1.6;
-            margin-bottom: 16px;
+            border-radius: 16px;
+            font-size: 12px; color: #4a3a6a; line-height: 1.6;
+            margin-bottom: 14px;
             text-align: center;
         }
         .progress-block b { color: #6a3f9a; }
@@ -680,46 +682,11 @@
 
             <p class="section-title">Как ты сегодня?</p>
             <div class="mood-row">
-                <button class="mood-btn" onclick="selectMood(this, 1)" aria-label="Очень плохо">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M8.5 16c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8"/>
-                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
-                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
-                    </svg>
-                </button>
-                <button class="mood-btn" onclick="selectMood(this, 2)" aria-label="Плохо">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M9 15.5c.9-.8 1.9-1.2 3-1.2s2.1.4 3 1.2"/>
-                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
-                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
-                    </svg>
-                </button>
-                <button class="mood-btn" onclick="selectMood(this, 3)" aria-label="Нормально">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M9 15h6"/>
-                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
-                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
-                    </svg>
-                </button>
-                <button class="mood-btn" onclick="selectMood(this, 4)" aria-label="Хорошо">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M9 14.5c.9.8 1.9 1.2 3 1.2s2.1-.4 3-1.2"/>
-                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
-                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
-                    </svg>
-                </button>
-                <button class="mood-btn" onclick="selectMood(this, 5)" aria-label="Отлично">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M8.5 14c1 1.3 2.2 1.9 3.5 1.9s2.5-.6 3.5-1.9"/>
-                        <path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/>
-                        <path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>
-                    </svg>
-                </button>
+                <button class="mood-btn" onclick="selectMood(this, 1)" aria-label="Очень плохо">😢</button>
+                <button class="mood-btn" onclick="selectMood(this, 2)" aria-label="Плохо">😕</button>
+                <button class="mood-btn" onclick="selectMood(this, 3)" aria-label="Нормально">😐</button>
+                <button class="mood-btn" onclick="selectMood(this, 4)" aria-label="Хорошо">🙂</button>
+                <button class="mood-btn" onclick="selectMood(this, 5)" aria-label="Отлично">😄</button>
             </div>
 
             <div class="slider-block">
@@ -768,7 +735,7 @@
                 <input type="number" id="cycle" class="cycle-day-input" placeholder="14" min="1" max="60">
             </div>
 
-            <p class="section-title" style="margin-top: 4px;">Симптомы</p>
+            <p class="section-title" style="margin-top: 2px;">Симптомы</p>
             <div class="symptoms-row" id="symptomsRow">
                 <div class="symptom-chip" data-symptom="Спазмы">Спазмы</div>
                 <div class="symptom-chip" data-symptom="Головная боль">Головная боль</div>
@@ -784,8 +751,10 @@
 
             <input type="text" class="note-input" placeholder="Коротко о дне..." id="note">
 
-            <button class="primary-btn" onclick="saveEntry()">Записать</button>
-            <p class="saved-message" id="savedMsg"></p>
+            <div class="sticky-save">
+                <button class="primary-btn" onclick="saveEntry()">Записать</button>
+                <p class="saved-message" id="savedMsg"></p>
+            </div>
 
             <div class="divider"></div>
 
@@ -952,21 +921,11 @@
         let selectedMood = null;
         let selectedSymptoms = new Set();
 
+        const MOOD_EMOJIS = { 1: '😢', 2: '😕', 3: '😐', 4: '🙂', 5: '😄' };
         const MOOD_COLORS = { 1: '#f08aa8', 2: '#f5b890', 3: '#f2d98a', 4: '#a8d89a', 5: '#8ac4f0' };
         const DAY_NAMES = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
         const MONTH_NAMES = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
                              'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
-
-        function moodSvg(mood) {
-            const paths = {
-                1: '<circle cx="12" cy="12" r="9"/><path d="M8.5 16c1-1.2 2.2-1.8 3.5-1.8s2.5.6 3.5 1.8"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>',
-                2: '<circle cx="12" cy="12" r="9"/><path d="M9 15.5c.9-.8 1.9-1.2 3-1.2s2.1.4 3 1.2"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>',
-                3: '<circle cx="12" cy="12" r="9"/><path d="M9 15h6"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>',
-                4: '<circle cx="12" cy="12" r="9"/><path d="M9 14.5c.9.8 1.9 1.2 3 1.2s2.1-.4 3-1.2"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>',
-                5: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.3 2.2 1.9 3.5 1.9s2.5-.6 3.5-1.9"/><path d="M8.5 10c.5-.5 1.2-.5 1.7 0"/><path d="M13.8 10c.5-.5 1.2-.5 1.7 0"/>'
-            };
-            return `<svg viewBox="0 0 24 24" fill="none" stroke="#6a3f9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${paths[mood] || paths[3]}</svg>`;
-        }
 
         let currentMonth = new Date().getMonth();
         let currentYear = new Date().getFullYear();
@@ -1202,7 +1161,7 @@
                     <div class="history-item" onclick="openDayModal('${e.date}')">
                         <div class="history-row">
                             <span class="history-date">${formatDateRu(e.date)}</span>
-                            <span class="history-mood">${moodSvg(e.mood || 3)}</span>
+                            <span class="history-mood">${MOOD_EMOJIS[e.mood] || '🙂'}</span>
                             <span class="history-note">${escapeHtml(e.note || '')}</span>
                         </div>
                         ${metricsText ? `<div class="history-metrics">${escapeHtml(metricsText)}</div>` : ''}
@@ -1233,7 +1192,7 @@
 
                     return `
                         <div class="day-entry-card">
-                            <div class="time">${time} ${moodSvg(e.mood || 3)}</div>
+                            <div class="time">${time} <span class="em">${MOOD_EMOJIS[e.mood] || '🙂'}</span></div>
                             ${e.note ? `<div><b>Заметка:</b> ${escapeHtml(e.note)}</div>` : ''}
                             ${parts.length ? `<div>${escapeHtml(parts.join(' · '))}</div>` : ''}
                             <button class="delete-entry-btn" onclick="deleteEntry('${dateIso}', ${ts})">Удалить запись</button>
@@ -1809,7 +1768,7 @@
 
             container.innerHTML = cells.map(c => {
                 if (c.mood) {
-                    return `<div class="pixel-day" style="background:${MOOD_COLORS[c.mood]};" title="${formatDateRu(c.iso)}: настроение ${c.mood}">${moodSvg(c.mood)}</div>`;
+                    return `<div class="pixel-day" style="background:${MOOD_COLORS[c.mood]};" title="${formatDateRu(c.iso)}: настроение ${c.mood}">${MOOD_EMOJIS[c.mood]}</div>`;
                 }
                 return `<div class="pixel-day" title="${formatDateRu(c.iso)}: нет записи"></div>`;
             }).join('');
